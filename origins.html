@@ -6,21 +6,23 @@
 <title>D'Alessio Origins</title>
 <meta name="theme-color" content="#FBF8F1">
 <meta name="description" content="Where the D'Alessio family comes from: Torricella Sicura, Abruzzo, to Cornwall, Ontario.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand+SC&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/patrick-hand-sc.woff2" as="font" type="font/woff2" crossorigin>
 <script>
 /* use the same colour theme the visitor picked on the tree */
 (function () {
   var t = null;
   try { t = localStorage.getItem('dalessio-tree-theme'); } catch (e) {}
-  if (!/^(blossom|night|autumn|contrast)$/.test(t || '')) {
+  if (!/^(blossom|classic|night|autumn|contrast)$/.test(t || '')) {
     t = matchMedia('(prefers-contrast: more)').matches ? 'contrast' : matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'blossom';
   }
-  document.documentElement.setAttribute('data-theme', t);
+  document.documentElement.setAttribute('data-look', t);
 })();
 </script>
 <style>
+@font-face{font-family:'Patrick Hand SC';src:url(fonts/patrick-hand-sc.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Space Mono';src:url(fonts/space-mono.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Space Mono';font-weight:700;src:url(fonts/space-mono-bold.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Space Mono';font-style:italic;src:url(fonts/space-mono-italic.woff2) format('woff2');font-display:swap}
 :root{
   /* Blossom (default). Text pairs meet WCAG AA on --paper and --card. */
   --paper:#FBF8F1;--card:#FFFDF8;--line:#e8e0d2;
@@ -33,11 +35,11 @@
   --hand:'Patrick Hand SC','Segoe Print','Bradley Hand','Comic Sans MS',cursive;
   --mono:'Space Mono',ui-monospace,Menlo,Consolas,monospace;
 }
-:root[data-theme="classic"]{
+:root[data-look="classic"]{
   --ink-soft:#6b6466;--pencil:#8d8589;--pencil-text:#6f686b;
   --pink:#EFA3B3;--amber:#B5761A;
 }
-:root[data-theme="night"]{
+:root[data-look="night"]{
   --paper:#16131c;--card:#211c29;--line:#3a3245;
   --ink:#EEE8F2;--ink-soft:#B5ADBF;--pencil:#8F879C;--pencil-text:#A9A1B5;
   --red:#FF8F80;--pink:#F28DA6;--amber:#F2C94C;
@@ -46,7 +48,7 @@
   --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 .95 0 0 0 0 .9 0 0 0 .05 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   color-scheme:dark;
 }
-:root[data-theme="autumn"]{
+:root[data-look="autumn"]{
   --paper:#F5EFE3;--card:#FBF7EE;--line:#E3D7C3;
   --ink:#2E2119;--ink-soft:#584A3C;--pencil:#6F6151;--pencil-text:#5D5142;
   --red:#9C3A12;--pink:#E58E3F;--amber:#1F6F78;
@@ -55,7 +57,7 @@
   --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .42 0 0 0 0 .36 0 0 0 0 .3 0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   color-scheme:light;
 }
-:root[data-theme="contrast"]{
+:root[data-look="contrast"]{
   --paper:#FFFFFF;--card:#FFFFFF;--line:#1a1a1a;
   --ink:#000000;--ink-soft:#2b2b2b;--pencil:#4D4D4D;--pencil-text:#3a3a3a;
   --red:#8E0F14;--pink:#E06C88;--amber:#0050B5;
@@ -166,7 +168,7 @@ ul.plain li{margin-bottom:8px}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start;margin:20px 0 10px}
 .pair .photo{margin:0}
 .pair .photo img{width:100%}
-:root[data-theme="night"] .photo a{background:#F1ECE3}
+:root[data-look="night"] .photo a{background:#F1ECE3}
 
 /* the typed family note */
 .typed{position:relative;margin:22px auto 10px;max-width:520px;background:var(--card);border:1px solid var(--line);border-radius:3px;

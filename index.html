@@ -5,10 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The D'Alessio Family</title>
 <meta name="theme-color" content="#FBF8F1">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand+SC&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/patrick-hand-sc.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/space-mono.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:'Patrick Hand SC';src:url(fonts/patrick-hand-sc.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Space Mono';src:url(fonts/space-mono.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Space Mono';font-weight:700;src:url(fonts/space-mono-bold.woff2) format('woff2');font-display:swap}
 :root{
   /* Blossom (default). Text pairs meet WCAG AA on --paper and --card. */
   --paper:#FBF8F1;--card:#FFFDF8;--line:#e8e0d2;
@@ -21,11 +23,11 @@
   --hand:'Patrick Hand SC','Segoe Print','Bradley Hand','Comic Sans MS',cursive;
   --mono:'Space Mono',ui-monospace,Menlo,Consolas,monospace;
 }
-:root[data-theme="classic"]{
+:root[data-look="classic"]{
   --ink-soft:#6b6466;--pencil:#8d8589;--pencil-text:#6f686b;
   --pink:#EFA3B3;--amber:#B5761A;
 }
-:root[data-theme="night"]{
+:root[data-look="night"]{
   --paper:#16131c;--card:#211c29;--line:#3a3245;
   --ink:#EEE8F2;--ink-soft:#B5ADBF;--pencil:#8F879C;--pencil-text:#A9A1B5;
   --red:#FF8F80;--pink:#F28DA6;--amber:#F2C94C;
@@ -34,7 +36,7 @@
   --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 .95 0 0 0 0 .9 0 0 0 .05 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   color-scheme:dark;
 }
-:root[data-theme="autumn"]{
+:root[data-look="autumn"]{
   --paper:#F5EFE3;--card:#FBF7EE;--line:#E3D7C3;
   --ink:#2E2119;--ink-soft:#584A3C;--pencil:#6F6151;--pencil-text:#5D5142;
   --red:#9C3A12;--pink:#E58E3F;--amber:#1F6F78;
@@ -43,7 +45,7 @@
   --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .42 0 0 0 0 .36 0 0 0 0 .3 0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   color-scheme:light;
 }
-:root[data-theme="contrast"]{
+:root[data-look="contrast"]{
   --paper:#FFFFFF;--card:#FFFFFF;--line:#1a1a1a;
   --ink:#000000;--ink-soft:#2b2b2b;--pencil:#4D4D4D;--pencil-text:#3a3a3a;
   --red:#8E0F14;--pink:#E06C88;--amber:#0050B5;
@@ -52,8 +54,8 @@
   --grain:none;
   color-scheme:light;
 }
-:root[data-theme="contrast"] .circ{stroke-width:3.4}
-:root[data-theme="contrast"] .save,:root[data-theme="contrast"] .zoom button{border-width:2px}
+:root[data-look="contrast"] .circ{stroke-width:3.4}
+:root[data-look="contrast"] .save,:root[data-look="contrast"] .zoom button{border-width:2px}
 button:focus-visible,input:focus-visible{outline:2.5px solid var(--focus);outline-offset:2px}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;color:var(--ink);font-family:var(--mono);
@@ -62,42 +64,61 @@ body{display:grid;grid-template-rows:auto 1fr auto;height:100vh;height:100dvh;ov
 button{font:inherit;color:inherit;cursor:pointer}
 
 /* header */
-.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px 16px;padding:18px 20px 6px}
-.top h1{grid-column:2;margin:0;font:400 30px/1 var(--hand);color:var(--red);letter-spacing:.18em;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.top{display:flex;align-items:center;gap:10px 22px;padding:calc(14px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right)) 8px calc(20px + env(safe-area-inset-left))}
+.top h1{margin:0;font:400 30px/1 var(--hand);color:var(--red);letter-spacing:.18em;white-space:nowrap;display:flex;align-items:center;gap:6px}
 .top h1 svg{width:22px;height:22px;flex:none}
-.tools{grid-column:3;justify-self:end;display:flex;align-items:center;gap:12px;min-width:0}
+.tools{margin-left:auto;display:flex;align-items:center;gap:12px;min-width:0}
 .search{position:relative;width:200px;min-width:0}
-.search input{width:100%;background:transparent;border:0;border-bottom:1.5px solid var(--edge);color:var(--ink);padding:7px 2px;font:12px var(--mono);border-radius:0}
+.search input{width:100%;background:transparent;border:0;border-bottom:1.5px solid var(--edge);color:var(--ink);padding:7px 2px;font:12px var(--mono);border-radius:0;-webkit-appearance:none;appearance:none}
 .search input:focus{border-bottom-color:var(--red)}
-.search input::placeholder{color:var(--pencil-text)}
-.results{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 6px);margin:0;padding:6px;list-style:none;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 26px var(--shadow)}
+.search input::placeholder{color:var(--pencil-text);opacity:1}
+.results{position:absolute;z-index:40;left:0;width:max(100%,290px);top:calc(100% + 6px);margin:0;padding:6px;list-style:none;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 26px var(--shadow);max-height:min(60vh,430px);overflow:auto}
 .results[hidden]{display:none}
-.results button{display:block;width:100%;text-align:left;background:none;border:0;border-radius:6px;padding:6px 8px;font:19px var(--hand);color:var(--red);letter-spacing:.04em}
-.results button:hover,.results button:focus-visible{background:var(--soft);outline:none}
+.results button{display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap;width:100%;text-align:left;background:none;border:0;border-radius:6px;padding:7px 8px;font:19px/1.1 var(--hand);color:var(--red);letter-spacing:.04em}
+.results i{font:normal 10px/1.4 var(--mono);letter-spacing:0;color:var(--ink-soft)}
+.results button:hover,.results button:focus-visible,.results .at{background:var(--soft);outline:none}
 .save{background:transparent;border:1.5px solid var(--edge);border-radius:99px;padding:6px 13px;font-size:11px;white-space:nowrap}
 .save:hover{border-color:var(--red);color:var(--red)}
 .save:disabled{opacity:.5;cursor:default}
 .save.origins{text-decoration:none;display:inline-flex;align-items:center;color:var(--ink)}
 .save.origins:hover{color:var(--red)}
 a.save:focus-visible{outline:2.5px solid var(--focus);outline-offset:2px}
-.save[aria-pressed="true"]{border-color:var(--red);color:var(--red)}
+.links{display:flex;align-items:center;gap:12px}
+/* "who are you?": a blank polaroid until you pick your name */
+.mebtn{display:flex;align-items:center;gap:7px;background:none;border:0;padding:0 4px 0 0;font:18px/1 var(--hand);letter-spacing:.04em;color:var(--red);white-space:nowrap;min-height:36px}
+.mebtn svg{width:28px;height:34px;flex:none;overflow:visible;transition:transform .2s}
+.mebtn:hover svg{transform:rotate(-6deg) scale(1.06)}
 .pola{transition:opacity .25s}
 .pinit{font-family:var(--hand);font-size:20px;fill:var(--pencil-text);text-anchor:middle;letter-spacing:.06em}
+.cap{font-family:var(--hand);text-anchor:middle;fill:#3a3436;letter-spacing:.01em}
+.cap.you{fill:#B3261E}
+@media (min-width:1900px){.top{display:grid;grid-template-columns:1fr auto 1fr}.top h1{grid-column:2}.tools{grid-column:3;justify-self:end;margin:0}}
+@media (max-width:1180px){.top{flex-direction:column}.tools{margin:0}}
+@media (max-width:700px){
+  .top{padding:calc(12px + env(safe-area-inset-top)) 14px 4px;gap:6px}
+  .top h1{font-size:min(23px,6vw)}
+  .tools{width:100%;gap:14px;position:relative}
+  .search{flex:1;width:auto}
+  .search input{font-size:16px;padding:6px 2px}
+  .results{width:calc(100vw - 28px)}
+}
+@media (pointer:coarse){.save{min-height:36px}.mebtn{min-height:44px}.results button{padding:11px 8px}}
 
 /* stage */
 .stage{position:relative;overflow:hidden}
 #svg{display:block;width:100%;height:100%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 #svg.dragging{cursor:grabbing}
-.zoom{position:absolute;right:16px;bottom:14px;display:flex;flex-direction:column;gap:6px}
-.zoom button{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--edge);background:var(--zoom-bg);font-size:15px;padding:0}
+.petals{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.zoom{position:absolute;right:calc(16px + env(safe-area-inset-right));bottom:14px;display:flex;flex-direction:column;gap:6px}
+.zoom button{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--edge);background:var(--zoom-bg);font-size:15px;padding:0;touch-action:manipulation}
 .zoom button:hover{border-color:var(--red);color:var(--red)}
 .zoom .fit{font-size:10px}
+@media (pointer:coarse){.zoom button{width:44px;height:44px}}
 .zoom .fold-all{display:grid;place-items:center}
 .zoom .fold-all svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .zoom .fold-all .ex,.zoom .fold-all[data-state="expand"] .co{display:none}
 .zoom .fold-all[data-state="expand"] .ex{display:inline}
 .zoom .fold-all[hidden]{display:none}
-.stamp{position:absolute;left:20px;bottom:16px;font:13px var(--mono);letter-spacing:.14em;color:var(--stamp);pointer-events:none}
 
 /* tree */
 .node{cursor:pointer;outline:none}
@@ -110,13 +131,27 @@ a.save:focus-visible{outline:2.5px solid var(--focus);outline-offset:2px}
 .tg{font-family:var(--mono);font-size:9px;fill:var(--pencil-text)}
 .circ{fill:none;stroke:var(--amber);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 .node:focus-visible .nm{text-decoration:underline}
-.bud{transform-box:fill-box;transform-origin:center}
+.bud,.pb{transform-box:fill-box;transform-origin:center}
 .growing .bud{animation:bloom .7s cubic-bezier(.2,1.5,.4,1) backwards}
 @keyframes bloom{from{transform:scale(0)}}
 
-/* legend */
-.legend{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 22px;padding:8px 16px 14px;font-size:11px;color:var(--ink-soft)}
+.ul{fill:none;stroke-width:2.2;stroke-linecap:round;opacity:.9}
+@keyframes open{from{scale:0}}
+.pb{animation:open .55s cubic-bezier(.2,1.6,.4,1) backwards}
+#way.still .pb{animation:none}
+
+/* the line at the bottom: the key and the planting date, or the buttons on a phone */
+.legend{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px 22px;padding:8px 16px calc(12px + env(safe-area-inset-bottom));font-size:11px;color:var(--ink-soft)}
 .legend span{display:inline-flex;align-items:center;gap:7px}
+.legend [hidden]{display:none}
+.legend .stamp{letter-spacing:.14em;color:var(--stamp)}
+@media (max-width:700px){
+  .legend>span{display:none}
+  .links{width:100%;justify-content:space-between;gap:6px;color:var(--ink)}
+  .links .save{padding:6px 11px}
+  .links .themes{max-height:60vh;overflow:auto;right:auto;left:0;top:auto;bottom:calc(100% + 10px)}
+}
+@media (max-width:360px){.links .save{padding:6px 8px;font-size:10px}}
 
 /* card */
 #card{position:fixed;z-index:30;top:84px;right:24px;bottom:56px;width:340px;background:var(--card);color:var(--ink);
@@ -124,8 +159,18 @@ a.save:focus-visible{outline:2.5px solid var(--focus);outline-offset:2px}
   transform:translateX(calc(100% + 40px));transition:transform .3s cubic-bezier(.2,.8,.2,1);visibility:hidden}
 #card.open{transform:none;visibility:visible}
 #card .x{position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;border:0;background:var(--soft);font-size:17px;line-height:1}
-#card .hd{display:flex;gap:14px;align-items:center;padding-right:30px}
-#card .big{width:84px;height:84px;flex:none;overflow:visible}
+#card .hd{display:flex;gap:16px;align-items:center;padding-right:30px}
+#card .big{width:92px;height:112px;flex:none;overflow:visible}
+/* who they are to you, and the way there */
+#card .kin{display:flex;align-items:center;gap:12px;width:100%;margin:16px 0 0;padding:10px 12px;text-align:left;background:var(--soft);border:0;border-radius:10px}
+#card .kin svg{width:52px;height:30px;flex:none;overflow:visible}
+#card .kin b{display:block;font:400 21px/1.1 var(--hand);letter-spacing:.03em;color:var(--ink)}
+#card .kin i{display:block;margin-top:3px;font:normal 10.5px/1.4 var(--mono);color:var(--ink-soft)}
+#card .kin:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+#card .mine{display:inline-block;margin-top:9px;font-size:10.5px;padding:4px 11px;border:1.5px solid var(--edge);border-radius:99px;background:none}
+#card .mine:hover{border-color:var(--red);color:var(--red)}
+#card .mine[aria-pressed="true"]{border-color:var(--red);color:var(--red)}
+@media (pointer:coarse){#card .mine{padding:8px 13px}#card .rel{padding:10px 2px}#card .x{width:40px;height:40px}}
 #card h2{margin:0 0 4px;font:400 32px/1 var(--hand);color:var(--red);letter-spacing:.04em}
 #card.isghost h2{color:var(--pencil-text)}
 #card .dates{font-size:11px;color:var(--ink-soft)}
@@ -167,24 +212,18 @@ a.save:focus-visible{outline:2.5px solid var(--focus);outline-offset:2px}
 .lightbox button[hidden]{display:none}
 @media (max-width:700px){.lightbox{padding:60px 12px 20px}.lightbox .prev,.lightbox .next{top:auto;bottom:16px;margin:0}
   .lightbox img{max-height:calc(100dvh - 250px)}.lightbox figure{padding-bottom:56px}}
+.lightbox img{cursor:zoom-in;padding:0;border:10px solid #fff;background:#fff center/cover no-repeat}
+.lightbox.read{display:block;padding:0;overflow:auto;-webkit-overflow-scrolling:touch}
+.lightbox.read figure{display:block;max-width:none;max-height:none;width:max-content;min-width:100%;padding:0}
+.lightbox.read img{border:0;max-width:none;max-height:none;margin:0 auto;cursor:zoom-out}
+.lightbox.read figcaption,.lightbox.read .prev,.lightbox.read .next{display:none}
+.lightbox.read .x{position:fixed}
 
-@media (max-width:1400px){
-  .top{grid-template-columns:1fr}
-  .top h1{grid-column:1;justify-self:center}
-  .tools{grid-column:1;justify-self:center}
-}
 @media (max-width:700px){
-  .tools{gap:8px;position:relative}
-  .tools .themepick{position:static}
-  .tools .themes{left:0;right:0;width:auto}
-  .top{grid-template-columns:1fr;padding:14px 12px 4px}
-  .top h1{grid-column:1;justify-self:center;font-size:23px}
-  .tools{grid-column:1;justify-self:stretch}
-  .search{flex:1}
-  .stamp{left:12px;font-size:11px}
   #card{top:auto;left:0;right:0;bottom:0;width:auto;max-height:62vh;max-height:62dvh;border-radius:16px 16px 0 0;
     padding:12px 18px calc(18px + env(safe-area-inset-bottom));transform:translateY(105%)}
-  #card .grab{display:block;width:40px;height:4px;border-radius:4px;background:var(--line);margin:0 auto 12px}
+  #card .grab{display:block;height:24px;margin:-12px -18px 0;touch-action:none;cursor:grab}
+  #card .grab::before{content:"";display:block;width:40px;height:4px;border-radius:4px;background:var(--edge);margin:0 auto;position:relative;top:10px}
 }
 /* help page */
 .helpbtn,.iconbtn{width:32px;height:32px;padding:0;border-radius:50%;font:18px var(--hand);display:inline-grid;place-items:center;flex:none}
@@ -229,17 +268,27 @@ a.save:focus-visible{outline:2.5px solid var(--focus);outline-offset:2px}
 .sheet .sig{margin-top:30px;text-align:right;font:20px var(--hand);color:var(--red);letter-spacing:.05em}
 @media (max-width:700px){.help{padding:0}.sheet{min-height:100%;border-radius:0;padding:40px 20px 34px;transform:none!important}.sheet .tape{display:none}}
 
-/* ---------- big-tree prototype ---------- */
-#svg.lod-far .node .lbl,#svg.lod-far .pola,#svg.lod-far .fold,#svg.lod-mid .pola{opacity:0;pointer-events:none}
+/* ---------- the big tree: what shows at each zoom ---------- */
+/* far away: only the branches and one simple layer of big blossoms are drawn, so moving stays smooth */
+#svg.lod-far .node>*:not(.hit),#svg.lod-far .fold,#svg.lod-mid .pola{opacity:0;visibility:hidden;pointer-events:none}
+#svg.lod-far #flowers,#svg.lod-far #leaves{display:none}
+#far{display:none;pointer-events:none}
+#svg.lod-far #far{display:inline}
+#way{pointer-events:none}
+#way .pb{transform:scale(var(--pb,1))}
 #svg .lbl,#svg .fold{transition:opacity .2s}
 #fams{display:none}
 #svg.lod-far #fams{display:inline}
+#branches path:not([stroke-width]){stroke-width:0}
+#svg.lod-far #branches path:not([stroke-width]){stroke-width:var(--fat,0);stroke-linejoin:round}
 .stage:has(#svg.lod-near) .gens{display:none}
-.fam{cursor:zoom-in;outline:none}
-.fam rect{fill:var(--card);stroke:var(--edge);stroke-width:1;opacity:.95}
-.fam .fn{font:20px var(--hand);fill:var(--red);text-anchor:middle;letter-spacing:.05em}
-.fam .fc{font:10px var(--mono);fill:var(--ink-soft);text-anchor:middle;letter-spacing:.06em}
-.fam:hover rect{stroke:var(--red)}
+.fam{cursor:pointer;outline:none}
+.fam rect{fill:transparent}
+.fam text{text-anchor:middle;paint-order:stroke;stroke:var(--paper);stroke-width:6px;stroke-linejoin:round}
+.fam .fn{font:20px var(--hand);fill:var(--red);letter-spacing:.04em}
+.fam .fc{font:10px var(--mono);fill:var(--ink-soft);stroke-width:4px}
+.fam:hover .fn{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+@media (max-width:700px){.fam .fn{font-size:17px}}
 .fold{cursor:pointer;outline:none}
 .fold rect{fill:var(--paper);stroke:var(--pencil);stroke-width:1.1}
 .fold text{font:11px var(--mono);fill:var(--ink-soft);text-anchor:middle}
@@ -251,62 +300,58 @@ a.save:focus-visible{outline:2.5px solid var(--focus);outline-offset:2px}
 #svg.spot .node:not(.lit){opacity:.25}
 #svg.spot .fold{opacity:.35}
 #svg [data-o],#svg .node{transition:opacity .25s}
-#svg.big.dragging #branches,#svg.big.dragging #flowers,#svg.big.lod-far #branches,#svg.big.lod-far #flowers{filter:none}
 .gens{position:absolute;left:0;top:0;bottom:0;width:0;pointer-events:none}
 .gen{position:absolute;left:14px;transform:translateY(-50%);display:flex;align-items:baseline;gap:6px;white-space:nowrap;
   font:9.5px var(--mono);letter-spacing:.14em;color:var(--pencil-text);background:var(--zoom-bg);padding:2px 7px;border:1px dashed var(--line);border-radius:99px}
 .gen b{font-weight:700;color:var(--ink-soft)}
-.mini{position:absolute;left:16px;bottom:40px;border:1px solid var(--line);border-radius:10px;background:var(--zoom-bg);box-shadow:0 6px 18px var(--shadow);cursor:crosshair;touch-action:none}
+.mini{position:absolute;left:16px;bottom:14px;border:1px solid var(--line);border-radius:10px;background:var(--zoom-bg);box-shadow:0 6px 18px var(--shadow);cursor:crosshair;touch-action:none}
 .mini[hidden]{display:none}
-@media (max-width:700px){.mini{display:none}.gen{left:8px}}
-@media (prefers-reduced-motion:reduce){#card,.help,.sheet{transition:none}.growing .bud,.helpbtn.nudge{animation:none}}
+@media (max-width:700px){.mini{left:12px;bottom:12px}.gen{left:8px}}
+@media (prefers-reduced-motion:reduce){#card,.help,.sheet{transition:none}.growing .bud,.helpbtn.nudge,.pb{animation:none}}
 </style>
 </head>
 <body>
 <header class="top">
   <h1 id="title"></h1>
-  <div class="tools">
+  <div class="tools" id="tools">
     <div class="search">
-      <input id="q" type="search" placeholder="search" autocomplete="off" aria-label="Search names">
+      <input id="q" type="search" placeholder="search" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Search names" aria-controls="results">
       <ul class="results" id="results" hidden></ul>
     </div>
-    <div class="themepick">
-      <button class="save iconbtn" id="themeBtn" aria-haspopup="true" aria-expanded="false" aria-controls="themeMenu" aria-label="Colour theme" title="Colour theme">
-        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" style="fill:var(--paper);stroke:var(--ink)" stroke-width="1.4"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" style="fill:var(--red)"/></svg>
-      </button>
-      <div class="themes" id="themeMenu" role="radiogroup" aria-label="Colour theme" hidden></div>
-    </div>
-    <a class="save origins" href="origins.html">Origins</a>
-    <button class="save helpbtn" id="helpBtn" aria-label="How to use" title="How to use">How to use</button>
-    <button class="save" id="save">Save as image</button>
+    <button class="mebtn" id="meBtn"><svg viewBox="-33 -42 66 80" aria-hidden="true"></svg><span></span></button>
+    <nav class="links" id="links">
+      <div class="themepick">
+        <button class="save iconbtn" id="themeBtn" aria-haspopup="true" aria-expanded="false" aria-controls="themeMenu" aria-label="Colour theme" title="Colour theme">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" style="fill:var(--paper);stroke:var(--ink)" stroke-width="1.4"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" style="fill:var(--red)"/></svg>
+        </button>
+        <div class="themes" id="themeMenu" role="radiogroup" aria-label="Colour theme" hidden></div>
+      </div>
+      <a class="save origins" href="origins.html">Origins</a>
+      <button class="save helpbtn" id="helpBtn" aria-label="How to use" title="How to use">How to use</button>
+      <button class="save" id="save">Save as image</button>
+    </nav>
   </div>
 </header>
 
 <main class="stage">
   <svg id="svg" aria-label="Family tree">
     <defs>
-      <filter id="ink" x="-10%" y="-10%" width="120%" height="120%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3" result="t"/>
-        <feDisplacementMap in="SourceGraphic" in2="t" scale="1.5"/>
-      </filter>
-      <filter id="wash" x="-20%" y="-20%" width="140%" height="140%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="8" result="t"/>
-        <feDisplacementMap in="SourceGraphic" in2="t" scale="3.2"/>
-      </filter>
       <clipPath id="grow" clipPathUnits="userSpaceOnUse"><circle id="growC" cx="0" cy="0" r="0"/></clipPath>
     </defs>
     <g id="cam">
       <g id="scene">
-        <g id="branches" filter="url(#ink)"></g>
+        <g id="branches"></g>
         <g id="leaves"></g>
-        <g id="flowers" filter="url(#wash)"></g>
+        <g id="flowers"></g>
+        <g id="far"></g>
+        <g id="way"></g>
         <g id="badges"></g>
         <g id="nodes"></g>
         <g id="fams"></g>
       </g>
     </g>
   </svg>
-  <div class="stamp" id="stamp"></div>
+  <canvas class="petals" id="petals" aria-hidden="true"></canvas>
   <div class="gens" id="gens" aria-hidden="true"></div>
   <canvas class="mini" id="mini" hidden aria-label="Minimap: drag to move around the tree"></canvas>
   <div class="zoom">
@@ -317,10 +362,11 @@ a.save:focus-visible{outline:2.5px solid var(--focus);outline-offset:2px}
   </div>
 </main>
 
-<footer class="legend">
+<footer class="legend" id="foot">
+  <span class="stamp" id="stamp"></span>
   <span><svg width="26" height="8"><path d="M1 5 Q13 1 25 4" style="stroke:var(--ink)" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>confirmed</span>
-  <span><svg width="26" height="8"><path d="M1 5 Q13 1 25 4" style="stroke:var(--pencil)" stroke-width="1.6" fill="none" stroke-dasharray="4 4" stroke-linecap="round"/></svg>to confirm</span>
-  <span><svg width="14" height="14"><circle cx="7" cy="7" r="5.5" fill="none" style="stroke:var(--pencil)" stroke-width="1.3" stroke-dasharray="2.5 2"/></svg>to add</span>
+  <span data-key="pencil"><svg width="26" height="8"><path d="M1 5 Q13 1 25 4" style="stroke:var(--pencil)" stroke-width="1.6" fill="none" stroke-dasharray="4 4" stroke-linecap="round"/></svg>to confirm</span>
+  <span data-key="bud"><svg width="14" height="14"><circle cx="7" cy="7" r="5.5" fill="none" style="stroke:var(--pencil)" stroke-width="1.3" stroke-dasharray="2.5 2"/></svg>to add</span>
 </footer>
 
 <aside id="card" aria-hidden="true"></aside>
@@ -356,12 +402,13 @@ a.save:focus-visible{outline:2.5px solid var(--focus);outline-offset:2px}
       <li><b>Move:</b> drag the page. On a phone, drag with one finger.</li>
       <li><b>Zoom:</b> scroll, pinch, or use the <b>+</b> and <b>&minus;</b> buttons. <b>Fit</b> shows the whole tree again.</li>
       <li><b>Meet someone:</b> tap their name. Their card shows dates, a short story, and their parents, partners and children. Tap any of those names to jump to that person.</li>
-      <li><b>Photos:</b> if someone has photos in the family album, they're in their card. Tap one to see it larger, and use the arrows (or swipe) to see the rest.</li>
-      <li><b>Find someone:</b> type a name in the search box and press Enter. If they're inside a folded branch, it opens for you.</li>
+      <li><b>Photos:</b> if someone has photos in the family album, they're in their card. Tap one to see it larger, tap it again to read it up close, and use the arrows (or swipe) to see the rest.</li>
+      <li><b>Find someone:</b> type a name or a nickname in the search box and press Enter. If they're inside a folded branch, it opens for you.</li>
+      <li><b>Who are you?</b> Pick your own name with the button beside the search box. Every polaroid gets a caption saying who that person is to you, and when you tap someone, blossoms open along the branch between you. Tap the line under their name to see the whole way. It's remembered only on your own device.</li>
       <li><b>Follow a line:</b> when you tap someone, everyone outside their line (parents, grandparents, partner, children and grandchildren) fades back so their branch stands out.</li>
       <li><b>Fold a branch:</b> tap the small <b>&minus;</b> pill under any couple to tuck their descendants away. It turns into <b>+</b> and a count; tap it again to open that family one generation at a time. Very big families open with the younger branches folded.</li>
       <li><b>Collapse everything:</b> the button under <b>Fit</b> folds every branch back to the first families in one tap. Tap it again to open them all.</li>
-      <li><b>Zoomed out:</b> names give way to family labels. Tap a label to open that family: you'll see their children, and each child's family stays folded until you tap it too. The <b>GEN</b> markers on the left show which generation you're looking at, and the small map in the corner shows where you are.</li>
+      <li><b>Zoomed out:</b> names give way to family labels. Tap a label to go to that family. If it's folded, you'll see their children, and each child's family stays folded until you tap it too. The <b>GEN</b> markers on the left show which generation you're looking at, and the small map in the corner shows where you are.</li>
       <li><b>Save as image:</b> downloads a picture of the tree as it's showing now (folded branches stay folded), ready for the family group chat.</li>
     </ul>
 
@@ -411,7 +458,7 @@ a.save:focus-visible{outline:2.5px solid var(--focus);outline-offset:2px}
      tentative   true = link to parents not yet confirmed (pencil)
      placeholder true = a "to add" slot (empty bud)
      note        a sentence or two of story
-   TREE.planted is the date stamped in the corner.
+   TREE.planted is the date stamped at the bottom.
    TREE.keepers is who family should send updates to (shown on the
    "How this tree works" page).
    TREE.theme is the starting colour theme: "blossom", "night",
@@ -419,6 +466,20 @@ a.save:focus-visible{outline:2.5px solid var(--focus);outline-offset:2px}
    Nothing below this block needs editing to change the family.
    ===================================================================== */
 const TREE = { title: "The D'Alessio Family", planted: "OCT 31 2026", keepers: "Cristobal & Julie", theme: "blossom" };
+
+/* ---------------------------------------------------------------------
+   HOW IT LOOKS AND MOVES: change a number, save, reload
+   --------------------------------------------------------------------- */
+const LOOK = {
+  petals: true,       // loose petals when you flick the tree or walk a branch
+  walkSeconds: 2.4,   // how long the blossoms take to open from you to someone
+  farBloom: 5,        // how full the blossom looks zoomed out (3 = light, 8 = heavy)
+  glide: true         // the tree keeps drifting a little after you let go
+};
+/* The captions say "aunt" or "uncle" when a person's note does ("Gerry's
+   brother"). These are people whose note doesn't say, but the album or the
+   keepers do. Add an id with "she" or "he"; anyone missing gets both words. */
+const KIN = { judy: "she", andrea: "she", kaitlin: "she", braden: "he", july: "she", lawrence: "he", kevin: "he", stephen: "he" };
 
 const PEOPLE = [
   {
@@ -959,6 +1020,7 @@ const ALBUM = [
 
 /* ---------- constants ---------- */
 const TW = 62, TH = 30, ROW_H = 250;
+const CLOSE = 0.17;   // a whole-tree view smaller than this can't be read, so small screens open close up
 const MIN_K = 0.03, MAX_K = 3;
 /* which families are folded away (resets on reload) */
 const folded = new Set();
@@ -1078,23 +1140,40 @@ function cubicPts(p0, p1, p2, p3, n) {
 }
 function taper(pts, w0, w1, seed) {
   const r = rng(seed), ph = r() * 6.28, fr = 1.5 + r() * 2.5, n = pts.length, L = [], R = [];
+  const rough = () => (r() - 0.5) * Math.min(1.1, w0 * 0.16);
   pts.forEach((p, i) => {
     const t = i / (n - 1);
     const w = (w0 + (w1 - w0) * Math.pow(t, 0.8)) * (1 + 0.08 * Math.sin(t * fr * 6.28 + ph));
     const nx = -p.ty, ny = p.tx;
-    L.push(f1(p.x + nx * w / 2) + ',' + f1(p.y + ny * w / 2));
-    R.push(f1(p.x - nx * w / 2) + ',' + f1(p.y - ny * w / 2));
+    const a = w / 2 + rough(), b = w / 2 + rough();
+    L.push(f1(p.x + nx * a) + ',' + f1(p.y + ny * a));
+    R.push(f1(p.x - nx * b) + ',' + f1(p.y - ny * b));
   });
   return 'M' + L.join('L') + 'L' + R.reverse().join('L') + 'Z';
 }
 const line = pts => 'M' + pts.map(p => f1(p.x) + ',' + f1(p.y)).join('L');
 const circleD = (x, y, r) => 'M' + f1(x - r) + ',' + f1(y) + 'a' + f1(r) + ',' + f1(r) + ' 0 1,0 ' + f1(2 * r) + ',0a' + f1(r) + ',' + f1(r) + ' 0 1,0 ' + f1(-2 * r) + ',0Z';
 
+/* a petal: a circle painted by an unsteady hand */
+function petalD(x, y, r) {
+  const q = rng('w' + f1(x) + f1(y) + f1(r)), n = 7, p = [], a0 = q() * 6.28;
+  for (let i = 0; i < n; i++) {
+    const a = a0 + i * 6.2832 / n, k = r * (0.9 + q() * 0.28);
+    p.push([x + Math.cos(a) * k, y + Math.sin(a) * k]);
+  }
+  const mid = (a, b) => f2((a[0] + b[0]) / 2) + ',' + f2((a[1] + b[1]) / 2);
+  let d = 'M' + mid(p[n - 1], p[0]);
+  p.forEach((c, i) => { d += 'Q' + f2(c[0]) + ',' + f2(c[1]) + ' ' + mid(c, p[(i + 1) % n]); });
+  return d + 'Z';
+}
+const f2 = n => (Math.round(n * 100) / 100).toString();
+const inUse = kind => PEOPLE.some(p => kind === 'bud' ? p.placeholder : p.tentative);
+
 function blossom(x, y, r, rnd) {
   const out = [], rot = rnd() * 6.28, base = PINKS[Math.floor(rnd() * PINKS.length)];
   for (let i = 0; i < 5; i++) {
     const a = rot + i * 1.2566 + (rnd() - 0.5) * 0.25, d = r * (0.52 + rnd() * 0.08);
-    out.push({ d: circleD(x + Math.cos(a) * d, y + Math.sin(a) * d, r * (0.48 + rnd() * 0.08)),
+    out.push({ d: petalD(x + Math.cos(a) * d, y + Math.sin(a) * d, r * (0.48 + rnd() * 0.08)),
       fill: rnd() < 0.3 ? PINKS[Math.floor(rnd() * PINKS.length)] : base, op: 0.78 + rnd() * 0.15 });
   }
   out.push({ d: circleD(x, y, r * 0.3), fill: C.center, op: 0.85 });
@@ -1340,9 +1419,11 @@ function computeLayout() {
   }
 
   // the painting
-  const ink = [], pencil = [], leaves = [], flowers = [], bases = [];
+  const ink = [], pencil = [], leaves = [], flowers = [], bases = [], blooms = [], spine = new Map();
   // tag what each stroke belongs to, so the spotlight can dim other branches
+  let owner = '';
   function own(o, fn) {
+    owner = o;
     const n = [ink.length, pencil.length, leaves.length, flowers.length];
     fn();
     [ink, pencil, leaves, flowers].forEach((a, i) => { for (let j = n[i]; j < a.length; j++) a[j].o = o; });
@@ -1354,7 +1435,9 @@ function computeLayout() {
       const side = rnd() < 0.5 ? -1 : 1, w = w0 + (w1 - w0) * t, nx = -p.ty * side, ny = p.tx * side;
       if (k < nB) {
         const rad = 6 + rnd() * 4;
-        flowers.push(...blossom(p.x + nx * (w / 2 + rad * 0.3), p.y + ny * (w / 2 + rad * 0.3), rad, rnd));
+        const bx = p.x + nx * (w / 2 + rad * 0.3), by = p.y + ny * (w / 2 + rad * 0.3);
+        flowers.push(...blossom(bx, by, rad, rnd));
+        blooms.push({ x: bx, y: by, o: owner });
       } else {
         const ang = Math.atan2(p.ty, p.tx) + side * (0.6 + rnd() * 0.5);
         leaves.push(leaf(p.x + nx * w * 0.4, p.y + ny * w * 0.4, ang, 11 + rnd() * 6, rnd));
@@ -1377,10 +1460,11 @@ function computeLayout() {
   members.forEach((m, h) => {
     const F = fork.get(h);
     kids.get(h).forEach(k => own('u:' + k, () => {
-      if (stackIdx.has(k) && !stackTop.has(k)) return;
       const K = fork.get(k), dy = F.y - K.y, r = rng('stem' + k), st = stackIdx.has(k);
       const pts = cubicPts(F, { x: F.x + (r() - 0.5) * 50, y: F.y - dy * 0.42 },
-        { x: st ? K.x : K.x + (r() - 0.5) * 50, y: st ? K.y + dy * 0.62 : K.y + dy * 0.48 }, K, 30);
+        { x: st ? K.x : K.x + (r() - 0.5) * 50, y: st ? K.y + dy * 0.62 : K.y + dy * 0.48 }, K, Math.max(30, Math.round(Math.abs(K.x - F.x) / 24)));
+      spine.set('u:' + k, pts);
+      if (st && !stackTop.has(k)) return;
       if (byId.get(k).tentative) {
         pencil.push({ d: line(pts), stroke: C.branch ? branchColour(k) : C.pencil, w: 1.7 * C.pencilW, dash: '6 5', fill: 'none' });
         decorate(pts, 2, 2, r, 0, 1);
@@ -1397,6 +1481,8 @@ function computeLayout() {
     m.forEach(id => own('p:' + id, () => {
       const T = tip.get(id), r = rng('twig' + id), S = { x: F.x, y: F.y + 6 };
       const pts = cubicPts(S, { x: S.x + (T.x - S.x) * 0.15, y: S.y - 16 }, { x: T.x - (T.x - S.x) * 0.4, y: T.y + 8 }, T, 16);
+      spine.set('p:' + id, pts);
+      if (!byId.get(id).placeholder) blooms.push({ x: T.x, y: T.y, o: 'p:' + id, tip: true });
       if (byId.get(id).placeholder) pencil.push({ d: line(pts), stroke: C.branch ? branchColour(id) : C.pencil, w: 1.4 * C.pencilW, dash: '4 4', fill: 'none' });
       else {
         ink.push({ d: taper(pts, 2.8, 1.3, 'twig' + id), fill: branchColour(id) });
@@ -1411,13 +1497,13 @@ function computeLayout() {
   // bounds
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
   const grow = (a, b, c, d) => { x0 = Math.min(x0, a); y0 = Math.min(y0, b); x1 = Math.max(x1, c); y1 = Math.max(y1, d); };
-  tip.forEach(t => grow(t.s < 0 ? t.x - t.lw : t.x - 16, t.kids ? t.y - 26 : t.y - 104, t.s < 0 ? t.x + 16 : t.x + t.lw, t.kids ? t.y + 130 : t.y + 46));
+  tip.forEach(t => grow(t.s < 0 ? t.x - t.lw : t.x - 16, t.kids ? t.y - 26 : t.y - 110, t.s < 0 ? t.x + 16 : t.x + t.lw, t.kids ? t.y + 138 : t.y + 46));
   fork.forEach(f => grow(f.x - 20, f.y - 20, f.x + 20, f.y + 20));
   bases.forEach(b => grow(b.x - 30, b.y - 10, b.x + 30, b.y + 4));
   if (!people.length) { x0 = y0 = 0; x1 = y1 = 100; }
 
   return {
-    byId, people, par, prt, gen, tip, fork, bases,
+    byId, people, par, prt, gen, tip, fork, bases, blooms, spine,
     prims: { ink, pencil, leaves, flowers },
     bounds: { x: x0, y: y0, w: x1 - x0, h: y1 - y0 },
     childrenOf: id => allPeople.filter(q => par.get(q.id).includes(id)),
@@ -1458,7 +1544,7 @@ function drawBud(parent, p, r, prefix, usePhoto) {
 }
 
 /* ---------- polaroids: a small taped photo above each name ---------- */
-const POLA = { W: 56, H: 66, GAP: 18, IN: 4, LIP: 18 };
+const POLA = { W: 60, H: 74, GAP: 16, IN: 4, LIP: 22 };
 function initialsOf(p) {
   if (p.placeholder) return '?';
   const w = norm(p.name).toUpperCase().split(/\s+/).map(x => (x.match(/[A-Z]/) || [''])[0]).filter(Boolean);
@@ -1489,6 +1575,7 @@ function polaroid(g, p, t) {
     img.addEventListener('error', () => img.remove());
   }
   el('rect', { x: -12, y: -H / 2 - 5, width: 24, height: 9, fill: C.tape, transform: 'rotate(' + f1(q.tape) + ')' }, pg);
+  caption(pg, p.id, H / 2 - POLA.LIP / 2 - 1);
 }
 function canvasPolaroid(ctx, p, t, img) {
   const q = polaGeom(p, t), W = POLA.W, H = POLA.H;
@@ -1528,13 +1615,18 @@ function sizeChips() {
     if (x0 === Infinity) return;
     chip.setAttribute('x', f1(x0 - 7)); chip.setAttribute('y', f1(y0 - 2));
     chip.setAttribute('width', f1(x1 - x0 + 14)); chip.setAttribute('height', f1(y1 - y0 + 5));
+    const ul = lab.querySelector('.ul'), nm = lab.querySelector('.nm');
+    if (ul && nm) {
+      const b = nm.getBBox(), a = b.x, z = b.x + b.width - 1, y = +nm.getAttribute('y') + 4.5;
+      ul.setAttribute('d', 'M' + f1(a) + ',' + f1(y + 0.4) + 'Q' + f1((a + z) / 2) + ',' + f1(y + 1.8) + ' ' + f1(z) + ',' + f1(y - 0.3));
+    }
   });
 }
 function renderTree() {
   L = computeLayout();
   chips = [];
   [branchesG, leavesG, flowersG, nodesG].forEach(g => { g.textContent = ''; });
-  L.prims.ink.forEach(p => svgPrim(p, branchesG));
+  L.prims.ink.forEach(p => svgPrim(p, branchesG).setAttribute('stroke', p.fill));   // the outline only shows zoomed out, to keep thin twigs visible
   L.prims.pencil.forEach(p => svgPrim(p, branchesG));
   L.prims.leaves.forEach(p => svgPrim(p, leavesG));
   L.prims.flowers.forEach(p => svgPrim(p, flowersG));
@@ -1556,8 +1648,7 @@ function renderTree() {
     rows.forEach(r => {
       el('text', { class: r.cls, x: lx, y: r.y, 'text-anchor': anchor }, lab).textContent = r.txt;
       if (r.cls === 'nm' && !p.placeholder && C.branch) {
-        const uw = estW(r), ux0 = anchor === 'end' ? lx - uw : lx;
-        el('line', { x1: ux0, y1: r.y + 5, x2: ux0 + uw, y2: r.y + 5, stroke: branchColour(p.id), 'stroke-width': 2.2, 'stroke-linecap': 'round', opacity: 0.9 }, lab);
+        el('path', { class: 'ul', stroke: branchColour(p.id) }, lab);
       }
       if (r.cls === 'tg') {
         const ux = t.s < 0 ? lx - 82 : lx;
@@ -1571,8 +1662,8 @@ function renderTree() {
   if (sel) markSelected();
   buildCull();
   renderOverlays();
+  drawWay(false);
   applySpot();
-  svg.classList.toggle('big', L.people.length > 180);
   syncFoldAll();
 }
 /* viewport culling: only paint what's near the screen (matters past a few hundred people) */
@@ -1599,7 +1690,7 @@ function buildCull() {
 }
 function cull(force) {
   if (!cullGroups.length) return;
-  const r = svg.getBoundingClientRect();
+  const r = stageBox();
   if (!force && cullAt && Math.abs(cam.k / cullAt.k - 1) < 0.15 && Math.abs(cam.x - cullAt.x) < r.width * 0.25 && Math.abs(cam.y - cullAt.y) < r.height * 0.25) return;
   cullAt = { x: cam.x, y: cam.y, k: cam.k };
   const mx = r.width * 0.6, my = r.height * 0.6;
@@ -1642,12 +1733,24 @@ function markSelected() {
 /* ---------- camera ---------- */
 const cam = { x: 0, y: 0, k: 1 };
 let anim = null;
-function apply() { camG.setAttribute('transform', 'translate(' + cam.x + ',' + cam.y + ') scale(' + cam.k + ')'); onCamera(); }
+/* where the drawing sits on the page, measured only when it changes */
+let box = null;
+const stageBox = () => box || (box = svg.getBoundingClientRect());
+if (window.ResizeObserver) new ResizeObserver(() => { box = null; }).observe(svg);
+/* the tree can't be dragged right off the page */
+function keepInView() {
+  if (!L) return;
+  const b = L.bounds, r = stageBox(), m = Math.min(110, r.width * 0.25);
+  if (!r.width) return;
+  cam.x = clamp(cam.x, m - (b.x + b.w) * cam.k, r.width - m - b.x * cam.k);
+  cam.y = clamp(cam.y, m - (b.y + b.h) * cam.k, r.height - m - b.y * cam.k);
+}
+function apply() { keepInView(); camG.setAttribute('transform', 'translate(' + cam.x + ',' + cam.y + ') scale(' + cam.k + ')'); onCamera(); }
 function stopAnim() { if (anim) { cancelAnimationFrame(anim); anim = null; } }
-function animateTo(t) {
+function animateTo(t, ms) {
   stopAnim();
   if (reduceMotion.matches) { Object.assign(cam, t); apply(); return; }
-  const s = { x: cam.x, y: cam.y, k: cam.k }, t0 = performance.now(), D = 420;
+  const s = { x: cam.x, y: cam.y, k: cam.k }, t0 = performance.now(), D = ms || 420;
   const step = now => {
     const u = clamp((now - t0) / D, 0, 1);
     const e = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
@@ -1655,6 +1758,19 @@ function animateTo(t) {
     apply();
     anim = u < 1 ? requestAnimationFrame(step) : null;
   };
+  anim = requestAnimationFrame(step);
+}
+function glideOn(vx, vy) {
+  if (!LOOK.glide || reduceMotion.matches || Math.hypot(vx, vy) < 0.25) return;
+  let last = performance.now();
+  const step = now => {
+    const dt = Math.min(40, now - last); last = now;
+    cam.x += vx * dt; cam.y += vy * dt;
+    const f = Math.pow(0.996, dt); vx *= f; vy *= f;
+    apply();
+    anim = Math.hypot(vx, vy) > 0.03 ? requestAnimationFrame(step) : null;
+  };
+  stopAnim();
   anim = requestAnimationFrame(step);
 }
 function viewArea() {
@@ -1690,8 +1806,8 @@ function zoomAt(px, py, f) {
   cam.x = px - (px - cam.x) * r; cam.y = py - (py - cam.y) * r; cam.k = k2;
   apply();
 }
-function zoomButton(f) {
-  const r = svg.getBoundingClientRect(), px = r.width / 2, py = r.height / 2;
+function zoomButton(f, at) {
+  const r = svg.getBoundingClientRect(), px = at ? at.x : r.width / 2, py = at ? at.y : r.height / 2;
   const k2 = clamp(cam.k * f, MIN_K, MAX_K), q = k2 / cam.k;
   animateTo({ k: k2, x: px - (px - cam.x) * q, y: py - (py - cam.y) * q });
 }
@@ -1710,14 +1826,14 @@ function growIn() {
   const step = now => {
     const u = clamp((now - t0) / D, 0, 1);
     c.setAttribute('r', (rMax * (1 - Math.pow(1 - u, 2.2))).toFixed(1));
-    if (u < 1) requestAnimationFrame(step); else { sceneG.removeAttribute('clip-path'); setTimeout(() => svg.classList.remove('growing'), 2600); }
+    if (u < 1) requestAnimationFrame(step); else { sceneG.removeAttribute('clip-path'); shake(10); setTimeout(() => svg.classList.remove('growing'), 2600); }
   };
   requestAnimationFrame(step);
 }
 
 /* ---------- pointer: pan, pinch, tap ---------- */
 const ptrs = new Map();
-let drag = null, pinch = null;
+let drag = null, pinch = null, trail = [], lastTap = null;
 function local(pt) { const r = svg.getBoundingClientRect(); return { x: pt.x - r.left, y: pt.y - r.top }; }
 function pinchState() {
   const [a, b] = [...ptrs.values()];
@@ -1725,7 +1841,7 @@ function pinchState() {
 }
 svg.addEventListener('pointerdown', e => {
   if (e.button !== undefined && e.button > 0) return;
-  stopAnim();
+  stopAnim(); trail = [];
   try { svg.setPointerCapture(e.pointerId); } catch (err) {}
   ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
   if (ptrs.size === 1) {
@@ -1743,7 +1859,12 @@ svg.addEventListener('pointermove', e => {
   ptrs.set(e.pointerId, cur);
   if (ptrs.size === 1 && drag) {
     if (!drag.moved && Math.hypot(cur.x - drag.sx, cur.y - drag.sy) > 5) { drag.moved = true; svg.classList.add('dragging'); }
-    if (drag.moved) { cam.x += cur.x - prev.x; cam.y += cur.y - prev.y; apply(); }
+    if (drag.moved) {
+      cam.x += cur.x - prev.x; cam.y += cur.y - prev.y; apply();
+      const now = performance.now();
+      trail.push({ x: cur.x, y: cur.y, t: now });
+      while (trail.length > 2 && now - trail[0].t > 90) trail.shift();
+    }
   } else if (ptrs.size === 2 && pinch) {
     const now = pinchState(), m = local(now.m);
     cam.x += now.m.x - pinch.m.x; cam.y += now.m.y - pinch.m.y;
@@ -1764,7 +1885,19 @@ function endPointer(e) {
     if (drag && !drag.moved && e.type === 'pointerup') {
       if (drag.fold) toggleFold(drag.fold);
       else if (drag.fam) toggleFold(drag.fam, true);
-      else if (drag.id) select(drag.id, true); else closeCard();
+      else if (drag.id) select(drag.id, true);
+      else {
+        const m = local({ x: e.clientX, y: e.clientY }), now = performance.now();
+        if (lastTap && now - lastTap.t < 320 && Math.hypot(m.x - lastTap.x, m.y - lastTap.y) < 30) { zoomButton(1.9, m); lastTap = null; }
+        else { lastTap = { x: m.x, y: m.y, t: now }; closeCard(); }
+      }
+    } else if (drag && drag.moved && trail.length > 1 && e.type === 'pointerup') {
+      const a = trail[0], b = trail[trail.length - 1], dt = Math.max(8, b.t - a.t);
+      if (performance.now() - b.t < 60) {
+        const vx = (b.x - a.x) / dt, vy = (b.y - a.y) / dt;
+        glideOn(vx, vy);
+        if (Math.hypot(vx, vy) > 1.1) shake(8, vx, vy);
+      }
     }
     drag = null; pinch = null;
     svg.classList.remove('dragging');
@@ -1802,14 +1935,14 @@ function openCard(id) {
   const children = L.childrenOf(id);
   const fd = fullDates(p);
   let html = '<div class="grab"></div><button class="x" aria-label="Close">&times;</button>' +
-    '<div class="hd"><svg class="big" viewBox="-24 -24 48 48"></svg><div><h2>' + esc(p.name || p.id) + '</h2>' +
+    '<div class="hd"><svg class="big" viewBox="-37 -45 74 90"></svg><div><h2>' + esc(p.name || p.id) + '</h2>' +
     (fd ? '<div class="dates">' + esc(fd) + '</div>' : '') +
-    (p.tentative ? '<span class="tag">link to confirm</span>' : '') + '</div></div>' +
+    (p.tentative ? '<span class="tag">link to confirm</span>' : '') + meButton(p) + '</div></div>' + wayLine(id) +
     (p.note ? '<p class="note">' + esc(p.note) + '</p>' : '');
   const pics = photosOf(id);
   if (pics.length) {
     html += '<h3>Photos <span class="ct">' + pics.length + '</span></h3><div class="pics">' +
-      pics.map((a, i) => '<button class="pic" data-pic="' + i + '" aria-label="' + esc(a.title) + '"><img src="' + esc(a.src) + '" alt="" loading="lazy"' +
+      pics.map((a, i) => '<button class="pic" data-pic="' + i + '" aria-label="' + esc(a.title) + '"><img src="' + esc(thumbOf(a.src)) + '" data-full="' + esc(a.src) + '" alt="" loading="lazy" decoding="async"' +
         (a.w ? ' width="' + a.w + '" height="' + a.h + '"' : '') + '><span>' + esc(a.title) + '</span></button>').join('') + '</div>';
   }
   const section = (title, list, label) => list.length
@@ -1818,20 +1951,40 @@ function openCard(id) {
     section('Children', children, 'child');
   card.innerHTML = html;
   card.classList.toggle('isghost', !!p.placeholder);
-  drawBud(card.querySelector('.big'), p, 16, 'card-');
+  bigPolaroid(card.querySelector('.big'), p);
   card.querySelectorAll('[data-mini]').forEach((s, i) => miniBud(s, L.byId.get(s.getAttribute('data-mini')), 'li' + i + '-'));
+  card.querySelectorAll('img[data-full]').forEach(im => im.addEventListener('error', () => { im.src = im.dataset.full; }, { once: true }));
+  card.style.transform = '';
   card.classList.add('open');
   card.setAttribute('aria-hidden', 'false');
   card.scrollTop = 0;
 }
 /* ---------- family album: photos in each card, shown large in a lightbox ---------- */
 const albumList = (typeof ALBUM !== 'undefined' && Array.isArray(ALBUM)) ? ALBUM.filter(a => a && a.src) : [];
+/* small copies for the card, in photos/album/thumbs with the same file name.
+   A new photo without one still works: the card uses the full photo instead. */
+function thumbOf(src) { return /^photos\/album\/[^/]+$/.test(src) ? src.replace('photos/album/', 'photos/album/thumbs/') : src; }
+/* tap the open photo to read it up close, tap again to step back */
+function readUpClose(e) {
+  const on = !lb.classList.contains('read');
+  const r = lbImg.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+  lb.classList.toggle('read', on);
+  lbImg.style.width = '';
+  if (on) {
+    const w = Math.max(lbImg.naturalWidth || 0, r.width * 1.6);
+    lbImg.style.width = Math.round(w) + 'px';
+    lb.scrollTo(fx * lbImg.offsetWidth - lb.clientWidth / 2, fy * lbImg.offsetHeight - lb.clientHeight / 2);
+  }
+}
 function photosOf(id) { return albumList.filter(a => (a.people || []).includes(id)); }
 const lb = document.getElementById('lightbox'), lbImg = lb.querySelector('img'), lbT = lb.querySelector('h2'),
   lbC = lb.querySelector('p'), lbN = lb.querySelector('.lbn'), lbPrev = lb.querySelector('.prev'), lbNext = lb.querySelector('.next');
 let lbList = [], lbI = 0, lbReturn = null;
 function showPic() {
   const a = lbList[lbI];
+  lb.classList.remove('read'); lbImg.style.width = '';
+  lbImg.style.backgroundImage = 'url("' + thumbOf(a.src) + '")';   // the small copy shows while the big one arrives
+  if (a.w) { lbImg.width = a.w; lbImg.height = a.h; } else { lbImg.removeAttribute('width'); lbImg.removeAttribute('height'); }
   lbImg.src = a.src; lbImg.alt = a.title;
   lbT.textContent = a.title; lbC.textContent = a.caption || '';
   const many = lbList.length > 1;
@@ -1853,6 +2006,7 @@ function closeLightbox() {
 }
 function stepPic(d) { if (lbList.length > 1) { lbI = (lbI + d + lbList.length) % lbList.length; showPic(); } }
 lb.addEventListener('click', e => {
+  if (e.target === lbImg) { readUpClose(e); return; }
   if (e.target.closest('.x') || e.target === lb) closeLightbox();
   else if (e.target.closest('.prev')) stepPic(-1);
   else if (e.target.closest('.next')) stepPic(1);
@@ -1868,7 +2022,7 @@ lb.addEventListener('keydown', e => {
   }
 });
 let lbTouch = null;
-lb.addEventListener('touchstart', e => { lbTouch = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+lb.addEventListener('touchstart', e => { lbTouch = e.touches.length === 1 && !lb.classList.contains('read') ? e.touches[0].clientX : null; }, { passive: true });
 lb.addEventListener('touchend', e => {
   if (lbTouch === null) return;
   const dx = e.changedTouches[0].clientX - lbTouch; lbTouch = null;
@@ -1879,15 +2033,19 @@ function closeCard() {
   card.classList.remove('open');
   card.setAttribute('aria-hidden', 'true');
   sel = null;
+  card.style.transform = '';
   markSelected();
+  drawWay(false);
   applySpot();
 }
 function select(id, fly) {
   if (!L.byId.has(id)) return;
   ensureVisible(id);
+  if (me) ensureVisible(me);
   sel = id;
   markSelected();
   openCard(id);
+  drawWay(true);
   applySpot();
   if (fly) flyTo(id);
 }
@@ -1896,36 +2054,103 @@ card.addEventListener('click', e => {
   if (pic) { openLightbox(photosOf(sel), +pic.getAttribute('data-pic'), pic); return; }
   const go = e.target.closest('[data-go]');
   if (go) { select(go.getAttribute('data-go'), true); return; }
+  if (e.target.closest('[data-me]')) { setMe(me === sel ? '' : sel); return; }
+  if (e.target.closest('[data-walk]')) { walkWay(); return; }
   if (e.target.closest('.x')) closeCard();
 });
+/* on a phone, pull the card down to put it away */
+let pull = null;
+card.addEventListener('pointerdown', e => {
+  if (!narrowMQ.matches || !e.target.closest('.grab')) return;
+  pull = { y: e.clientY, t: performance.now() };
+  card.style.transition = 'none';
+  try { card.setPointerCapture(e.pointerId); } catch (err) {}
+});
+card.addEventListener('pointermove', e => { if (pull) card.style.transform = 'translateY(' + Math.max(0, e.clientY - pull.y) + 'px)'; });
+function endPull(e) {
+  if (!pull) return;
+  const d = e.clientY - pull.y, quick = d > 20 && performance.now() - pull.t < 220;
+  pull = null;
+  card.style.transition = '';
+  if (d > 90 || quick) closeCard(); else card.style.transform = '';
+}
+card.addEventListener('pointerup', endPull);
+card.addEventListener('pointercancel', endPull);
 
 /* ---------- search ---------- */
 const input = document.getElementById('q');
 const results = document.getElementById('results');
+let picking = false, at = -1;   // picking = choosing who you are
+const plain = s => norm(s).replace(/[‘’ʼ`´]/g, "'");   // iPads type a curly apostrophe
+/* names first, then nicknames and anything else in the notes */
 function matches(q) {
-  q = norm(q.trim());
-  return q ? L.all.filter(p => norm(p.name).includes(q)) : [];
+  q = plain(q.trim());
+  if (!q) return [];
+  const hits = [];
+  L.all.forEach((p, i) => {
+    if (picking && p.placeholder) return;
+    const n = plain(p.name), at = n.indexOf(q);
+    if (at === 0) hits.push([0, i, p]);
+    else if (at > 0) hits.push([/[\s'"(.-]/.test(n[at - 1]) ? 1 : 2, i, p]);
+    else if (q.length > 2) {
+      const note = plain(p.note), j = note.search(new RegExp('(^|[^a-z])' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+      if (j < 0) return;
+      const nick = /(known|goes by|called|and|poppy|nanny)[^.;:]*$/.test(note.slice(Math.max(0, j - 42), j + 1)) && /known|goes by|called/.test(note.slice(Math.max(0, j - 60), j + 1));
+      hits.push([nick ? 3 : 4, i, p, snippet(String(p.note), j, q.length)]);
+    }
+  });
+  return hits.sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(h => ({ p: h[2], why: h[3] }));
 }
-function hideResults() { results.hidden = true; results.innerHTML = ''; }
+function snippet(t, j, n) {
+  let a = Math.max(0, j - 22), b = Math.min(t.length, j + n + 22);
+  if (a) a = t.indexOf(' ', a) + 1;
+  if (b < t.length) b = t.lastIndexOf(' ', b);
+  return (a ? '…' : '') + t.slice(a, Math.max(b, j + n + 1)).trim() + (b < t.length ? '…' : '');
+}
+/* tells apart two people with the same name */
+function aside(p) {
+  if (me && me !== p.id && !picking) { const k = kinOf(me, p.id); if (k) return k.text; }
+  const ds = shortDates(p), up = L.par.get(p.id).map(q => shortName(L.byId.get(q))), w = [...L.prt.get(p.id)].map(q => shortName(L.byId.get(q)));
+  return ds || (up.length ? 'child of ' + up.join(' & ') : w.length ? 'with ' + w.join(' & ') : '');
+}
+function hideResults() { results.hidden = true; results.innerHTML = ''; at = -1; }
 function showResults() {
   const m = matches(input.value).slice(0, 8);
-  results.innerHTML = m.map(p => '<li><button data-go="' + esc(p.id) + '">' + esc(p.name || p.id) + '</button></li>').join('');
+  at = -1;
+  results.innerHTML = m.map(h => '<li><button data-go="' + esc(h.p.id) + '">' + esc(h.p.name || h.p.id) + '<i>' + esc(h.why || aside(h.p)) + '</i></button></li>').join('');
   results.hidden = !m.length;
 }
-function goTo(id) { hideResults(); input.blur(); select(id, true); }
+function goTo(id) {
+  const was = picking;
+  hideResults(); input.blur();
+  if (was) { endPick(); setMe(id); } else select(id, true);
+}
+function startPick() { picking = true; input.value = ''; input.placeholder = 'your name'; input.focus(); }
+function endPick() {
+  hideResults();
+  if (picking) { picking = false; input.value = ''; input.placeholder = 'search'; }
+}
 input.addEventListener('input', showResults);
 input.addEventListener('keydown', e => {
-  if (e.key === 'Enter') { const m = matches(input.value); if (m[0]) goTo(m[0].id); }
-  else if (e.key === 'Escape') { input.value = ''; hideResults(); input.blur(); e.stopPropagation(); }
+  const list = [...results.querySelectorAll('button')];
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    if (!list.length) return;
+    e.preventDefault();
+    at = (at + (e.key === 'ArrowDown' ? 1 : -1) + list.length) % list.length;
+    list.forEach((b, i) => b.classList.toggle('at', i === at));
+    list[at].scrollIntoView({ block: 'nearest' });
+  }
+  else if (e.key === 'Enter') { const b = list[Math.max(0, at)]; if (b) goTo(b.getAttribute('data-go')); }
+  else if (e.key === 'Escape') { input.value = ''; endPick(); input.blur(); e.stopPropagation(); }
 });
 results.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) goTo(b.getAttribute('data-go')); });
-document.addEventListener('pointerdown', e => { if (!e.target.closest('.search')) hideResults(); });
+document.addEventListener('pointerdown', e => { if (!e.target.closest('.search') && !e.target.closest('#meBtn')) endPick(); });
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
   if (!lb.hidden) closeLightbox();
   else if (!themeMenu.hidden) closeThemes(true);
   else if (!help.hidden) closeHelp();
-  else if (!results.hidden) hideResults(); else closeCard();
+  else if (!results.hidden || picking) endPick(); else closeCard();
 });
 
 /* ---------- export: paint the whole tree onto a canvas ---------- */
@@ -1962,7 +2187,7 @@ function spaced(ctx, text, x, y, spacing, align) {
 function drawExport(photos) {
   const b = L.bounds, PAD = 56, HEAD = 96, FOOT = 64;
   const W = Math.ceil(b.w + PAD * 2), H = Math.ceil(b.h + PAD * 2 + HEAD + FOOT);
-  const S = Math.min(2, 8000 / Math.max(W, H));
+  const S = Math.min(2, 8000 / Math.max(W, H), Math.sqrt(16e6 / (W * H)));   // iPads refuse a canvas over about 16 million dots
   const cv = document.createElement('canvas');
   cv.width = Math.round(W * S); cv.height = Math.round(H * S);
   const ctx = cv.getContext('2d');
@@ -2004,7 +2229,7 @@ function drawExport(photos) {
   if (TREE.planted) spaced(ctx, TREE.planted.toUpperCase(), 28, H - 28, 2, 'left');
   ctx.font = '10px ' + MONO; ctx.fillStyle = C.inkSoft;
   let lx = W - 28;
-  const items = [['to add', 'bud'], ['to confirm', 'pencil'], ['confirmed', 'ink']];
+  const items = [['to add', 'bud'], ['to confirm', 'pencil'], ['confirmed', 'ink']].filter(([, k]) => k === 'ink' || inUse(k));
   items.forEach(([label, kind]) => {
     const tw = ctx.measureText(label).width;
     ctx.textAlign = 'right'; ctx.fillText(label, lx, H - 28);
@@ -2025,6 +2250,7 @@ const saveBtn = document.getElementById('save');
 saveBtn.addEventListener('click', async () => {
   saveBtn.disabled = true;
   const label = saveBtn.textContent;
+  let failed = false;
   saveBtn.textContent = 'Saving…';
   try {
     try { await Promise.all([document.fonts.load('34px "Patrick Hand SC"'), document.fonts.load('10px "Space Mono"')]); } catch (e) {}
@@ -2038,10 +2264,11 @@ saveBtn.addEventListener('click', async () => {
       a.href = url; a.download = 'dalessio-family-tree.png';
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 4000);
-    }
+    } else failed = true;
   } finally {
     saveBtn.disabled = false;
-    saveBtn.textContent = label;
+    saveBtn.textContent = failed ? "Couldn't save" : label;
+    if (failed) setTimeout(() => { saveBtn.textContent = label; }, 2600);
   }
 });
 
@@ -2070,7 +2297,7 @@ function famName(h) {
 const hiddenCount = h => L.descAll(h) - L.membersAll.get(h).length;
 
 function renderOverlays() {
-  famsG.textContent = ''; badgesG.textContent = ''; famLabels = [];
+  famsG.textContent = ''; badgesG.textContent = ''; famLabels = []; farAt = 0;
   L.members.forEach((m, h) => {
     if (!L.kidsAll.get(h).length) return;
     const F = L.fork.get(h), n = hiddenCount(h), isF = folded.has(h), name = famName(h);
@@ -2088,17 +2315,15 @@ function renderOverlays() {
     el('rect', { x: -w / 2, y: -10, width: w, height: 20, rx: 10 }, b);
     el('text', { x: 0, y: 4 }, b).textContent = txt;
 
-    // family label for the far zoom level
-    const g = el('g', { class: 'fam', 'data-fam': h, role: 'button', tabindex: -1 }, famsG);
-    const inner = el('g', {}, g);
-    const rect = el('rect', { rx: 10 }, inner);
-    const fnT = el('text', { class: 'fn', x: 0, y: 0 }, inner);
+    // family label for the far zoom level: lettering on the branch, no box
+    const g = el('g', { class: 'fam', 'data-fam': h, role: 'button', tabindex: -1, 'aria-label': name + ', ' + L.descAll(h) + ' people' }, famsG);
+    const small = narrowMQ.matches, tw = Math.max(name.length * (small ? 8.4 : 9.8), 60) + 8;
+    el('rect', { x: -tw / 2, y: -19, width: tw, height: 40 }, g);
+    const fnT = el('text', { class: 'fn', x: 0, y: 0 }, g);
     fnT.textContent = name;
-    if (C.branch) { const bc = branchColour(h); rect.style.stroke = bc; fnT.style.fill = bc; }
-    el('text', { class: 'fc', x: 0, y: 17 }, inner).textContent = (L.descAll(h)) + ' people' + (isF ? ' · folded' : '');
-    const tw = Math.max(name.length * 10.5, 90) + 24;
-    rect.setAttribute('x', -tw / 2); rect.setAttribute('y', -20); rect.setAttribute('width', tw); rect.setAttribute('height', 46);
-    famLabels.push({ g, inner, x: F.x, y: F.y - 70, size: L.descAll(h), w: tw, h: 46, gen: L.gen.get(h) });
+    if (C.branch) fnT.style.fill = branchColour(h);
+    el('text', { class: 'fc', x: 0, y: 14 }, g).textContent = L.descAll(h) + (isF ? ' people · folded' : ' people');
+    famLabels.push({ g, id: h, x: F.x, y: F.y, size: L.descAll(h), w: tw, gen: L.gen.get(h) });
   });
   famLabels.sort((a, b) => b.size - a.size || a.gen - b.gen);
   buildMini();
@@ -2115,25 +2340,30 @@ function onCamera() {
   cull(false);
   const next = cam.k < LOD_FAR ? 'far' : cam.k < LOD_MID ? 'mid' : 'near';
   if (next !== lod) { if (lod) svg.classList.remove('lod-' + lod); lod = next; svg.classList.add('lod-' + lod); }
+  paintFar(false);
   queueOverlay();
 }
 function layoutFamLabels() {
   if (lod !== 'far') return;
-  const s = 1 / cam.k, placedB = [], r = svg.getBoundingClientRect();
+  const s = 1 / cam.k, taken = [], r = stageBox(), tiny = cam.k < 0.12;   // on a phone the whole tree only has room for the big families
   famLabels.forEach(f => {
-    const sx = cam.x + f.x * cam.k, sy = cam.y + f.y * cam.k;
-    const box = { x0: sx - f.w / 2 - 6, x1: sx + f.w / 2 + 6, y0: sy - 24, y1: sy + 30 };
-    const off = box.x1 < 0 || box.x0 > r.width || box.y1 < 0 || box.y0 > r.height;
-    const hit = placedB.some(b => box.x0 < b.x1 && box.x1 > b.x0 && box.y0 < b.y1 && box.y1 > b.y0);
-    const show = !off && !hit;
-    f.g.style.display = show ? '' : 'none';
-    if (show) {
-      placedB.push(box);
-      f.g.setAttribute('transform', 'translate(' + f1(f.x) + ',' + f1(f.y) + ') scale(' + s.toFixed(4) + ')');
-    }
+    const sx = cam.x + f.x * cam.k, sy = cam.y + f.y * cam.k, side = f.w / 2 + 12;
+    // try under the fork, over it, then either side; the biggest families choose first
+    const spot = tiny && f.size < 8 ? null : (tiny ? [[0, 26], [0, -34], [0, 44], [0, -52]] : [[0, 28], [0, -30], [side, 6], [-side, 6]]).find(([ox, oy]) => {
+      const b = [sx + ox - f.w / 2 - 3, sy + oy - 17, sx + ox + f.w / 2 + 3, sy + oy + 18];
+      if (b[0] < 0 || b[2] > r.width || b[1] < 0 || b[3] > r.height) return false;
+      if (taken.some(t => b[0] < t[2] && b[2] > t[0] && b[1] < t[3] && b[3] > t[1])) return false;
+      taken.push(b);
+      return true;
+    });
+    f.g.style.display = spot ? '' : 'none';
+    if (!spot) return;
+    f.g.style.opacity = spotSet && !spotSet.has(f.id) ? 0.25 : '';
+    f.g.setAttribute('transform', 'translate(' + f1(f.x + spot[0] * s) + ',' + f1(f.y + spot[1] * s) + ') scale(' + s.toFixed(4) + ')');
   });
 }
 function layoutGens() {
+  if (lod === 'near') return;   // the markers are hidden up close
   const gens = new Map();
   L.people.forEach(p => { const g = L.gen.get(p.id); gens.set(g, (gens.get(g) || 0) + 1); });
   const r = svg.getBoundingClientRect();
@@ -2155,7 +2385,7 @@ function buildMini() {
   const show = fitK < LOD_MID && L.people.length > 12;
   mini.hidden = !show;
   if (!show) { miniBase = null; return; }
-  const W = 210, H = Math.round(clamp(W * b.h / b.w, 70, 150)), dpr = window.devicePixelRatio || 1;
+  const W = narrowMQ.matches ? 132 : 210, H = Math.round(clamp(W * b.h / b.w, narrowMQ.matches ? 48 : 70, 150)), dpr = window.devicePixelRatio || 1;
   mini.style.width = W + 'px'; mini.style.height = H + 'px';
   mini.width = W * dpr; mini.height = H * dpr;
   const k = Math.min((W - 16) / b.w, (H - 16) / b.h);
@@ -2179,7 +2409,7 @@ function buildMini() {
 }
 function drawMini() {
   if (!miniBase) return;
-  const c = mini.getContext('2d'), T = miniT, r = svg.getBoundingClientRect();
+  const c = mini.getContext('2d'), T = miniT, r = stageBox();
   c.setTransform(1, 0, 0, 1, 0, 0);
   c.clearRect(0, 0, mini.width, mini.height);
   c.drawImage(miniBase, 0, 0);
@@ -2216,7 +2446,8 @@ function openOneLevel(h) {
 function toggleFold(h, drill) {
   const hadFocus = !!(document.activeElement && document.activeElement.closest && document.activeElement.closest('.fold'));
   const F0 = L.fork.get(h), sx = cam.x + F0.x * cam.k, sy = cam.y + F0.y * cam.k;
-  if (drill || folded.has(h)) openOneLevel(h); else folded.add(h);
+  if (drill && !folded.has(h)) { flyToFamily(h); return; }   // already open: just go there
+  if (folded.has(h)) openOneLevel(h); else folded.add(h);
   renderTree();
   if (sel && !L.tip.has(sel)) closeCard();
   const F1 = L.fork.get(h);
@@ -2270,6 +2501,11 @@ function flyToFamily(h) {
   walk(h);
   const v = viewArea(), rail = narrowMQ.matches ? 64 : 96;
   const k = clamp(Math.min((v.w - rail - 40) / (x1 - x0), (v.h - 60) / (y1 - y0)), MIN_K, 1.3);
+  if (k < 0.62) {   // too wide to read all at once: go to the couple, with their children's branches in view
+    const F = L.fork.get(h), kk = v.w < 620 ? 0.84 : 0.66;
+    animateTo({ k: kk, x: v.w / 2 - F.x * kk, y: v.h * 0.66 - F.y * kk }, 600);
+    return;
+  }
   animateTo({ k, x: rail + (v.w - rail - 20) / 2 - (x0 + x1) / 2 * k, y: v.h / 2 - (y0 + y1) / 2 * k });
 }
 
@@ -2288,26 +2524,328 @@ function lineageOf(id) {
 function applySpot() {
   const on = sel && L.tip.has(sel);
   svg.classList.toggle('spot', !!on);
-  if (!on) return;
+  if (!on) { spotSet = null; paintFar(true); return; }
   const set = lineageOf(sel);
+  if (way) way.people.forEach(id => set.add(id));
   sceneG.querySelectorAll('[data-o]').forEach(n => {
     const o = n.getAttribute('data-o');
     n.classList.toggle('lit', set.has(o.slice(2)));
   });
   nodesG.querySelectorAll('.node').forEach(n => n.classList.toggle('lit', set.has(n.getAttribute('data-id'))));
+  spotSet = set; paintFar(true);
 }
+
+/* ---------- zoomed out: the whole tree in bloom ----------
+   All the blossoms become a handful of shapes, drawn bigger the further away you are. */
+const farG = document.getElementById('far');
+let spotSet = null, farAt = 0;
+function paintFar(force) {
+  if (lod !== 'far') return;
+  const k = Math.pow(2, Math.round(Math.log2(cam.k) * 2) / 2);
+  if (!force && k === farAt) return;
+  farAt = k;
+  farG.textContent = '';
+  const size = clamp(LOOK.farBloom * clamp(k / 0.2, 0.4, 1) / k, 9, 64);
+  wayG.style.setProperty('--pb', (size / 9 * 1.15).toFixed(2));
+  branchesG.style.setProperty('--fat', clamp(0.55 / k, 0, 6).toFixed(2));
+  [true, false].forEach(lit => {
+    const list = L.blooms.filter(b => (!spotSet || spotSet.has(b.o.slice(2))) === lit);
+    if (!list.length) return;
+    const petals = PINKS.map(() => ''), hearts = [];
+    list.forEach(b => {
+      const q = rng('far' + f1(b.x) + f1(b.y)), r = size * (b.tip ? 1.1 : 0.8) * (0.8 + q() * 0.4), rot = q() * 6.28, n = Math.floor(q() * PINKS.length);
+      for (let i = 0; i < 5; i++) petals[n] += circleD(b.x + Math.cos(rot + i * 1.2566) * r * 0.56, b.y + Math.sin(rot + i * 1.2566) * r * 0.56, r * 0.5);
+      hearts.push(circleD(b.x, b.y, r * 0.26));
+    });
+    const g = el('g', { opacity: lit ? 0.92 : 0.2 }, farG);
+    petals.forEach((d, i) => { if (d) el('path', { d, fill: PINKS[i] }, g); });
+    el('path', { d: hearts.join(''), fill: C.center, opacity: 0.8 }, g);
+  });
+}
+
+/* =====================================================================
+   WHO ARE YOU?
+   Pick yourself once and the tree speaks from where you sit: a caption on
+   every polaroid, who each person is to you, and the way between you.
+   Kept in this browser only. Everything is worked out from parents and
+   partners above; nothing here needs editing when the family grows.
+   ===================================================================== */
+let me = '';
+try { const m = localStorage.getItem('dalessio-tree-me') || ''; if (PEOPLE.some(p => p.id === m && !p.placeholder)) me = m; } catch (e) {}
+function setMe(id) {
+  me = id;
+  try { if (id) localStorage.setItem('dalessio-tree-me', id); else localStorage.removeItem('dalessio-tree-me'); } catch (e) {}
+  paintMe();
+  renderTree();
+  if (id) { ensureVisible(id); select(id, true); }
+  else if (sel) openCard(sel);
+}
+const meBtn = document.getElementById('meBtn');
+function paintMe() {
+  const p = me && PEOPLE.find(q => q.id === me), sv = meBtn.querySelector('svg');
+  bigPolaroid(sv, p || { id: 'you', name: '?', placeholder: false }, true);
+  meBtn.querySelector('span').textContent = p ? shortName(p) : 'Who are you?';
+  meBtn.setAttribute('aria-label', p ? 'You are ' + p.name + '. Go to your place on the tree' : 'Who are you? Pick your name');
+}
+meBtn.addEventListener('click', () => { if (me) select(me, true); else if (picking) endPick(); else startPick(); });
+
+/* the same taped polaroid as on the tree, for the card and the button */
+function bigPolaroid(sv, p, bare) {
+  sv.textContent = '';
+  const r = rng('pola' + p.id), W = POLA.W, H = POLA.H, x = -W / 2 + POLA.IN, y = -H / 2 + POLA.IN, w = W - POLA.IN * 2, h = H - POLA.IN - POLA.LIP;
+  const g = el('g', { transform: 'rotate(' + f1((r() - 0.5) * 8) + ')' }, sv);
+  if (p.placeholder) {
+    el('rect', { x: -W / 2, y: -H / 2, width: W, height: H, rx: 2, fill: 'none', stroke: C.branch ? branchColour(p.id) : C.pencil, 'stroke-width': 1.2, 'stroke-dasharray': '3 3' }, g);
+  } else {
+    el('rect', { x: -W / 2 + 1.5, y: -H / 2 + 2.5, width: W, height: H, rx: 2, fill: C.polaShadow }, g);
+    el('rect', { x: -W / 2, y: -H / 2, width: W, height: H, rx: 2, fill: C.polaFrame, stroke: C.polaEdge, 'stroke-width': 0.8 }, g);
+    el('rect', { x, y, width: w, height: h, fill: C.polaInner }, g);
+  }
+  el('text', { class: 'pinit', x: 0, y: y + h / 2 + 7 }, g).textContent = initialsOf(p);
+  if (p.photo && !p.placeholder) {
+    const im = el('image', { href: p.photo, x, y, width: w, height: h, preserveAspectRatio: 'xMidYMid slice' }, g);
+    im.addEventListener('error', () => im.remove());
+  }
+  if (!p.placeholder) el('rect', { x: -13, y: -H / 2 - 5, width: 26, height: 10, fill: C.tape, transform: 'rotate(' + f1((r() - 0.5) * 12) + ')' }, g);
+  if (!bare) caption(g, p.id, H / 2 - POLA.LIP / 2 - 1);
+}
+/* handwriting on the white edge of a polaroid */
+function caption(g, id, y) {
+  if (!me) return;
+  const k = id === me ? { tag: 'you' } : kinOf(me, id);
+  if (!k || !k.tag) return;
+  let lines = [k.tag];
+  if (k.tag.length > 10) {
+    const cuts = [...k.tag.matchAll(/[ -]/g)].map(m => m.index + 1), half = k.tag.length / 2;
+    if (cuts.length) { const c = cuts.reduce((a, b) => Math.abs(b - half) < Math.abs(a - half) ? b : a); lines = [k.tag.slice(0, c).trim(), k.tag.slice(c)]; }
+  }
+  const long = Math.max(...lines.map(l => l.length)), size = Math.min(lines.length > 1 ? 10 : 14, 54 / (long * 0.5));
+  lines.forEach((l, i) => {
+    el('text', { class: 'cap' + (id === me ? ' you' : ''), x: 0, y: f1(y + size * 0.34 + (lines.length > 1 ? (i ? size * 0.46 : -size * 0.46) : 0)), 'font-size': f1(size) }, g).textContent = l;
+  });
+}
+
+/* ---------- working out who someone is to you ---------- */
+function sexOf(p) {
+  if (KIN[p.id]) return KIN[p.id];
+  const note = String(p.note || ''), first = note.split(/[.;]/)[0];
+  const m = first.match(/(?:'s|s') (?:\w+ )?(wife|mother|sister|daughter|husband|father|brother|son)\b/i) || first.match(/^(son|daughter) of\b/i);
+  if (m) return /wife|mother|sister|daughter/i.test(m[1]) ? 'she' : 'he';
+  const he = (note.match(/\b(he|his|him)\b/gi) || []).length, she = (note.match(/\b(she|her)\b/gi) || []).length;
+  return he > 0 && !she ? 'he' : she > 0 && !he ? 'she' : '';
+}
+const WORDS = {
+  parent: ['mother', 'father', 'parent'], child: ['daughter', 'son', 'child'], sibling: ['sister', 'brother', 'sibling'],
+  aunt: ['aunt', 'uncle', 'aunt or uncle'], niece: ['niece', 'nephew', 'niece or nephew'], partner: ['wife', 'husband', 'partner']
+};
+const word = (kind, p) => { const s = sexOf(p); return WORDS[kind][s === 'she' ? 0 : s === 'he' ? 1 : 2]; };
+const greats = n => n < 1 ? '' : n < 4 ? 'great-'.repeat(n) : n + ' × great-';
+const NTH = ['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth'], TIMES = ['', 'once', 'twice', 'three times', 'four times', 'five times'];
+
+/* the nearest shared ancestors, and how many steps up each of you is */
+function upFrom(id) {
+  const far = new Map([[id, [id]]]), q = [id];
+  while (q.length) { const x = q.shift(); L.par.get(x).forEach(y => { if (!far.has(y)) { far.set(y, far.get(x).concat(y)); q.push(y); } }); }
+  return far;
+}
+function blood(a, b) {
+  const A = upFrom(a), B = upFrom(b);
+  let best = null;
+  A.forEach((pa, x) => {
+    if (!B.has(x)) return;
+    const pb = B.get(x), n = pa.length + pb.length;
+    if (!best || n < best.n) best = { n, up: pa.length - 1, down: pb.length - 1, pa, pb, shared: [x] };
+    else if (n === best.n && pa.length - 1 === best.up) best.shared.push(x);
+  });
+  return best;
+}
+/* returns { text: "first cousin once removed", tag: "Mark's cousin", gloss: "Mark's first cousin" } */
+function bloodWords(a, b) {
+  const r = blood(a, b);
+  if (!r) return null;
+  const P = L.byId.get(b), nm = id => shortName(L.byId.get(id)), up = r.up, dn = r.down;
+  if (!dn) {
+    const w = up === 1 ? word('parent', P) : greats(up - 2) + 'grand' + word('parent', P);
+    return { text: w, tag: up > 3 ? (up - 2) + '× great-grand' + word('parent', P) : w, gloss: up > 1 ? nm(r.pa[up - 1]) + "'s " + word('parent', P) : '' };
+  }
+  if (!up) {
+    const w = dn === 1 ? word('child', P) : greats(dn - 2) + 'grand' + word('child', P);
+    return { text: w, tag: w, gloss: dn > 1 ? nm(r.pb[1]) + "'s " + word('child', P) : '' };
+  }
+  if (up === 1 && dn === 1) return { text: word('sibling', P), tag: word('sibling', P), gloss: '' };
+  if (dn === 1) { const w = greats(up - 2) + word('aunt', P); return { text: w, tag: w, gloss: nm(r.pa[up - 1]) + "'s " + word('sibling', P) }; }
+  if (up === 1) { const w = greats(dn - 2) + word('niece', P); return { text: w, tag: w, gloss: nm(r.pb[1]) + "'s " + word('child', P) }; }
+  const deg = Math.min(up, dn) - 1, off = Math.abs(up - dn), nth = NTH[deg] || deg + 'th';
+  const text = nth + ' cousin' + (off ? ' ' + (TIMES[off] || off + ' times') + ' removed' : '');
+  if (!off) return { text, tag: deg === 1 ? 'cousin' : nth + ' cousin', gloss: 'you share ' + r.shared.map(nm).join(' & ') };
+  if (up > dn) { const n = nm(r.pa[off]); return { text, tag: n + "'s " + (deg === 1 ? 'cousin' : nth + ' cousin'), gloss: n + "'s " + nth + ' cousin' }; }
+  const kid = off === 1 ? word('child', P) : greats(off - 2) + 'grand' + word('child', P), who = nm(r.pb[off]);
+  return { text, tag: who + "'s " + kid, gloss: who + ' is your ' + nth + ' cousin' };
+}
+function kinOf(a, b) {
+  if (a === b || !L.byId.has(a) || !L.byId.has(b)) return null;
+  const P = L.byId.get(b), nm = id => shortName(L.byId.get(id)), own = o => Object.assign({ yours: true }, o);
+  const mine = L.prt.get(a), theirs = L.prt.get(b);
+  if (mine.has(b)) return own({ text: word('partner', P), tag: word('partner', P), gloss: '' });
+  const r = bloodWords(a, b);
+  if (r) return own(r);
+  // someone who married into your side
+  for (const q of theirs) {
+    const s = blood(a, q);
+    if (!s) continue;
+    const via = nm(q) + "'s " + word('partner', P);
+    if (s.up === 1 && s.down === 1) { const w = word('sibling', P) + '-in-law'; return own({ text: w, tag: w, gloss: via }); }
+    if (!s.up && s.down === 1) { const w = word('child', P) + '-in-law'; return own({ text: w, tag: w, gloss: via }); }
+    if (s.down === 1) { const w = greats(s.up - 2) + word('aunt', P); return own({ text: w, tag: w, gloss: via }); }
+    return { text: via, tag: via, gloss: nm(q) + ' is your ' + bloodWords(a, q).text };
+  }
+  // your partner's side
+  for (const q of mine) {
+    const s = blood(q, b);
+    if (s) {
+      const w = bloodWords(q, b);
+      if (s.up === 1 && !s.down) return own({ text: word('parent', P) + '-in-law', tag: word('parent', P) + '-in-law', gloss: nm(q) + "'s " + word('parent', P) });
+      if (s.up === 1 && s.down === 1) return own({ text: word('sibling', P) + '-in-law', tag: word('sibling', P) + '-in-law', gloss: nm(q) + "'s " + word('sibling', P) });
+      const g = /you/.test(w.gloss) ? '' : w.gloss, full = nm(q) + "'s " + w.tag;
+      return { text: nm(q) + "'s " + w.text, tag: /'s /.test(w.tag) ? w.tag : full.length > 24 && g ? g : full, gloss: g };
+    }
+    for (const t of theirs) if (blood(q, t)) {
+      const via = nm(t) + "'s " + word('partner', P);
+      return { text: via, tag: via, gloss: nm(t) + ' is ' + nm(q) + "'s " + bloodWords(q, t).text };
+    }
+  }
+  return { text: 'family by marriage', tag: '', gloss: '' };
+}
+const sentence = k => { const t = k.yours ? 'your ' + k.text : k.text; return t[0].toUpperCase() + t.slice(1); };
+function meButton(p) {
+  if (p.placeholder || me && me !== p.id) return '';
+  return '<button class="mine" data-me aria-pressed="' + (me === p.id) + '">This is me</button>';
+}
+function wayLine(id) {
+  const k = me && kinOf(me, id);
+  if (!k) return '';
+  return '<button class="kin" data-walk aria-label="' + esc(sentence(k)) + '. Show the branch between you"><svg viewBox="0 0 52 30" aria-hidden="true">' +
+    '<path d="M3 25C14 24 20 14 30 13S44 9 49 5" fill="none" stroke="' + branchColour(id) + '" stroke-width="2.4" stroke-linecap="round"/>' +
+    [[5, 24, 5], [19, 18, 4], [33, 12, 4], [47, 6, 5]].map(([x, y, r], i) => blossom(x, y, r, rng('k' + i)).map(q => '<path d="' + q.d + '" fill="' + q.fill + '" opacity="' + q.op.toFixed(2) + '"/>').join('')).join('') +
+    '</svg><span><b>' + esc(sentence(k)) + '</b>' + (k.gloss ? '<i>' + esc(k.gloss[0].toUpperCase() + k.gloss.slice(1)) + '</i>' : '') + '</span></button>';
+}
+
+/* ---------- the way: blossoms along the branch from you to them ---------- */
+const wayG = document.getElementById('way');
+let way = null;
+function wayBetween(a, b) {
+  const climb = id => { const u = [L.headOf(id)]; while (L.upHead.has(u[u.length - 1])) u.push(L.upHead.get(u[u.length - 1])); return u; };
+  const A = climb(a), B = climb(b), top = A.find(u => B.includes(u));
+  if (!top) return null;
+  const up = A.slice(0, A.indexOf(top)), down = B.slice(0, B.indexOf(top)), pts = [];
+  const add = (key, back) => { const s = L.spine.get(key); if (s) pts.push(...(back ? s.slice().reverse() : s)); };
+  add('p:' + a, true);
+  up.forEach(u => add('u:' + u, true));
+  down.slice().reverse().forEach(u => add('u:' + u, false));
+  add('p:' + b, false);
+  return { pts, people: new Set([a, b, ...up, ...down, ...L.membersAll.get(top)]) };
+}
+function drawWay(open) {
+  wayG.textContent = '';
+  way = me && sel && me !== sel && L.tip.has(me) && L.tip.has(sel) ? wayBetween(me, sel) : null;
+  if (!way || way.pts.length < 2) return;
+  let len = 0;
+  const run = way.pts.map((p, i) => (i ? len += Math.hypot(p.x - way.pts[i - 1].x, p.y - way.pts[i - 1].y) : 0));
+  const n = Math.round(clamp(len / 34, 5, 72)), r = rng('way' + me + sel);
+  wayG.classList.toggle('still', !open || reduceMotion.matches);
+  way.spots = [];
+  for (let i = 0, j = 0; i <= n; i++) {
+    const d = len * i / n;
+    while (j < run.length - 1 && run[j] < d) j++;
+    const p = way.pts[j], side = (i % 2 ? 1 : -1) * (2 + r() * 6);
+    const x = p.x - p.ty * side, y = p.y + p.tx * side;
+    const g = el('g', { transform: 'translate(' + f1(x) + ',' + f1(y) + ')' }, wayG);
+    const b = el('g', { class: 'pb', style: 'animation-delay:' + (LOOK.walkSeconds * i / n).toFixed(2) + 's' }, g);
+    blossom(0, 0, 7 + r() * 4, r).forEach(q => svgPrim(q, b));
+    way.spots.push({ x, y });
+  }
+}
+let walkT = 0;
+function walkWay() {
+  if (!way) return;
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  way.pts.forEach(p => { x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y); });
+  x0 -= 190; x1 += 190; y0 -= 130; y1 += 130;
+  const v = viewArea(), k = clamp(Math.min((v.w - 24) / (x1 - x0), (v.h - 24) / (y1 - y0)), MIN_K, 1.15);
+  animateTo({ k, x: v.w / 2 - (x0 + x1) / 2 * k, y: v.h / 2 - (y0 + y1) / 2 * k }, 800);
+  drawWay(true);
+  applySpot();
+  clearTimeout(walkT);
+  const spots = way.spots;
+  walkT = setTimeout(() => { if (way && way.spots === spots) shake(14, 0, 0, spots); }, LOOK.walkSeconds * 1000);
+}
+
+/* ---------- loose petals: drawn only while some are falling ---------- */
+const petalC = document.getElementById('petals'), loose = [];
+let petalRaf = 0, petalLast = 0;
+function shake(n, vx, vy, from) {
+  if (!LOOK.petals || reduceMotion.matches || document.hidden) return;
+  const r = svg.getBoundingClientRect();
+  const seen = (from || L.blooms).map(b => ({ x: cam.x + b.x * cam.k, y: cam.y + b.y * cam.k })).filter(b => b.x > 0 && b.y > 0 && b.x < r.width && b.y < r.height);
+  if (!seen.length) return;
+  if (!petalRaf) {
+    const d = Math.min(2, window.devicePixelRatio || 1);
+    petalC.width = r.width * d; petalC.height = r.height * d;
+    petalC.getContext('2d').setTransform(d, 0, 0, d, 0, 0);
+    petalLast = performance.now();
+    petalRaf = requestAnimationFrame(fall);
+  }
+  for (let i = 0; i < n && loose.length < 40; i++) {
+    const b = seen[Math.floor(Math.random() * seen.length)];
+    loose.push({ x: b.x, y: b.y, vx: (vx || 0) * 60 + (Math.random() - 0.3) * 40, vy: 14 + Math.random() * 26 + (vy || 0) * 20, a: Math.random() * 6.3, s: (Math.random() - 0.5) * 3, f: Math.random() * 6.3,
+      r: 3.4 + Math.random() * 2.6, c: PINKS[Math.floor(Math.random() * PINKS.length)], t: 0, life: 3 + Math.random() * 2.5 });
+  }
+}
+function fall(now) {
+  const c = petalC.getContext('2d'), dt = Math.min(0.05, (now - petalLast) / 1000);
+  petalLast = now;
+  c.clearRect(0, 0, petalC.clientWidth, petalC.clientHeight);
+  for (let i = loose.length - 1; i >= 0; i--) {
+    const p = loose[i];
+    p.t += dt; p.f += dt * 3.2; p.a += p.s * dt;
+    p.vx += (18 * Math.sin(p.t * 1.7 + p.f) + 10 - p.vx) * dt * 1.4;
+    p.vy += (34 - p.vy) * dt;
+    p.x += p.vx * dt; p.y += p.vy * dt;
+    if (p.t > p.life || p.y > petalC.clientHeight + 12) { loose.splice(i, 1); continue; }
+    c.save();
+    c.translate(p.x, p.y); c.rotate(p.a); c.scale(1, 0.35 + 0.65 * Math.abs(Math.cos(p.f)));
+    c.globalAlpha = 0.9 * Math.min(1, (p.life - p.t) * 1.4);
+    c.fillStyle = p.c;
+    c.beginPath(); c.moveTo(-p.r, 0); c.quadraticCurveTo(-p.r * 0.2, -p.r * 1.15, p.r, -p.r * 0.25); c.quadraticCurveTo(p.r * 0.7, 0, p.r, p.r * 0.25); c.quadraticCurveTo(-p.r * 0.2, p.r * 1.15, -p.r, 0);
+    c.fill(); c.restore();
+  }
+  petalRaf = loose.length ? requestAnimationFrame(fall) : 0;
+}
+
 
 badgesG.addEventListener('keydown', e => {
   if (e.key !== 'Enter' && e.key !== ' ') return;
   const b = e.target.closest('[data-fold]');
   if (b) { e.preventDefault(); toggleFold(b.getAttribute('data-fold')); }
 });
-window.addEventListener('resize', () => { if (L) { buildMini(); queueOverlay(); } });
+/* on a phone the buttons move to the bottom, where a thumb can reach them */
+function placeLinks() { document.getElementById(narrowMQ.matches ? 'foot' : 'tools').appendChild(document.getElementById('links')); }
+placeLinks();
+narrowMQ.addEventListener('change', () => { placeLinks(); if (L) renderOverlays(); });
+let wasW = window.innerWidth;
+window.addEventListener('resize', () => {
+  box = null;
+  if (!L) return;
+  if (Math.abs(window.innerWidth - wasW) > 80 && !sel) { wasW = window.innerWidth; opening(); }   // turned the tablet: frame the tree again
+  buildMini(); queueOverlay();
+});
+
 
 /* ---------- boot ---------- */
 const title = document.getElementById('title');
 title.textContent = TREE.title.toUpperCase();
 const tb = el('svg', { viewBox: '-12 -12 24 24', 'aria-hidden': 'true' }, title);
+document.querySelectorAll('[data-key]').forEach(n => { n.hidden = !inUse(n.dataset.key); });
 document.getElementById('stamp').textContent = (TREE.planted || '').toUpperCase();
 
 
@@ -2369,7 +2907,7 @@ function setTheme(name, save) {
   Object.assign(C, t);
   PINKS.splice(0, PINKS.length, ...t.pinks);
   GREENS.splice(0, GREENS.length, ...t.greens);
-  document.documentElement.setAttribute('data-theme', name);
+  document.documentElement.setAttribute('data-look', name);
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute('content', t.paper);
   if (save) { try { localStorage.setItem('dalessio-tree-theme', name); } catch (e) {} }
@@ -2378,7 +2916,7 @@ function setTheme(name, save) {
     b.setAttribute('aria-checked', String(on));
     b.tabIndex = on ? 0 : -1;
   });
-  paintDecor();
+  paintDecor(); paintMe();
   if (L) {
     renderTree();
     if (sel && card.classList.contains('open')) openCard(sel);
@@ -2416,9 +2954,26 @@ themeMenu.addEventListener('keydown', e => {
 document.addEventListener('pointerdown', e => { if (!themeMenu.hidden && !e.target.closest('.themepick')) closeThemes(false); });
 setTheme(startTheme(), false);
 
+/* the first view: the whole tree where it's readable; on a small screen, your own
+   place, or else the couple most of the family grows from */
+function opening() {
+  const b = L.bounds, v = viewArea(), whole = Math.min((v.w - 120) / b.w, (v.h - 40) / b.h);
+  if (whole >= CLOSE) { fit(true); return; }
+  let h = me && L.tip.has(me) ? L.headOf(me) : '';
+  if (!h) {
+    h = [...L.membersAll.keys()].find(u => !L.upHead.has(u));
+    for (let next = h; next; ) { h = next; next = L.kidsAll.get(h).find(k => L.descAll(k) > L.all.length * 0.6); }
+  }
+  const F = L.fork.get(h), k = v.w < 620 ? 0.84 : 0.92;
+  stopAnim();
+  Object.assign(cam, { k, x: v.w / 2 - F.x * k, y: v.h * 0.6 - F.y * k });
+  apply();
+}
+if (me) paintMe();
 renderTree();
 autoFold();
-fit(true);
+if (me) ensureVisible(me);
+opening();
 growIn();
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { cullGroups.forEach(g => g.list.forEach(n => { n.style.display = ''; })); sizeChips(); buildCull(); if (sel) markSelected(); }).catch(() => {});
 })();
