@@ -366,7 +366,7 @@ a.save:focus-visible{outline:2.5px solid var(--focus);outline-offset:2px}
   <span class="stamp" id="stamp"></span>
   <span><svg width="26" height="8"><path d="M1 5 Q13 1 25 4" style="stroke:var(--ink)" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>confirmed</span>
   <span data-key="pencil"><svg width="26" height="8"><path d="M1 5 Q13 1 25 4" style="stroke:var(--pencil)" stroke-width="1.6" fill="none" stroke-dasharray="4 4" stroke-linecap="round"/></svg>to confirm</span>
-  <span data-key="bud"><svg width="14" height="14"><circle cx="7" cy="7" r="5.5" fill="none" style="stroke:var(--pencil)" stroke-width="1.3" stroke-dasharray="2.5 2"/></svg>to add</span>
+  <span data-key="bud"><svg width="14" height="14"><circle cx="7" cy="7" r="5.5" fill="none" style="stroke:var(--pencil)" stroke-width="1.3" stroke-dasharray="2.5 2"/></svg>name to come</span>
 </footer>
 
 <aside id="card" aria-hidden="true"></aside>
@@ -393,7 +393,7 @@ a.save:focus-visible{outline:2.5px solid var(--focus);outline-offset:2px}
     <div class="key">
       <svg viewBox="0 0 44 26"><path d="M3 7 Q22 2 41 5" style="stroke:#3B6FD4" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M3 14 Q22 9 41 12" style="stroke:#CE5F8A" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M3 21 Q22 16 41 19" style="stroke:#12805C" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg><span><b>Coloured branches:</b> a solid branch is a confirmed link, and its colour is the family line: gold for Alfred and Simone's trunk, green for Italy, blue for Vincent's, purple for Fred's, pink for Gerry's, orange for Robert's, brown for Andy's, the same colours as the family archive folders. Each name is underlined in its family colour too. The Classic theme restores the original look instead: plain ink branches and no colours.</span>
       <svg viewBox="0 0 44 26"><path d="M3 18 Q22 6 41 10" style="stroke:#8B5FC9" stroke-width="1.6" fill="none" stroke-dasharray="4 4" stroke-linecap="round"/></svg><span><b>Dashed branch:</b> we think so, but it still needs confirming. Dashes come in the family colour too.</span>
-      <svg viewBox="0 0 44 26"><circle cx="22" cy="13" r="8" fill="none" style="stroke:var(--pencil)" stroke-width="1.4" stroke-dasharray="3 2.5"/></svg><span><b>Empty bud:</b> someone we know belongs here but haven't added yet.</span>
+      <svg viewBox="0 0 44 26"><circle cx="22" cy="13" r="8" fill="none" style="stroke:var(--pencil)" stroke-width="1.4" stroke-dasharray="3 2.5"/></svg><span><b>Empty bud:</b> a name to come. Children show as "1st child" or "2nd child" until a parent confirms.</span>
       <svg viewBox="0 0 44 26" data-pola></svg><span><b>Polaroid:</b> a photo, or initials until we have one.</span>
     </div>
 
@@ -433,7 +433,7 @@ a.save:focus-visible{outline:2.5px solid var(--focus);outline-offset:2px}
     <p><b>Adding your files.</b> The archive is grouped by family branch, each branch a coloured folder, and inside each branch there's a folder for every person. Open the branch, then the folder of the person your photo or video is mostly about, and add the file there. A photo with several family members in it can go in each of their folders, or just the main person's: close enough is genuinely fine. Can't decide? Put it in <b>Unsorted</b> and we'll file it. Phone photos and videos are welcome exactly as they are; we'll pick the best ones for the site. And don't fuss about filing anything perfectly: overlap is fine, we'd rather have a photo twice than not at all, and we shuffle things into their proper places when we add them to the tree. Having the content is what matters. One quality tip: upload the original photo rather than a screenshot of it, since screenshots lose most of the detail, and for paper photos, a straight-on shot in good light beats a flash photo at an angle.</p>
     <p><b>Naming your files.</b> If you can, name a file with who is in it: surname first, then first name, then what it is. For example, "Dalessio Gerry - retirement party 1974", or with several people, "Dalessio Gerry + Ruest Lorraine - wedding 1954", main person first. Someone you can't name becomes "unknown", as in "Dalessio Alfred + unknown - Italy 1916", and an unsure year can be "c1954" or left off entirely. Spelling, accents and apostrophes don't matter. And renaming is a nice-to-have, never a barrier: if it's a hassle, upload the file as it is and just message us who is in it.</p>
     <p class="note">Two house rules: everyone in the family who joins the archive can see everything in it, so if something should stay private, send it to Cristobal &amp; Julie directly instead. And please don't move or delete anyone else's files.</p>
-    <p class="note">One privacy rule of ours: children appear on the tree without photos or birth dates, so a picture of a grandchild may live in the archive without showing on their card.</p>
+    <p class="note">One privacy rule of ours: children under 18 appear on the tree as "1st child", "2nd child" and so on, without names, photos or birth dates, until a parent confirms. A picture of a grandchild may live in the archive without showing on their card.</p>
 
     <h3><svg viewBox="-12 -12 24 24" data-bloom></svg>Where the name comes from</h3>
     <p>The <a href="origins.html">D'Alessio Origins</a> page collects what the records say about Alfred and Simone, the other D'Alessio families in Cornwall, and where in Italy the name likely started.</p>
@@ -456,8 +456,13 @@ a.save:focus-visible{outline:2.5px solid var(--focus);outline-offset:2px}
      parents     ids of 0, 1 or 2 people in this list
      partners    ids; partners share a fork (only one side needs it)
      tentative   true = link to parents not yet confirmed (pencil)
-     placeholder true = a "to add" slot (empty bud)
+     placeholder true = a "name to come" slot (empty bud)
      note        a sentence or two of story
+   CHILDREN UNDER 18: until a parent confirms, name them "1st child",
+   "2nd child" and so on, with placeholder: true and no photo, dates or
+   real name anywhere here, because anyone can read this file. Give them
+   a plain id too, like "andrea-child-1". Once it's confirmed, type the
+   real name and change placeholder to false.
    TREE.planted is the date stamped at the bottom.
    TREE.keepers is who family should send updates to (shown on the
    "How this tree works" page).
@@ -563,14 +568,14 @@ const PEOPLE = [
     note: "Julie's husband."
   },
   {
-    id: "july-son", name: "To add", born: "", died: "", photo: "",
+    id: "julie-child-1", name: "1st child", born: "", died: "", photo: "",
     parents: ["july"], partners: [], tentative: false, placeholder: true,
-    note: "Julie's son. Name and details to add."
+    note: "Julie's son."
   },
   {
-    id: "july-daughter", name: "To add", born: "", died: "", photo: "",
+    id: "julie-child-2", name: "2nd child", born: "", died: "", photo: "",
     parents: ["july"], partners: [], tentative: false, placeholder: true,
-    note: "Julie's daughter. Name and details to add."
+    note: "Julie's daughter."
   },
   {
     id: "darin", name: "Darin D'Alessio", born: "", died: "", photo: "",
@@ -613,7 +618,7 @@ const PEOPLE = [
     note: "Judy's son from her first marriage. His father and surname are to be confirmed."
   },
   {
-    id: "brent-child", name: "To add", born: "", died: "", photo: "",
+    id: "brent-child-1", name: "1st child", born: "", died: "", photo: "",
     parents: ["brent"], partners: [], tentative: false, placeholder: true,
     note: "Brent's child, to be confirmed."
   },
@@ -623,14 +628,14 @@ const PEOPLE = [
     note: ""
   },
   {
-    id: "kendall-marie", name: "Kendall D'Alessio", born: "", died: "", photo: "",
-    parents: ["andrea"], partners: [], tentative: false, placeholder: false,
-    note: "Andrea's daughter, a child."
+    id: "andrea-child-1", name: "1st child", born: "", died: "", photo: "",
+    parents: ["andrea"], partners: [], tentative: false, placeholder: true,
+    note: "Andrea's daughter."
   },
   {
-    id: "andrea-second", name: "To add", born: "", died: "", photo: "",
+    id: "andrea-child-2", name: "2nd child", born: "", died: "", photo: "",
     parents: ["andrea"], partners: [], tentative: false, placeholder: true,
-    note: "Andrea's second child. Name and details to add."
+    note: "Andrea's second child."
   },
   {
     id: "kaitlin", name: "Kaitlin Kendall", born: "", died: "", photo: "photos/kaitlin.jpg",
@@ -643,14 +648,14 @@ const PEOPLE = [
     note: "Kaitlin's husband."
   },
   {
-    id: "jacob", name: "J. Eccleston", born: "", died: "", photo: "",
-    parents: ["kaitlin", "travis"], partners: [], tentative: false, placeholder: false,
-    note: "Kaitlin and Travis's son, a child."
+    id: "kaitlin-child-1", name: "1st child", born: "", died: "", photo: "",
+    parents: ["kaitlin", "travis"], partners: [], tentative: false, placeholder: true,
+    note: "Kaitlin and Travis's son."
   },
   {
-    id: "austin", name: "A. Eccleston", born: "", died: "", photo: "",
-    parents: ["kaitlin", "travis"], partners: [], tentative: false, placeholder: false,
-    note: "Kaitlin and Travis's son, a child."
+    id: "kaitlin-child-2", name: "2nd child", born: "", died: "", photo: "",
+    parents: ["kaitlin", "travis"], partners: [], tentative: false, placeholder: true,
+    note: "Kaitlin and Travis's son."
   },
   {
     id: "christina", name: "Christina Kendall", born: "", died: "", photo: "photos/christina.jpg",
@@ -720,7 +725,7 @@ const PEOPLE = [
   {
     id: "andy", name: "André 'Andy' D'Alessio", born: "", died: "", photo: "",
     parents: ["alfred", "simone"], partners: ["paulette"], tentative: false, placeholder: false,
-    note: "Gerry's brother. Grandchildren (through Dominic and Daniel): Allègra, Abbygail, Leo, Sophie, and Cecelia."
+    note: "Gerry's brother. Five grandchildren, through Dominic and Daniel."
   },
   {
     id: "paulette", name: "Paulette Rhea Clouthier", born: "1949", died: "11 Oct 2023", photo: "",
@@ -2229,7 +2234,7 @@ function drawExport(photos) {
   if (TREE.planted) spaced(ctx, TREE.planted.toUpperCase(), 28, H - 28, 2, 'left');
   ctx.font = '10px ' + MONO; ctx.fillStyle = C.inkSoft;
   let lx = W - 28;
-  const items = [['to add', 'bud'], ['to confirm', 'pencil'], ['confirmed', 'ink']].filter(([, k]) => k === 'ink' || inUse(k));
+  const items = [['name to come', 'bud'], ['to confirm', 'pencil'], ['confirmed', 'ink']].filter(([, k]) => k === 'ink' || inUse(k));
   items.forEach(([label, kind]) => {
     const tw = ctx.measureText(label).width;
     ctx.textAlign = 'right'; ctx.fillText(label, lx, H - 28);
