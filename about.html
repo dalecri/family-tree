@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>About the D'Alessio family tree</title>
+<meta name="theme-color" content="#FBF8F1">
+<meta name="description" content="What the D'Alessio family tree is, how to look around, and how to add what you know.">
+<link rel="preload" href="fonts/patrick-hand-sc.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+/* use the same colour theme the visitor picked on the tree */
+(function () {
+  var t = null;
+  try { t = localStorage.getItem('dalessio-tree-theme'); localStorage.setItem('dalessio-tree-help-seen', '1'); } catch (e) {}
+  if (!/^(blossom|classic|night|autumn|contrast)$/.test(t || '')) {
+    t = matchMedia('(prefers-contrast: more)').matches ? 'contrast' : matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'blossom';
+  }
+  document.documentElement.setAttribute('data-look', t);
+})();
+</script>
+<style>
+@font-face{font-family:'Patrick Hand SC';src:url(fonts/patrick-hand-sc.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Space Mono';src:url(fonts/space-mono.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Space Mono';font-weight:700;src:url(fonts/space-mono-bold.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Space Mono';font-style:italic;src:url(fonts/space-mono-italic.woff2) format('woff2');font-display:swap}
+:root{
+  /* Blossom (default). Text pairs meet WCAG AA on --paper and --card. */
+  --paper:#FBF8F1;--card:#FFFDF8;--line:#e8e0d2;
+  --ink:#1f1b1d;--ink-soft:#554F51;--pencil:#6E6569;--pencil-text:#5C5658;
+  --red:#C8392E;--pink:#E58CA3;--amber:#965F0E;
+  --soft:#f3ece0;--edge:rgba(31,27,29,.32);--zoom-bg:rgba(251,248,241,.9);--stamp:#3a3436;
+  --shadow:rgba(60,40,30,.16);--scrim:rgba(40,28,24,.28);--tape:rgba(239,163,179,.55);--focus:#1f1b1d;
+  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .42 0 0 0 0 .36 0 0 0 0 .3 0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  color-scheme:light;
+  --hand:'Patrick Hand SC','Segoe Print','Bradley Hand','Comic Sans MS',cursive;
+  --mono:'Space Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+:root[data-look="classic"]{
+  --ink-soft:#6b6466;--pencil:#8d8589;--pencil-text:#6f686b;
+  --pink:#EFA3B3;--amber:#B5761A;
+}
+:root[data-look="night"]{
+  --paper:#16131c;--card:#211c29;--line:#3a3245;
+  --ink:#EEE8F2;--ink-soft:#B5ADBF;--pencil:#8F879C;--pencil-text:#A9A1B5;
+  --red:#FF8F80;--pink:#F28DA6;--amber:#F2C94C;
+  --soft:#2c2636;--edge:rgba(238,232,242,.32);--zoom-bg:rgba(22,19,28,.88);--stamp:#CFC7D9;
+  --shadow:rgba(0,0,0,.45);--scrim:rgba(0,0,0,.5);--tape:rgba(242,141,166,.45);--focus:#F2C94C;
+  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 .95 0 0 0 0 .9 0 0 0 .05 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  color-scheme:dark;
+}
+:root[data-look="autumn"]{
+  --paper:#F5EFE3;--card:#FBF7EE;--line:#E3D7C3;
+  --ink:#2E2119;--ink-soft:#584A3C;--pencil:#6F6151;--pencil-text:#5D5142;
+  --red:#9C3A12;--pink:#E58E3F;--amber:#1F6F78;
+  --soft:#EFE5D3;--edge:rgba(46,33,25,.32);--zoom-bg:rgba(245,239,227,.9);--stamp:#3B2A20;
+  --shadow:rgba(70,40,20,.16);--scrim:rgba(50,30,15,.3);--tape:rgba(217,119,58,.42);--focus:#1F6F78;
+  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .42 0 0 0 0 .36 0 0 0 0 .3 0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  color-scheme:light;
+}
+:root[data-look="contrast"]{
+  --paper:#FFFFFF;--card:#FFFFFF;--line:#1a1a1a;
+  --ink:#000000;--ink-soft:#2b2b2b;--pencil:#4D4D4D;--pencil-text:#3a3a3a;
+  --red:#8E0F14;--pink:#E06C88;--amber:#0050B5;
+  --soft:#EDEDED;--edge:#000000;--zoom-bg:#FFFFFF;--stamp:#000000;
+  --shadow:rgba(0,0,0,.25);--scrim:rgba(0,0,0,.55);--tape:rgba(224,108,136,.5);--focus:#0050B5;
+  --grain:none;
+  color-scheme:light;
+}
+/* family colours: the same ones as the branches and the archive folders */
+:root{--trunk:#B8860B;--italy:#12805C;--vincent:#3B6FD4;--fred:#8B5FC9;--gerry:#CE5F8A;--robert:#D95F0E;--andy:#8A5A44;--photo:#fff}
+:root[data-look="night"]{--trunk:#FAD165;--italy:#16A765;--vincent:#4986E7;--fred:#A47AE2;--gerry:#F691B2;--robert:#FF7537;--andy:#C08A6D;--photo:#F1ECE3}
+:root[data-look="autumn"]{--trunk:#A87B14;--italy:#5C7A29;--vincent:#4A6FA5;--fred:#7D5BA6;--gerry:#C05B7A;--robert:#C85A17;--andy:#7C4A2D}
+:root[data-look="contrast"]{--trunk:#8A6508;--italy:#0B6B4F;--vincent:#1D4ED8;--fred:#6D28D9;--gerry:#BE2A5E;--robert:#C24E02;--andy:#6B4226}
+
+*{box-sizing:border-box}
+html{background-color:var(--paper);background-image:var(--grain);scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:15px/1.7 var(--mono);overflow-x:hidden;
+  padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2.5px solid var(--focus);outline-offset:3px;border-radius:3px}
+h1,h2{margin:0;font-family:var(--hand);font-weight:400;color:var(--red);letter-spacing:.02em;text-wrap:balance}
+h1{font-size:clamp(46px,9vw,104px);line-height:.95}
+h2{font-size:clamp(34px,5vw,58px);line-height:1}
+p{margin:16px 0 0;max-width:46ch}
+a{color:var(--red)}
+.soft{color:var(--ink-soft);font-size:13px}
+
+/* the same menu as the other two pages */
+.pages{display:flex;justify-content:center;gap:20px;font:22px/1 var(--hand);letter-spacing:.05em;padding:calc(16px + env(safe-area-inset-top,0px)) 16px 0;position:relative;z-index:3}
+.pages a{color:var(--ink-soft);text-decoration:none;padding:11px 2px 9px;border-bottom:2.5px solid transparent;border-radius:2px}
+.pages a:hover{color:var(--red)}
+.pages a[aria-current]{color:var(--red);border-bottom-color:var(--pink)}
+
+.go{display:inline-block;margin-top:26px;background:var(--red);color:var(--paper);text-decoration:none;border:0;border-radius:99px;padding:13px 26px 14px;font:23px/1 var(--hand);letter-spacing:.04em}
+.go:hover{filter:brightness(1.08)}
+.go.line{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--edge)}
+.go.line:hover{color:var(--red);box-shadow:inset 0 0 0 1.5px var(--red);filter:none}
+
+/* 1. photos hanging from a branch: tap one and it turns over */
+.hero{text-align:center;padding-bottom:70px}
+.hang{position:relative;height:var(--h,420px);margin-top:4px;perspective:1400px}
+.hang>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.hung{position:absolute;top:0;left:0;padding:0;border:0;background:none;transform-origin:50% 0;animation:sway 6s ease-in-out infinite alternate;-webkit-tap-highlight-color:transparent}
+@keyframes sway{from{rotate:-1.6deg}to{rotate:1.6deg}}
+.hung .thread{position:absolute;left:50%;bottom:100%;width:1.5px;background:var(--pencil);opacity:.6}
+.flip{display:block;position:relative;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.3,.5,1)}
+.hung[aria-pressed="true"] .flip{transform:rotateY(180deg)}
+.face{display:block;background:var(--photo);padding:7px 7px 26px;box-shadow:0 10px 22px var(--shadow);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face img{display:block;width:100%;aspect-ratio:var(--ar,.78);object-fit:cover}
+.face.back{position:absolute;inset:0;transform:rotateY(180deg);display:grid;place-content:center;padding:12px;font:19px/1.12 var(--hand);color:#3a3436;letter-spacing:.01em}
+.face.back small{display:block;margin-top:8px;font:11px/1.4 var(--mono);color:#6a6063}
+.hero h1{padding:0 18px}
+.hero p{margin-inline:auto;padding:0 22px}
+
+/* the sections: words beside a thing to play with, one above the other on a phone */
+section{max-width:1080px;margin:0 auto;padding:64px 22px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px 64px;align-items:center}
+.two.flipd>:first-child{order:2}
+.play{min-width:0}
+
+/* 2. the five brothers */
+.boys svg{display:block;width:100%;max-width:520px;height:auto;margin:0 auto;overflow:visible}
+.boys .b{fill:none;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset 1.1s cubic-bezier(.4,0,.2,1)}
+.boys:not(.in) .b{stroke-dashoffset:1}
+.boys .bl{transform-box:fill-box;transform-origin:center;transition:scale .5s cubic-bezier(.2,1.6,.4,1)}
+.boys .bl.no{scale:0}
+.boys text{font-family:var(--hand);letter-spacing:.03em}
+.boy{cursor:pointer;outline:none}
+.boy .hit{fill:transparent}
+.boy .nm{font-size:25px;fill:var(--c);text-anchor:middle;paint-order:stroke;stroke:var(--paper);stroke-width:5px}
+.boy:focus-visible .hit{stroke:var(--focus);stroke-width:2}
+.boy[aria-pressed="true"] .nm{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.say{font:25px/1.2 var(--hand);letter-spacing:.02em;min-height:2.4em;margin-top:18px;color:var(--c,var(--ink))}
+
+/* 3. who's who, from where you sit */
+.six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 14px;max-width:480px;margin:0 auto}
+.who{width:100%;min-width:0;background:none;border:0;padding:0;display:block;transform:rotate(var(--r));transition:transform .25s;-webkit-tap-highlight-color:transparent}
+.who:hover,.who[aria-pressed="true"]{transform:rotate(0) scale(1.05)}
+.who .ph{display:block;position:relative;background:var(--photo);padding:6px 6px 0;box-shadow:0 8px 18px var(--shadow)}
+.who .ph::before{content:"";position:absolute;top:-8px;left:50%;width:44px;height:15px;margin-left:-22px;background:var(--tape);transform:rotate(-3deg);z-index:1}
+.who img{display:block;width:100%;aspect-ratio:.9;object-fit:cover}
+.who .cap{display:grid;place-items:center;height:36px;font:19px/1 var(--hand);color:#3a3436}
+.who[aria-pressed="true"] .cap{color:#B3261E}
+.who b{display:block;margin-top:9px;font:400 19px/1 var(--hand);color:var(--red)}
+
+/* 4. getting around */
+.moves{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 34px}
+.moves li{display:grid;grid-template-columns:46px minmax(0,1fr);gap:14px;align-items:center;font-size:14px;line-height:1.5}
+.moves svg{width:46px;height:46px;fill:none;stroke:var(--ink);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.moves .r{stroke:var(--red)}.moves .f{fill:var(--pink);stroke:none}
+.moves b{display:block;font:400 23px/1.1 var(--hand);color:var(--red)}
+.mouse .t,html:not(.mouse) .m{display:none}
+
+/* 5. tell us: a card to fill in and send yourself */
+.note{position:relative;background:var(--card);border:1px solid var(--line);box-shadow:0 14px 32px var(--shadow);padding:30px 24px 22px;transform:rotate(-.7deg);max-width:500px;margin:0 auto}
+.note::before{content:"";position:absolute;top:-11px;left:50%;width:96px;height:22px;margin-left:-48px;background:var(--tape);transform:rotate(-2deg)}
+.note label{display:block;font:22px/1.1 var(--hand);color:var(--red)}
+.note input,.note textarea{display:block;width:100%;background:transparent;border:0;border-bottom:1.5px solid var(--edge);border-radius:0;color:var(--ink);font:16px/30px var(--mono);padding:4px 2px;margin:0 0 18px;-webkit-appearance:none;appearance:none}
+.note textarea{resize:none;height:158px;border-bottom:0;padding:0 2px;margin-bottom:12px;background-image:repeating-linear-gradient(transparent 0 29px,var(--line) 29px 30px);background-attachment:local}
+.note input:focus,.note textarea:focus{outline:none;border-bottom-color:var(--red)}
+.note :is(input,textarea):focus-visible{outline:2.5px solid var(--focus);outline-offset:3px}
+.hints{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 14px}
+.hints button{background:none;border:1.5px dashed var(--edge);border-radius:99px;padding:7px 13px;font-size:12px;min-height:38px}
+.hints button:hover{color:var(--red);border-color:var(--red)}
+.note .go{margin:6px 8px 0 0}
+.done{min-height:1.6em;margin-top:12px;font:20px/1.2 var(--hand);color:var(--ink)}
+
+/* 6. the family folder */
+.folders{position:relative;max-width:460px;margin:0 auto;padding:0;list-style:none}
+.folders button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;border:0;border-radius:4px 14px 0 0;background:var(--c);color:var(--ftxt,#fff);padding:11px 18px 24px;margin-bottom:-13px;font:23px/1.15 var(--hand);letter-spacing:.03em;position:relative;box-shadow:0 -3px 8px var(--shadow);transition:translate .25s}
+.folders li:last-child button{margin-bottom:0;border-radius:4px 14px 6px 6px;padding-bottom:14px}
+.folders button:hover,.folders [aria-pressed="true"]{translate:0 -7px}
+.folders .slip{font:12px/1.3 var(--mono);opacity:0;transition:opacity .2s;text-align:right;letter-spacing:0}
+.folders [aria-pressed="true"] .slip{opacity:1}
+:root[data-look="night"]{--ftxt:#16131c}
+.folders .dark{color:#1f1b1d}
+.fname{margin:26px auto 0;max-width:460px;display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;align-items:center}
+.fname img{width:100%;display:block;background:var(--photo);padding:5px;box-shadow:0 6px 14px var(--shadow);transform:rotate(-2deg)}
+.fname code{display:block;font:13px/1.5 var(--mono);overflow-wrap:anywhere;min-height:3em}
+.fname button{background:none;border:1.5px solid var(--edge);border-radius:99px;padding:7px 15px;font-size:12px;margin-top:8px;min-height:38px}
+.fname button:hover{color:var(--red);border-color:var(--red)}
+
+/* 7. what we promise */
+.rules{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 48px}
+.rules li{border-top:2.5px solid var(--c);padding-top:14px;font-size:14px;line-height:1.6}
+.rules li.dash{border-top-style:dashed}
+.rules b{display:block;font:400 26px/1.1 var(--hand);color:var(--c);margin-bottom:6px;letter-spacing:.02em}
+
+.end{text-align:center;padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
+.end p{margin-inline:auto}
+.end .go{margin-inline:5px}
+.bloom{width:66px;height:66px;display:block;margin:0 auto 14px}
+
+@media (max-width:760px){
+  section{padding:46px 20px}
+  .two{grid-template-columns:1fr;gap:26px}
+  .two.flipd>:first-child{order:0}
+  .moves{grid-template-columns:1fr;gap:20px}
+  .rules{grid-template-columns:1fr;gap:24px}
+  .hero{padding-bottom:34px}
+  .note{padding:28px 18px 20px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav class="pages" aria-label="Pages"><a href="./">Tree</a><a href="origins.html">Origins</a><a href="about.html" aria-current="page">About</a></nav>
+<main>
+
+<div class="hero">
+  <div class="hang" id="hang"></div>
+  <h1>One family, one tree.</h1>
+  <p>Six generations of D'Alessios, from a small town in Abruzzo to Cornwall, Ontario and everywhere after.</p>
+  <a class="go" href="./">Open the tree</a>
+</div>
+
+<section class="two">
+  <div>
+    <h2>Every branch has its colour.</h2>
+    <p>Alfred and Simone had five boys. Tap one.</p>
+    <p class="say" id="boySay" aria-live="polite"></p>
+  </div>
+  <div class="play boys" id="boys"></div>
+</section>
+
+<section class="two flipd">
+  <div>
+    <h2>Everyone is someone to you.</h2>
+    <p>Tap a face to see the family from where they sit.</p>
+    <a class="go line" href="./#who">Now pick your name</a>
+  </div>
+  <div class="play six" id="six"></div>
+</section>
+
+<section>
+  <h2>Have a wander.</h2>
+  <ul class="moves">
+    <li><svg viewBox="0 0 46 46" aria-hidden="true"><path d="M23 9v28M9 23h28M23 9l-4 4M23 9l4 4M23 37l-4-4M23 37l4-4M9 23l4-4M9 23l4 4M37 23l-4-4M37 23l-4 4"/></svg><span><b>Move</b><span class="t">Drag with one finger.</span><span class="m">Click and drag.</span></span></li>
+    <li><svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="20" cy="20" r="11"/><path d="M28.5 28.5 38 38"/><path class="r" d="M15 20h10M20 15v10"/></svg><span><b>Get closer</b><span class="t">Pinch, or double tap.</span><span class="m">Scroll, or double click.</span></span></li>
+    <li><svg viewBox="0 0 46 46" aria-hidden="true"><rect x="13" y="8" width="20" height="25" rx="1.5"/><path d="M13 27h20"/><path class="r" d="M16 39q7-3 14 0"/></svg><span><b>Meet someone</b>Tap a name for their story and photos.</span></li>
+    <li><svg viewBox="0 0 46 46" aria-hidden="true"><path d="M8 34h22"/><path class="r" d="M34 14v14M30 14h8M30 28h8"/><path d="M10 26q5-12 9-1t9-3"/></svg><span><b>Find someone</b>Nicknames work too. Try "Nanny".</span></li>
+    <li><svg viewBox="0 0 46 46" aria-hidden="true"><path d="M23 42V31M23 31Q12 28 10 14M23 31q11-3 13-17"/><circle cx="23" cy="31" r="6.5" style="fill:var(--card)"/><path class="r" d="M20 31h6"/></svg><span><b>Fold a branch</b>Tap the little circle under a couple.</span></li>
+    <li><svg viewBox="0 0 46 46" aria-hidden="true"><rect x="11" y="7" width="24" height="31" rx="1.5"/><path d="M11 31h24"/><path class="r" d="M23 12v13M17.5 19.5 23 25l5.5-5.5"/></svg><span><b>Keep a picture</b>This button saves the tree as you see it.</span></li>
+  </ul>
+</section>
+
+<section class="two">
+  <div>
+    <h2>Know something? Tell us.</h2>
+    <p>A name, a year, a story, a mistake we made. Blanks are fine.</p>
+    <p>Send it to <b data-keepers></b>. Cristobal adds everything by hand, a few at a time, and we'll message you when yours is up.</p>
+  </div>
+  <form class="play note" id="note" autocomplete="off">
+    <label for="nWho">Who is it about?</label>
+    <input id="nWho" type="text">
+    <label for="nWhat">What do you know?</label>
+    <textarea id="nWhat" style="margin-top:8px"></textarea>
+    <div class="hints" id="hints"></div>
+    <button class="go" id="nShare" type="button" hidden>Share it</button>
+    <button class="go" id="nCopy" type="button">Copy it</button>
+    <p class="done" id="nDone" role="status"></p>
+  </form>
+</section>
+
+<section class="two flipd">
+  <div>
+    <h2>Got a shoebox of photos?</h2>
+    <p>The family folder has a colour for each branch and a folder for each person. Drop yours in, just as they are.</p>
+    <p class="soft">Can't decide where? Use Unsorted. You'll need a Google account, and it's invite only, so ask for access if it says no.</p>
+    <a class="go" href="https://drive.google.com/drive/folders/1q9QnoL1tWCzhrUynAyCBAOHfoLUHcszs" target="_blank" rel="noopener">Open the family folder</a>
+  </div>
+  <div class="play">
+    <ul class="folders" id="folders"></ul>
+    <div class="fname">
+      <img src="photos/album/thumbs/alfred-retirement-1974.jpg" alt="Alfred and Simone at his retirement in 1974" width="360" height="278" loading="lazy">
+      <div><code id="fn">IMG_4031.jpg</code><button type="button" id="fnBtn">Give it a name</button></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>House rules.</h2>
+  <ul class="rules">
+    <li style="--c:var(--gerry)"><b>Children stay private</b>Under 18, they show as "1st child" or "2nd child", with no name, photo or birth date, until a parent confirms.</li>
+    <li style="--c:var(--red)"><b>Your photo is yours</b>Want one taken down? Tell us and it comes down.</li>
+    <li style="--c:var(--pencil)" class="dash"><b>Not sure? We say so</b>A dashed line means we think so, but nobody has confirmed it yet.</li>
+    <li style="--c:var(--italy)"><b>The folder is shared</b>Everyone in it sees everything in it. Send private things straight to <span data-keepers></span>, and please leave other people's files where they are.</li>
+    <li style="--c:var(--vincent)"><b>Who gets a card</b>Everyone in the family, their partners, and anyone who is a parent on the tree.</li>
+    <li style="--c:var(--trunk)"><b>Where it all starts</b>Tap the roots of the tree, or read <a href="origins.html">Origins</a>, for the town, the passport and the name.</li>
+  </ul>
+</section>
+
+<section class="end">
+  <svg class="bloom" viewBox="-12 -12 24 24" aria-hidden="true"><g style="fill:var(--pink)" opacity=".85"><circle cy="-5.6" r="5"/><circle cx="5.3" cy="-1.7" r="5"/><circle cx="3.3" cy="4.6" r="5"/><circle cx="-3.3" cy="4.6" r="5"/><circle cx="-5.3" cy="-1.7" r="5"/></g><circle r="2.8" style="fill:var(--red)"/></svg>
+  <h2>There's room for you.</h2>
+  <p>Looked after by <span data-keepers></span>.</p>
+  <a class="go" href="./#who">Find yourself</a>
+</section>
+</main>
+
+<script>
+/* =====================================================================
+   EDIT ME: the words and photos you can change
+   ===================================================================== */
+const KEEPERS = 'Cristobal & Julie';
+
+/* photos hanging at the top: file, what's written on the back, small line.
+   The first 3 show on a phone, all of them on a computer. */
+const HANGING = [
+  ['wedding', 'Alfred & Simone', 'the wedding, 1920s'],
+  ['siblings-1914', 'Alfred with his sisters', '1914'],
+  ['band-1947', 'Vince & Gerry', 'band members, 1947'],
+  ['italy-1916', 'Vincent & Rosaria', 'Italy, 1916'],
+  ['moe-and-curly', 'Moe & Curly', 'Gerald and Vincent'],
+  ['lorraine-1933', 'Lorraine', 'born February 16, 1933']
+];
+
+/* Alfred and Simone's five boys: name, colour, what it says when tapped */
+const BOYS = [
+  ['Vince', 'vincent', "Blue is Vince and Sylvia's."],
+  ['Fred', 'fred', "Purple is Fred and Margaret's."],
+  ['Gerry', 'gerry', "Pink is Gerry and Lorraine's, Poppy and Nanny to many of us."],
+  ['Robert', 'robert', "Orange is Robert and Lise's."],
+  ['Andy', 'andy', "Brown is Andy and Paulette's."]
+];
+
+/* six faces, and who each one is to the others (same order) */
+const FACES = [
+  ['alfred', 'Alfred', ['me', 'wife', 'son', 'brother', 'nephew', 'sister']],
+  ['simone', 'Simone', ['husband', 'me', 'son', 'brother-in-law', 'nephew', 'sister-in-law']],
+  ['vince', 'Vince', ['father', 'mother', 'me', 'uncle', 'cousin', 'aunt']],
+  ['augustine', 'Augustine', ['brother', 'sister-in-law', 'nephew', 'me', 'son', 'sister']],
+  ['norman', 'Norman', ['uncle', 'aunt', 'cousin', 'father', 'me', 'aunt']],
+  ['annie', 'Annie', ['brother', 'sister-in-law', 'nephew', 'brother', 'nephew', 'me']]
+];
+
+/* buttons that start a line on the card */
+const HINTS = ['Full name', 'Parents', 'Partner', 'Born', 'A story', 'Something to fix'];
+
+/* the archive's folders, in the tree's colours */
+const FOLDERS = [
+  ['Alfred & Simone', 'trunk'], ['Italy', 'italy'], ['Vincent', 'vincent'], ['Fred', 'fred'],
+  ['Gerry', 'gerry'], ['Robert', 'robert'], ['Andy', 'andy']
+];
+const GOOD_NAME = 'Dalessio Alfred + Hebert Simone - retirement 1974.jpg';
+
+/* =====================================================================
+   How it works: nothing below needs editing
+   ===================================================================== */
+const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
+document.documentElement.classList.toggle('mouse', mouse);
+document.querySelectorAll('[data-keepers]').forEach(n => { n.textContent = KEEPERS; });
+const S = (tag, at, parent) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (parent) parent.appendChild(e); return e; };
+const H = (tag, cls, parent) => { const e = document.createElement(tag); if (cls) e.className = cls; if (parent) parent.appendChild(e); return e; };
+let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+function flower(g, x, y, r, cls) {
+  const f = S('g', { transform: 'translate(' + x.toFixed(1) + ',' + y.toFixed(1) + ') rotate(' + (rnd() * 72).toFixed(0) + ')' }, g), b = S('g', { class: cls || '' }, f);
+  for (let i = 0; i < 5; i++) { const a = i * 1.2566; S('circle', { cx: (Math.cos(a) * r * .56).toFixed(1), cy: (Math.sin(a) * r * .56).toFixed(1), r: (r * .5).toFixed(1), style: 'fill:var(--pink)', opacity: .85 }, b); }
+  S('circle', { r: (r * .27).toFixed(1), style: 'fill:var(--red)' }, b);
+  return b;
+}
+
+/* ---------- photos on a branch ---------- */
+const hang = $('hang');
+function layHang() {
+  const W = hang.clientWidth, small = W < 700, n = small ? 3 : W < 1000 ? 4 : HANGING.length;
+  const w = small ? Math.min(118, (W - 44) / 3) : Math.min(172, (W - 120) / n - 22), y0 = small ? 44 : 58;
+  const at = x => y0 + Math.sin(x / W * 5.2 + .4) * (small ? 9 : 20) - x / W * (small ? 10 : 24);
+  seed = 7; hang.textContent = '';
+  const sv = S('svg', { 'aria-hidden': 'true' }, hang);
+  let up = '', down = '';
+  for (let i = 0; i <= 40; i++) {
+    const x = -20 + (W + 40) * i / 40, t = (small ? 9 : 15) * (1 - i / 46) / 2 * (1 + .15 * Math.sin(i));
+    up += (i ? 'L' : 'M') + x.toFixed(1) + ',' + (at(x) - t).toFixed(1); down = 'L' + x.toFixed(1) + ',' + (at(x) + t).toFixed(1) + down;
+  }
+  S('path', { d: up + down + 'Z', style: 'fill:var(--gerry)' }, sv);
+  const twigs = small ? 7 : 15;
+  for (let i = 0; i < twigs; i++) {
+    const x = W * (i + .3 + rnd() * .4) / twigs, y = at(x), s = rnd() < .75 ? -1 : 1, L = (small ? 16 : 26) + rnd() * 16, dx = 10 + rnd() * 22;
+    S('path', { d: 'M' + x + ',' + y + 'q' + dx * .2 + ',' + s * L * .6 + ' ' + dx + ',' + s * L, style: 'fill:none;stroke:var(--gerry)', 'stroke-width': 2.2, 'stroke-linecap': 'round' }, sv);
+    flower(sv, x + dx, y + s * L, (small ? 8 : 11) + rnd() * 4);
+    if (rnd() < .6) flower(sv, x - 9, y - 3, (small ? 6 : 8) + rnd() * 3);
+  }
+  let low = 0;
+  HANGING.slice(0, n).forEach(([file, name, line], i) => {
+    const x = W * (i + .5) / n + (small ? 0 : (rnd() - .5) * 24), drop = (small ? 22 : 34) + (i % 2 ? (small ? 30 : 58) : 0) + rnd() * 10, y = at(x) + drop;
+    const b = H('button', 'hung', hang); b.type = 'button';
+    b.style.cssText = 'width:' + w + 'px;left:' + (x - w / 2) + 'px;top:' + y + 'px;transform-origin:50% ' + -drop + 'px;animation-delay:' + -i * 1.7 + 's;animation-duration:' + (5.5 + i * .6) + 's';
+    b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', name + ', ' + line + '. Turn it over');
+    H('span', 'thread', b).style.height = drop + 'px';
+    const f = H('span', 'flip', b), a = H('span', 'face', f), im = H('img', '', a), k = H('span', 'face back', f);
+    im.src = 'photos/album/thumbs/' + file + '.jpg'; im.alt = '';
+    k.textContent = name; H('small', '', k).textContent = line;
+    b.onclick = () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
+    low = Math.max(low, y + (w - 14) / .78 + 33);
+  });
+  hang.style.setProperty('--h', Math.round(low + (small ? 30 : 44)) + 'px');
+}
+layHang();
+let wide = innerWidth;
+addEventListener('resize', () => { if (innerWidth !== wide) { wide = innerWidth; layHang(); } });
+
+/* ---------- the five boys ---------- */
+(() => {
+  const box = $('boys'), sv = S('svg', { viewBox: '0 -24 380 426', role: 'group', 'aria-label': "Alfred and Simone's five boys" }, box);
+  const X = [48, 112, 196, 272, 334], Y = [176, 92, 58, 96, 180];
+  S('path', { d: 'M204 398C202 366 194 344 191 318', pathLength: 1, class: 'b', style: 'stroke:var(--trunk)', 'stroke-width': 15 }, sv);
+  const back = S('g', {}, sv), front = S('g', {}, sv), groups = [];
+  BOYS.forEach(([name, c, words], i) => {
+    const x = X[i], y = Y[i], col = 'var(--' + c + ')', g = S('g', {}, back);
+    S('path', { d: 'M191 320C' + (191 + (x - 191) * .15) + ' 262 ' + x + ' ' + (y + 118) + ' ' + x + ' ' + (y + 38), pathLength: 1, class: 'b', style: 'stroke:' + col + ';transition-delay:' + (.35 + i * .12) + 's', 'stroke-width': 7 }, g);
+    const twigs = S('g', {}, g);
+    [[-24, -30], [2, -44], [26, -28], [-14, -8], [16, -6]].forEach(([dx, dy], j) => {
+      const fx = x + dx, fy = y - 2 + dy + 14;
+      S('path', { d: 'M' + x + ' ' + (y + 38) + 'Q' + x + ' ' + (y + 16) + ' ' + fx + ' ' + fy, pathLength: 1, class: 'b', style: 'stroke:' + col + ';transition-delay:' + (1.1 + j * .06) + 's', 'stroke-width': 2.4 }, twigs);
+      flower(twigs, fx, fy, 9 + rnd() * 3, 'bl no').style.transitionDelay = j * .07 + 's';
+    });
+    const b = S('g', { class: 'boy', tabindex: 0, role: 'button', 'aria-pressed': 'false', style: '--c:' + col }, front);
+    S('rect', { class: 'hit', x: x - 34, y: y - 76, width: 68, height: 128, rx: 8 }, b);
+    S('text', { class: 'nm', x: Math.max(30, Math.min(350, x)), y: y - 52 }, b).textContent = name;
+    const pick = () => {
+      groups.forEach(q => { q.b.setAttribute('aria-pressed', q.b === b); q.t.querySelectorAll('.bl').forEach(f => f.classList.toggle('no', q.b !== b)); });
+      $('boySay').textContent = words; $('boySay').style.setProperty('--c', col);
+    };
+    b.addEventListener('click', pick);
+    b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+    groups.push({ b, t: twigs, pick });
+  });
+  S('text', { x: 178, y: 368, 'text-anchor': 'end', 'font-size': 22, style: 'fill:var(--trunk)' }, sv).textContent = 'Alfred';
+  S('text', { x: 222, y: 368, 'font-size': 22, style: 'fill:var(--trunk)' }, sv).textContent = '& Simone';
+  const go = () => { box.classList.add('in'); setTimeout(groups[0].pick, still ? 0 : 1300); };
+  if (!('IntersectionObserver' in window)) go();
+  else { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); go(); } }, { threshold: .25 }); io.observe(box); }
+})();
+
+/* ---------- who's who ---------- */
+(() => {
+  const box = $('six'), all = FACES.map(([file, name], i) => {
+    const b = H('button', 'who', box); b.type = 'button'; b.style.setProperty('--r', [-2.5, 1.5, -1, 2, -1.8, 2.4][i] + 'deg');
+    const p = H('span', 'ph', b), im = H('img', '', p), cap = H('span', 'cap', p); im.src = 'photos/' + file + '.jpg'; im.alt = ''; im.loading = 'lazy';
+    H('b', '', b).textContent = name;
+    b.onclick = () => pick(i);
+    return { b, cap };
+  });
+  function pick(i) { all.forEach((q, j) => { q.cap.textContent = FACES[i][2][j]; q.cap.style.fontSize = FACES[i][2][j].length > 9 ? '15px' : ''; q.b.setAttribute('aria-pressed', i === j); }); }
+  pick(2);
+})();
+
+/* ---------- the card you fill in: it only leaves when you send it ---------- */
+(() => {
+  const who = $('nWho'), what = $('nWhat'), done = $('nDone');
+  HINTS.forEach(h => {
+    const b = H('button', '', $('hints')); b.type = 'button'; b.textContent = h;
+    b.onclick = () => { what.value += (what.value && !what.value.endsWith('\n') ? '\n' : '') + h + ': '; what.focus(); what.setSelectionRange(what.value.length, what.value.length); what.scrollTop = 1e4; };
+  });
+  const words = () => 'For the family tree\nAbout: ' + (who.value.trim() || '(not sure)') + '\n' + what.value.trim();
+  const ready = () => { if (who.value.trim() || what.value.trim()) return true; done.textContent = 'Write a little something first.'; who.focus(); return false; };
+  $('note').addEventListener('submit', e => e.preventDefault());
+  if (navigator.share && !mouse) { $('nShare').hidden = false; $('nCopy').classList.add('line'); }
+  $('nShare').onclick = () => { if (ready()) navigator.share({ text: words() }).then(() => { done.textContent = 'Thank you.'; }).catch(e => { if (e.name !== 'AbortError') copy(); }); };
+  $('nCopy').onclick = () => { if (ready()) copy(); };
+  function copy() {
+    const ok = () => { done.textContent = 'Copied. Paste it in a message to ' + KEEPERS + '.'; };
+    const old = () => {
+      const t = H('textarea', '', document.body); t.value = words(); t.style.cssText = 'position:fixed;top:0;opacity:0'; t.select(); t.setSelectionRange(0, 1e5);
+      let y = false; try { y = document.execCommand('copy'); } catch (e) {} t.remove();
+      if (y) ok(); else { done.textContent = "Couldn't copy. Select your words above instead."; }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(words()).then(ok, old); else old();
+  }
+})();
+
+/* ---------- the folders ---------- */
+(() => {
+  const all = FOLDERS.map(([name, c]) => {
+    const b = H('button', c === 'trunk' ? 'dark' : '', H('li', '', $('folders'))); b.type = 'button'; b.style.setProperty('--c', 'var(--' + c + ')');
+    H('span', '', b).textContent = name; H('span', 'slip', b).textContent = 'then the person';
+    b.onclick = () => all.forEach(q => q.setAttribute('aria-pressed', q === b));
+    b.setAttribute('aria-pressed', name === 'Gerry');
+    return b;
+  });
+  const fn = $('fn'), btn = $('fnBtn'); let t = 0;
+  btn.onclick = () => {
+    clearInterval(t);
+    if (fn.dataset.on) { fn.textContent = 'IMG_4031.jpg'; delete fn.dataset.on; btn.textContent = 'Give it a name'; return; }
+    fn.dataset.on = 1; btn.textContent = 'Undo';
+    if (still) { fn.textContent = GOOD_NAME; return; }
+    let i = 0; t = setInterval(() => { fn.textContent = GOOD_NAME.slice(0, ++i); if (i >= GOOD_NAME.length) clearInterval(t); }, 28);
+  };
+})();
+</script>
+</body>
+</html>

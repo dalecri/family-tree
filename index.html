@@ -80,9 +80,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 .save{background:transparent;border:1.5px solid var(--edge);border-radius:99px;padding:6px 13px;font-size:11px;white-space:nowrap}
 .save:hover{border-color:var(--red);color:var(--red)}
 .save:disabled{opacity:.5;cursor:default}
-.save.origins{text-decoration:none;display:inline-flex;align-items:center;color:var(--ink)}
-.save.origins:hover{color:var(--red)}
-a.save:focus-visible{outline:2.5px solid var(--focus);outline-offset:2px}
+/* the two pages, side by side: the one you're on has a branch drawn under it */
+.pages{display:flex;gap:18px;font:21px/1 var(--hand);letter-spacing:.05em;white-space:nowrap}
+.pages a{color:var(--ink-soft);text-decoration:none;padding:7px 2px 8px;border-bottom:2.5px solid transparent;border-radius:2px}
+.pages a:hover{color:var(--red)}
+.pages a[aria-current]{color:var(--red);border-bottom-color:var(--pink)}
+.pages a:focus-visible{outline:2.5px solid var(--focus);outline-offset:2px}
 .links{display:flex;align-items:center;gap:12px}
 /* "who are you?": a blank polaroid until you pick your name */
 .mebtn{display:flex;align-items:center;gap:7px;background:none;border:0;padding:0 4px 0 0;font:18px/1 var(--hand);letter-spacing:.04em;color:var(--red);white-space:nowrap;min-height:36px}
@@ -92,8 +95,8 @@ a.save:focus-visible{outline:2.5px solid var(--focus);outline-offset:2px}
 .pinit{font-family:var(--hand);font-size:20px;fill:var(--pencil-text);text-anchor:middle;letter-spacing:.06em}
 .cap{font-family:var(--hand);text-anchor:middle;fill:#3a3436;letter-spacing:.01em}
 .cap.you{fill:#B3261E}
-@media (min-width:1900px){.top{display:grid;grid-template-columns:1fr auto 1fr}.top h1{grid-column:2}.tools{grid-column:3;justify-self:end;margin:0}}
-@media (max-width:1180px){.top{flex-direction:column}.tools{margin:0}}
+@media (min-width:1900px){.top{display:grid;grid-template-columns:1fr auto 1fr}.top h1{grid-column:2;grid-row:1}.pages{grid-column:1;grid-row:1}.tools{grid-column:3;justify-self:end;margin:0}}
+@media (max-width:1080px){.top{flex-wrap:wrap;justify-content:center}.tools{width:100%;justify-content:center;margin:0}}
 @media (max-width:700px){
   .top{padding:calc(12px + env(safe-area-inset-top)) 14px 4px;gap:6px}
   .top h1{font-size:min(23px,6vw)}
@@ -119,6 +122,17 @@ a.save:focus-visible{outline:2.5px solid var(--focus);outline-offset:2px}
 .zoom .fold-all .ex,.zoom .fold-all[data-state="expand"] .co{display:none}
 .zoom .fold-all[data-state="expand"] .ex{display:inline}
 .zoom .fold-all[hidden]{display:none}
+.zoom .snap{display:grid;place-items:center;margin-top:8px}
+.zoom .snap svg{width:17px;height:19px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.zoom .snap:disabled{opacity:.5;cursor:default}
+.toast{position:absolute;right:calc(66px + env(safe-area-inset-right));bottom:18px;padding:7px 12px;background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 18px var(--shadow);font:18px/1.1 var(--hand);color:var(--ink);letter-spacing:.03em}
+.toast[hidden]{display:none}
+/* the roots of the tree open the Origins page */
+.roots{cursor:pointer;outline:none}
+.roots rect{fill:transparent}
+.roots text{font:20px var(--hand);text-anchor:middle;letter-spacing:.05em;paint-order:stroke;stroke:var(--paper);stroke-width:6px;stroke-linejoin:round}
+.roots:hover text,.roots:focus-visible text{text-decoration:underline;text-underline-offset:3px}
+#svg.spot .roots{opacity:.3}
 
 /* tree */
 .node{cursor:pointer;outline:none}
@@ -147,9 +161,12 @@ a.save:focus-visible{outline:2.5px solid var(--focus);outline-offset:2px}
 .legend .stamp{letter-spacing:.14em;color:var(--stamp)}
 @media (max-width:700px){
   .legend>span{display:none}
-  .links{width:100%;justify-content:space-between;gap:6px;color:var(--ink)}
+  .legend{justify-content:space-between;flex-wrap:nowrap;padding-top:4px}
+  .links{gap:10px;color:var(--ink)}
+  .pages{font-size:22px;gap:20px}
+  .pages a{padding:10px 2px 9px}
   .links .save{padding:6px 11px}
-  .links .themes{max-height:60vh;overflow:auto;right:auto;left:0;top:auto;bottom:calc(100% + 10px)}
+  .links .themes{max-height:60vh;overflow:auto;top:auto;bottom:calc(100% + 10px)}
 }
 @media (max-width:360px){.links .save{padding:6px 8px;font-size:10px}}
 
@@ -225,9 +242,8 @@ a.save:focus-visible{outline:2.5px solid var(--focus);outline-offset:2px}
   #card .grab{display:block;height:24px;margin:-12px -18px 0;touch-action:none;cursor:grab}
   #card .grab::before{content:"";display:block;width:40px;height:4px;border-radius:4px;background:var(--edge);margin:0 auto;position:relative;top:10px}
 }
-/* help page */
-.helpbtn,.iconbtn{width:32px;height:32px;padding:0;border-radius:50%;font:18px var(--hand);display:inline-grid;place-items:center;flex:none}
-.helpbtn{width:auto;padding:0 13px;border-radius:999px;font-size:14px;letter-spacing:.02em}
+/* the colour button */
+.iconbtn{width:32px;height:32px;padding:0;border-radius:50%;font:18px var(--hand);display:inline-grid;place-items:center;flex:none}
 .iconbtn svg{width:18px;height:18px}
 .themepick{position:relative;flex:none}
 .themes{position:absolute;right:0;top:calc(100% + 8px);z-index:25;width:236px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px var(--shadow);padding:6px}
@@ -239,34 +255,6 @@ a.save:focus-visible{outline:2.5px solid var(--focus);outline-offset:2px}
 .themes .sw i{width:15px;height:15px;border-radius:50%;margin-right:-5px;box-shadow:0 0 0 1px rgba(0,0,0,.28)}
 .themes b{display:block;font:400 18px/1.1 var(--hand);letter-spacing:.04em}
 .themes small{display:block;font-size:10px;color:var(--ink-soft)}
-.helpbtn.nudge{animation:nudge 1.6s ease-in-out 2.2s 3}
-@keyframes nudge{0%,100%{transform:none}40%{transform:scale(1.18) rotate(-8deg);border-color:var(--red);color:var(--red)}}
-.help{position:fixed;inset:0;z-index:50;display:flex;justify-content:center;align-items:flex-start;padding:28px 16px;overflow:auto;
-  background:var(--scrim);opacity:0;transition:opacity .25s}
-.help.open{opacity:1}
-.help[hidden]{display:none}
-.sheet{position:relative;width:100%;max-width:640px;background-color:var(--card);border:1px solid var(--line);border-radius:6px;
-  box-shadow:0 24px 60px var(--shadow);padding:42px 46px 40px;transform:translateY(14px);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
-.help.open .sheet{transform:none}
-.sheet .tape{position:absolute;top:-11px;width:86px;height:22px;background:var(--tape)}
-.sheet .tape.l{left:34px;transform:rotate(-6deg)}.sheet .tape.r{right:34px;transform:rotate(5deg)}
-.sheet .x{position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:50%;border:0;background:var(--soft);font-size:18px;line-height:1}
-.sheet h2{margin:0 0 4px;font:400 34px/1.05 var(--hand);color:var(--red);letter-spacing:.12em;text-align:center}
-.sheet .sub{margin:0 0 26px;text-align:center;font-size:11px;letter-spacing:.14em;color:var(--ink-soft)}
-.sheet h3{display:flex;align-items:center;gap:8px;margin:28px 0 10px;font:400 24px/1 var(--hand);color:var(--red);letter-spacing:.06em}
-.sheet h3 svg{width:20px;height:20px;flex:none}
-.sheet p,.sheet li{font-size:12.5px;line-height:1.75}
-.sheet p{margin:0 0 10px}
-.sheet ul,.sheet ol{margin:0 0 10px;padding-left:20px}
-.sheet li{margin-bottom:6px}
-.sheet b{font-weight:700}
-.key{display:grid;grid-template-columns:44px 1fr;gap:10px 12px;align-items:center;margin:6px 0 10px;font-size:12.5px}
-.key svg{width:44px;height:26px;overflow:visible}
-.sheet pre{margin:10px 0 12px;padding:14px 16px;background:var(--soft);border:1px dashed var(--line);border-radius:4px;font:11.5px/1.6 var(--mono);overflow:auto;white-space:pre}
-.sheet code{font:11.5px var(--mono);background:var(--soft);padding:1px 5px;border-radius:3px}
-.sheet .note{border-left:2px solid var(--tape);padding:2px 0 2px 12px;color:var(--ink-soft)}
-.sheet .sig{margin-top:30px;text-align:right;font:20px var(--hand);color:var(--red);letter-spacing:.05em}
-@media (max-width:700px){.help{padding:0}.sheet{min-height:100%;border-radius:0;padding:40px 20px 34px;transform:none!important}.sheet .tape{display:none}}
 
 /* ---------- the big tree: what shows at each zoom ---------- */
 /* far away: only the branches and one simple layer of big blossoms are drawn, so moving stays smooth */
@@ -307,29 +295,27 @@ a.save:focus-visible{outline:2.5px solid var(--focus);outline-offset:2px}
 .mini{position:absolute;left:16px;bottom:14px;border:1px solid var(--line);border-radius:10px;background:var(--zoom-bg);box-shadow:0 6px 18px var(--shadow);cursor:crosshair;touch-action:none}
 .mini[hidden]{display:none}
 @media (max-width:700px){.mini{left:12px;bottom:12px}.gen{left:8px}}
-@media (prefers-reduced-motion:reduce){#card,.help,.sheet{transition:none}.growing .bud,.helpbtn.nudge,.pb{animation:none}}
+@media (prefers-reduced-motion:reduce){#card{transition:none}.growing .bud,.pb{animation:none}}
 </style>
 </head>
 <body>
 <header class="top">
   <h1 id="title"></h1>
+  <nav class="pages" id="pages" aria-label="Pages"><a href="./" aria-current="page">Tree</a><a href="origins.html">Origins</a><a href="about.html">About</a></nav>
   <div class="tools" id="tools">
     <div class="search">
       <input id="q" type="search" placeholder="search" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Search names" aria-controls="results">
       <ul class="results" id="results" hidden></ul>
     </div>
     <button class="mebtn" id="meBtn"><svg viewBox="-33 -42 66 80" aria-hidden="true"></svg><span></span></button>
-    <nav class="links" id="links">
+    <div class="links" id="links">
       <div class="themepick">
         <button class="save iconbtn" id="themeBtn" aria-haspopup="true" aria-expanded="false" aria-controls="themeMenu" aria-label="Colour theme" title="Colour theme">
           <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" style="fill:var(--paper);stroke:var(--ink)" stroke-width="1.4"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" style="fill:var(--red)"/></svg>
         </button>
         <div class="themes" id="themeMenu" role="radiogroup" aria-label="Colour theme" hidden></div>
       </div>
-      <a class="save origins" href="origins.html">Origins</a>
-      <button class="save helpbtn" id="helpBtn" aria-label="How to use" title="How to use">How to use</button>
-      <button class="save" id="save">Save as image</button>
-    </nav>
+    </div>
   </div>
 </header>
 
@@ -348,6 +334,7 @@ a.save:focus-visible{outline:2.5px solid var(--focus);outline-offset:2px}
         <g id="badges"></g>
         <g id="nodes"></g>
         <g id="fams"></g>
+        <g id="roots" class="roots" data-roots="1" role="link" tabindex="0" aria-label="Origins: where the family comes from"></g>
       </g>
     </g>
   </svg>
@@ -359,7 +346,9 @@ a.save:focus-visible{outline:2.5px solid var(--focus);outline-offset:2px}
     <button id="zout" aria-label="Zoom out">&minus;</button>
     <button id="zfit" class="fit">Fit</button>
     <button id="zfold" class="fold-all" data-state="collapse" aria-label="Collapse all branches" title="Collapse all branches"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11"/><path class="co" d="M5 1.5 8 4.5 11 1.5M5 14.5 8 11.5 11 14.5"/><path class="ex" d="M5 4.5 8 1.5 11 4.5M5 11.5 8 14.5 11 11.5"/></svg></button>
+    <button id="save" class="snap" aria-label="Save as image" title="Save as image"><svg viewBox="0 0 16 18" aria-hidden="true"><path d="M2 1.5h12v15H2zM2 12.7h12M8 3.8v5.6M5.4 7 8 9.6 10.6 7"/></svg></button>
   </div>
+  <div class="toast" id="toast" role="status" hidden></div>
 </main>
 
 <footer class="legend" id="foot">
@@ -381,66 +370,6 @@ a.save:focus-visible{outline:2.5px solid var(--focus);outline-offset:2px}
   <button class="next" aria-label="Next photo">&rsaquo;</button>
 </div>
 
-<div class="help" id="help" hidden role="dialog" aria-modal="true" aria-labelledby="helpTitle">
-  <article class="sheet">
-    <span class="tape l"></span><span class="tape r"></span>
-    <button class="x" id="helpClose" aria-label="Close">&times;</button>
-    <h2 id="helpTitle">HOW TO USE THIS TREE</h2>
-    <p class="sub" data-tree-sub></p>
-
-    <h3><svg viewBox="-12 -12 24 24" data-bloom></svg>Reading the tree</h3>
-    <p>Every <b>fork</b> in a branch is a couple. Each partner sits on their own twig, and their children's branches grow up out of that fork.</p>
-    <div class="key">
-      <svg viewBox="0 0 44 26"><path d="M3 7 Q22 2 41 5" style="stroke:#3B6FD4" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M3 14 Q22 9 41 12" style="stroke:#CE5F8A" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M3 21 Q22 16 41 19" style="stroke:#12805C" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg><span><b>Coloured branches:</b> a solid branch is a confirmed link, and its colour is the family line: gold for Alfred and Simone's trunk, green for Italy, blue for Vincent's, purple for Fred's, pink for Gerry's, orange for Robert's, brown for Andy's, the same colours as the family archive folders. Each name is underlined in its family colour too. The Classic theme restores the original look instead: plain ink branches and no colours.</span>
-      <svg viewBox="0 0 44 26"><path d="M3 18 Q22 6 41 10" style="stroke:#8B5FC9" stroke-width="1.6" fill="none" stroke-dasharray="4 4" stroke-linecap="round"/></svg><span><b>Dashed branch:</b> we think so, but it still needs confirming. Dashes come in the family colour too.</span>
-      <svg viewBox="0 0 44 26"><circle cx="22" cy="13" r="8" fill="none" style="stroke:var(--pencil)" stroke-width="1.4" stroke-dasharray="3 2.5"/></svg><span><b>Empty bud:</b> a name to come. Children show as "1st child" or "2nd child" until a parent confirms.</span>
-      <svg viewBox="0 0 44 26" data-pola></svg><span><b>Polaroid:</b> a photo, or initials until we have one.</span>
-    </div>
-
-    <h3><svg viewBox="-12 -12 24 24" data-bloom></svg>Getting around</h3>
-    <ul>
-      <li><b>Move:</b> drag the page. On a phone, drag with one finger.</li>
-      <li><b>Zoom:</b> scroll, pinch, or use the <b>+</b> and <b>&minus;</b> buttons. <b>Fit</b> shows the whole tree again.</li>
-      <li><b>Meet someone:</b> tap their name. Their card shows dates, a short story, and their parents, partners and children. Tap any of those names to jump to that person.</li>
-      <li><b>Photos:</b> if someone has photos in the family album, they're in their card. Tap one to see it larger, tap it again to read it up close, and use the arrows (or swipe) to see the rest.</li>
-      <li><b>Find someone:</b> type a name or a nickname in the search box and press Enter. If they're inside a folded branch, it opens for you.</li>
-      <li><b>Who are you?</b> Pick your own name with the button beside the search box. Every polaroid gets a caption saying who that person is to you, and when you tap someone, blossoms open along the branch between you. Tap the line under their name to see the whole way. It's remembered only on your own device.</li>
-      <li><b>Follow a line:</b> when you tap someone, everyone outside their line (parents, grandparents, partner, children and grandchildren) fades back so their branch stands out.</li>
-      <li><b>Fold a branch:</b> tap the small <b>&minus;</b> pill under any couple to tuck their descendants away. It turns into <b>+</b> and a count; tap it again to open that family one generation at a time. Very big families open with the younger branches folded.</li>
-      <li><b>Collapse everything:</b> the button under <b>Fit</b> folds every branch back to the first families in one tap. Tap it again to open them all.</li>
-      <li><b>Zoomed out:</b> names give way to family labels. Tap a label to go to that family. If it's folded, you'll see their children, and each child's family stays folded until you tap it too. The <b>GEN</b> markers on the left show which generation you're looking at, and the small map in the corner shows where you are.</li>
-      <li><b>Save as image:</b> downloads a picture of the tree as it's showing now (folded branches stay folded), ready for the family group chat.</li>
-    </ul>
-
-    <h3><svg viewBox="-12 -12 24 24" data-bloom></svg>Adding to the tree</h3>
-    <p>This is the part we need you for. <b data-keepers></b> look after this tree together, and Cristobal enters every update on the site by hand, so it stays tidy and consistent. You don't need an account, and there's nothing here for you to edit.</p>
-    <p><b>News travels by message.</b> Message a keeper whatever you know about someone:</p>
-    <ul>
-      <li>their full name, and what people call them</li>
-      <li>how they fit in (whose child, partner or parent they are)</li>
-      <li>birth and death years, if you know them</li>
-      <li>a sentence or two of story: where they lived, what they did, something people remember</li>
-      <li>corrections count too: a wrong date or a misspelled name is worth a message</li>
-    </ul>
-    <p><b>Who gets a card?</b> Husbands, wives and partners do, when they're a parent of someone on the tree or a partner in the main family: they're the other half of the fork the children grow from. A former partner with no children on the tree is usually a line in someone's story instead of a card of their own, and partners of anyone whose own place is still in pencil wait until that branch is confirmed.</p>
-    <p><b>Photos, documents and videos go in the family folder.</b> The D'Alessio Family Archive is our shared Google Drive folder; the next section explains how to get in and how to use it. No access yet? Send the file with your message instead, and we'll put it in.</p>
-    <p class="note">Don't know everything? Send it anyway. Blanks are fine, and anything we're unsure about goes in pencil until someone confirms it. Updates go in in batches, so yours may take a little while to appear: check the person's card to see yours live, and we'll message you when it's up. If you send something and hear silence for a while, it hasn't vanished; we're just batching.</p>
-    <p class="note">If a photo of you is up and you want it down, tell us and it comes down.</p>
-
-    <h3><svg viewBox="-12 -12 24 24" data-bloom></svg>The family folder</h3>
-    <p>The <b>D'Alessio Family Archive</b> is a shared Google Drive folder where the family's photos, documents and home videos live. It's how pictures and clips reach this tree.</p>
-    <p><b>Getting in.</b> The archive is invite-only, but you can go straight to it here: <a href="https://drive.google.com/drive/folders/1q9QnoL1tWCzhrUynAyCBAOHfoLUHcszs" target="_blank" rel="noopener">open the D'Alessio Family Archive</a>. If it says you need access, ask on that page and Google will send your request to <b data-keepers></b>, or just ask one of them directly; Julie helps look after the archive. You'll need a Google account (a free Gmail address works). Once you're in, the archive also sits in your Drive under "Shared with me".</p>
-    <p><b>Adding your files.</b> The archive is grouped by family branch, each branch a coloured folder, and inside each branch there's a folder for every person. Open the branch, then the folder of the person your photo or video is mostly about, and add the file there. A photo with several family members in it can go in each of their folders, or just the main person's: close enough is genuinely fine. Can't decide? Put it in <b>Unsorted</b> and we'll file it. Phone photos and videos are welcome exactly as they are; we'll pick the best ones for the site. And don't fuss about filing anything perfectly: overlap is fine, we'd rather have a photo twice than not at all, and we shuffle things into their proper places when we add them to the tree. Having the content is what matters. One quality tip: upload the original photo rather than a screenshot of it, since screenshots lose most of the detail, and for paper photos, a straight-on shot in good light beats a flash photo at an angle.</p>
-    <p><b>Naming your files.</b> If you can, name a file with who is in it: surname first, then first name, then what it is. For example, "Dalessio Gerry - retirement party 1974", or with several people, "Dalessio Gerry + Ruest Lorraine - wedding 1954", main person first. Someone you can't name becomes "unknown", as in "Dalessio Alfred + unknown - Italy 1916", and an unsure year can be "c1954" or left off entirely. Spelling, accents and apostrophes don't matter. And renaming is a nice-to-have, never a barrier: if it's a hassle, upload the file as it is and just message us who is in it.</p>
-    <p class="note">Two house rules: everyone in the family who joins the archive can see everything in it, so if something should stay private, send it to Cristobal &amp; Julie directly instead. And please don't move or delete anyone else's files.</p>
-    <p class="note">One privacy rule of ours: children under 18 appear on the tree as "1st child", "2nd child" and so on, without names, photos or birth dates, until a parent confirms. A picture of a grandchild may live in the archive without showing on their card.</p>
-
-    <h3><svg viewBox="-12 -12 24 24" data-bloom></svg>Where the name comes from</h3>
-    <p>The <a href="origins.html">D'Alessio Origins</a> page collects what the records say about Alfred and Simone, the other D'Alessio families in Cornwall, and where in Italy the name likely started.</p>
-
-    <p class="sig" data-sig></p>
-  </article>
-</div>
 
 
 <script>
@@ -464,13 +393,13 @@ a.save:focus-visible{outline:2.5px solid var(--focus);outline-offset:2px}
    a plain id too, like "andrea-child-1". Once it's confirmed, type the
    real name and change placeholder to false.
    TREE.planted is the date stamped at the bottom.
-   TREE.keepers is who family should send updates to (shown on the
-   "How this tree works" page).
+   The keepers' names, and everything the family reads about the tree,
+   are at the top of the script in about.html.
    TREE.theme is the starting colour theme: "blossom", "night",
    "autumn" or "contrast". Anyone can switch it with the theme button.
    Nothing below this block needs editing to change the family.
    ===================================================================== */
-const TREE = { title: "The D'Alessio Family", planted: "OCT 31 2026", keepers: "Cristobal & Julie", theme: "blossom" };
+const TREE = { title: "The D'Alessio Family", planted: "OCT 31 2026", theme: "blossom" };
 
 /* ---------------------------------------------------------------------
    HOW IT LOOKS AND MOVES: change a number, save, reload
@@ -1456,6 +1385,10 @@ function computeLayout() {
     const pts = cubicPts(B, { x: B.x - 4, y: B.y - 120 }, { x: F.x + 28, y: F.y + 90 }, F, 36);
     const w0 = stemW(rId) * 2.8, w1 = forkW(rId);
     ink.push({ d: taper(pts, w0, w1, 'trunk' + rId), fill: branchColour(rId) });
+    [[-92, 34], [-46, 66], [6, 74], [52, 58], [100, 30]].forEach(([dx, dy], i) => {
+      const T = { x: B.x + dx, y: B.y + dy + r() * 8 }, S = { x: B.x + dx * 0.05, y: B.y - 6 };
+      ink.push({ d: taper(cubicPts(S, { x: S.x + dx * 0.1, y: S.y + dy * 0.6 }, { x: T.x - dx * 0.35, y: T.y - dy * 0.2 }, T, 14), w0 * 0.42, 0.8, 'root' + rId + i), fill: branchColour(rId) });
+    });
     const sp = pts[16], ang = Math.atan2(sp.ty, sp.tx) - 0.9;
     const S2 = { x: sp.x + Math.cos(ang) * 46, y: sp.y + Math.sin(ang) * 46 };
     const spur = cubicPts(sp, { x: sp.x - 8, y: sp.y - 10 }, { x: S2.x + 10, y: S2.y + 6 }, S2, 12);
@@ -1504,7 +1437,7 @@ function computeLayout() {
   const grow = (a, b, c, d) => { x0 = Math.min(x0, a); y0 = Math.min(y0, b); x1 = Math.max(x1, c); y1 = Math.max(y1, d); };
   tip.forEach(t => grow(t.s < 0 ? t.x - t.lw : t.x - 16, t.kids ? t.y - 26 : t.y - 110, t.s < 0 ? t.x + 16 : t.x + t.lw, t.kids ? t.y + 138 : t.y + 46));
   fork.forEach(f => grow(f.x - 20, f.y - 20, f.x + 20, f.y + 20));
-  bases.forEach(b => grow(b.x - 30, b.y - 10, b.x + 30, b.y + 4));
+  bases.forEach(b => grow(b.x - 105, b.y - 10, b.x + 105, b.y + 130));
   if (!people.length) { x0 = y0 = 0; x1 = y1 = 100; }
 
   return {
@@ -1850,9 +1783,9 @@ svg.addEventListener('pointerdown', e => {
   try { svg.setPointerCapture(e.pointerId); } catch (err) {}
   ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
   if (ptrs.size === 1) {
-    const n = e.target.closest && e.target.closest('[data-id],[data-fold],[data-fam]');
+    const n = e.target.closest && e.target.closest('[data-id],[data-fold],[data-fam],[data-roots]');
     drag = { sx: e.clientX, sy: e.clientY, moved: false, id: n && n.getAttribute('data-id'),
-      fold: n && n.getAttribute('data-fold'), fam: n && n.getAttribute('data-fam') };
+      fold: n && n.getAttribute('data-fold'), fam: n && n.getAttribute('data-fam'), roots: n && n.getAttribute('data-roots') };
   } else if (ptrs.size === 2) {
     if (drag) drag.moved = true;
     pinch = pinchState();
@@ -1891,6 +1824,7 @@ function endPointer(e) {
       if (drag.fold) toggleFold(drag.fold);
       else if (drag.fam) toggleFold(drag.fam, true);
       else if (drag.id) select(drag.id, true);
+      else if (drag.roots) openOrigins();
       else {
         const m = local({ x: e.clientX, y: e.clientY }), now = performance.now();
         if (lastTap && now - lastTap.t < 320 && Math.hypot(m.x - lastTap.x, m.y - lastTap.y) < 30) { zoomButton(1.9, m); lastTap = null; }
@@ -2154,7 +2088,6 @@ document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
   if (!lb.hidden) closeLightbox();
   else if (!themeMenu.hidden) closeThemes(true);
-  else if (!help.hidden) closeHelp();
   else if (!results.hidden || picking) endPick(); else closeCard();
 });
 
@@ -2251,12 +2184,17 @@ function drawExport(photos) {
     catch (err) { rej(err); }
   });
 }
-const saveBtn = document.getElementById('save');
+const saveBtn = document.getElementById('save'), toast = document.getElementById('toast');
+let toastT = 0;
+function say(words, ms) {
+  clearTimeout(toastT);
+  toast.textContent = words; toast.hidden = false;
+  if (ms) toastT = setTimeout(() => { toast.hidden = true; }, ms);
+}
 saveBtn.addEventListener('click', async () => {
   saveBtn.disabled = true;
-  const label = saveBtn.textContent;
   let failed = false;
-  saveBtn.textContent = 'Saving…';
+  say('Saving the picture…');
   try {
     try { await Promise.all([document.fonts.load('34px "Patrick Hand SC"'), document.fonts.load('10px "Space Mono"')]); } catch (e) {}
     const photos = new Map();
@@ -2272,8 +2210,7 @@ saveBtn.addEventListener('click', async () => {
     } else failed = true;
   } finally {
     saveBtn.disabled = false;
-    saveBtn.textContent = failed ? "Couldn't save" : label;
-    if (failed) setTimeout(() => { saveBtn.textContent = label; }, 2600);
+    say(failed ? "Couldn't save" : 'Picture saved', 2600);
   }
 });
 
@@ -2339,7 +2276,7 @@ function renderOverlays() {
 function queueOverlay() {
   if (overlayQueued) return;
   overlayQueued = true;
-  requestAnimationFrame(() => { overlayQueued = false; layoutFamLabels(); layoutGens(); drawMini(); });
+  requestAnimationFrame(() => { overlayQueued = false; layoutRoots(); layoutFamLabels(); layoutGens(); drawMini(); });
 }
 function onCamera() {
   cull(false);
@@ -2348,6 +2285,19 @@ function onCamera() {
   paintFar(false);
   queueOverlay();
 }
+/* "Origins" under the roots, the same size on screen at any zoom */
+const rootsG = document.getElementById('roots');
+function layoutRoots() {
+  const b = L.bases[0];
+  rootsG.style.display = b ? '' : 'none';
+  if (!b) return;
+  if (!rootsG.firstChild) { el('rect', { x: -46, y: -34, width: 92, height: 44 }, rootsG); el('text', {}, rootsG).textContent = 'Origins'; }
+  rootsG.lastChild.style.fill = C.branch ? branchColour(L.people[0].id) : C.red;
+  const s = Math.min(1 / cam.k, 4.5);
+  rootsG.setAttribute('transform', 'translate(' + f1(b.x) + ',' + f1(b.y + 82 + 22 * s) + ') scale(' + s.toFixed(4) + ')');
+}
+function openOrigins() { location.href = 'origins.html'; }
+rootsG.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openOrigins(); } });
 function layoutFamLabels() {
   if (lod !== 'far') return;
   const s = 1 / cam.k, taken = [], r = stageBox(), tiny = cam.k < 0.12;   // on a phone the whole tree only has room for the big families
@@ -2834,7 +2784,11 @@ badgesG.addEventListener('keydown', e => {
   if (b) { e.preventDefault(); toggleFold(b.getAttribute('data-fold')); }
 });
 /* on a phone the buttons move to the bottom, where a thumb can reach them */
-function placeLinks() { document.getElementById(narrowMQ.matches ? 'foot' : 'tools').appendChild(document.getElementById('links')); }
+function placeLinks() {
+  const foot = document.getElementById('foot'), pages = document.getElementById('pages'), tools = document.getElementById('tools');
+  if (narrowMQ.matches) foot.append(pages, document.getElementById('links'));
+  else { tools.before(pages); tools.append(document.getElementById('links')); }
+}
 placeLinks();
 narrowMQ.addEventListener('change', () => { placeLinks(); if (L) renderOverlays(); });
 let wasW = window.innerWidth;
@@ -2854,46 +2808,12 @@ document.querySelectorAll('[data-key]').forEach(n => { n.hidden = !inUse(n.datas
 document.getElementById('stamp').textContent = (TREE.planted || '').toUpperCase();
 
 
-/* ---------- how-it-works page ---------- */
-const help = document.getElementById('help');
-const helpBtn = document.getElementById('helpBtn');
-help.querySelector('[data-tree-sub]').textContent = (TREE.title + (TREE.planted ? ' · planted ' + TREE.planted : '')).toUpperCase();
-help.querySelectorAll('[data-keepers]').forEach(n => { n.textContent = TREE.keepers || 'whoever keeps the tree'; });
-help.querySelector('[data-sig]').textContent = TREE.keepers ? '❀ ' + TREE.keepers : '';
+/* the blossom beside the title */
 function paintDecor() {
   tb.textContent = '';
   blossom(0, 0, 9, rng('title')).forEach(p => svgPrim(p, tb));
-  help.querySelectorAll('[data-bloom]').forEach((sv, i) => {
-    sv.textContent = '';
-    blossom(0, 0, 9, rng('help' + i)).forEach(p => svgPrim(p, sv));
-  });
-  const sv = help.querySelector('[data-pola]');
-  sv.textContent = '';
-  const g = el('g', { transform: 'translate(22,13) rotate(-5)' }, sv);
-  el('rect', { x: -10, y: -12, width: 20, height: 24, rx: 1, fill: C.polaFrame, stroke: C.polaEdge, 'stroke-width': 0.8 }, g);
-  el('rect', { x: -8, y: -10, width: 16, height: 15, fill: C.polaInner }, g);
-  el('rect', { x: -6, y: -15, width: 12, height: 5, fill: C.tape }, g);
 }
-let helpReturn = null;
-function openHelp() {
-  helpReturn = document.activeElement;
-  help.hidden = false;
-  help.scrollTop = 0;
-  requestAnimationFrame(() => help.classList.add('open'));
-  document.getElementById('helpClose').focus();
-  helpBtn.classList.remove('nudge');
-  try { localStorage.setItem('dalessio-tree-help-seen', '1'); } catch (e) {}
-}
-function closeHelp() {
-  help.classList.remove('open');
-  setTimeout(() => { help.hidden = true; }, reduceMotion.matches ? 0 : 250);
-  if (helpReturn && helpReturn.focus) helpReturn.focus();
-}
-helpBtn.addEventListener('click', openHelp);
-document.getElementById('helpClose').addEventListener('click', closeHelp);
-help.addEventListener('click', e => { if (e.target === help) closeHelp(); });
-try { if (!localStorage.getItem('dalessio-tree-help-seen')) helpBtn.classList.add('nudge'); } catch (e) {}
-if (location.hash === '#help') openHelp();
+if (location.hash === '#help') location.replace('about.html');   // old links to the how-to
 
 /* ---------- colour themes ---------- */
 const themeBtn = document.getElementById('themeBtn');
@@ -2981,6 +2901,8 @@ if (me) ensureVisible(me);
 opening();
 growIn();
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { cullGroups.forEach(g => g.list.forEach(n => { n.style.display = ''; })); sizeChips(); buildCull(); if (sel) markSelected(); }).catch(() => {});
+/* the About page sends people here to pick their name */
+if (location.hash === '#who' && !me) setTimeout(startPick, 400);
 })();
 </script>
 </body>
