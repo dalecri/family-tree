@@ -127,6 +127,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .zoom .snap:disabled{opacity:.5;cursor:default}
 .toast{position:absolute;right:calc(66px + env(safe-area-inset-right));bottom:18px;padding:7px 12px;background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 18px var(--shadow);font:18px/1.1 var(--hand);color:var(--ink);letter-spacing:.03em}
 .toast[hidden]{display:none}
+/* an open card pushes the round buttons aside instead of covering them */
+.zoom,.toast{transition:translate .3s}
+@media (min-width:701px){.stage:has(~#card.open) :is(.zoom,.toast){translate:-364px 0}}
 /* the roots of the tree open the Origins page */
 .roots{cursor:pointer;outline:none}
 .roots rect{fill:transparent}
@@ -295,7 +298,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .mini{position:absolute;left:16px;bottom:14px;border:1px solid var(--line);border-radius:10px;background:var(--zoom-bg);box-shadow:0 6px 18px var(--shadow);cursor:crosshair;touch-action:none}
 .mini[hidden]{display:none}
 @media (max-width:700px){.mini{left:12px;bottom:12px}.gen{left:8px}}
-@media (prefers-reduced-motion:reduce){#card{transition:none}.growing .bud,.pb{animation:none}}
+@media (prefers-reduced-motion:reduce){#card,.zoom,.toast{transition:none}.growing .bud,.pb{animation:none}}
 </style>
 </head>
 <body>
