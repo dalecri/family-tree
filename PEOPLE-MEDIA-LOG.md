@@ -14,6 +14,23 @@ Generated Dec 31, 2026 from the PEOPLE and ALBUM data in `index.html`.
 - People tagged in album photos: **29**
 - Album photos total: **53**
 
+## Photo intake: the Drive drop folder
+
+Cris does not need to touch this repo to add photos. Dump them in the
+Google Drive drop folder and Codsworth does the rest:
+
+**📥 Tree Photo Drop — Codsworth grabs from here**
+https://drive.google.com/drive/folders/1uRg6s0ovJxZlg6-eOgSduSiLP7A4ocnY
+(inside The D'Alessio Family Archive; see the START HERE txt in there)
+
+Workflow: Cris drops photos in that folder, ideally named with the
+person's name or with a note of who is in each photo and where it came
+from. Codsworth grabs them, logs name + image in `people-media.json`
+(portrait / albumImages, imageSource, consentStatus, notes), adds the
+approved photos to `photos/` or `photos/album/`, pushes, and verifies
+the live tree shows them. Nothing goes live for living people or
+minors without recorded consent (see Privacy and consent below).
+
 ## How to add or replace a person's image
 
 1. Put the image file in `photos/` for a portrait, or `photos/album/`
