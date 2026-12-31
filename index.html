@@ -416,36 +416,422 @@ const LOOK = {
 /* The captions say "aunt" or "uncle" when a person's note does ("Gerry's
    brother"). These are people whose note doesn't say, but the album or the
    keepers do. Add an id with "she" or "he"; anyone missing gets both words. */
-const KIN = { judy: "she", andrea: "she", kaitlin: "she", braden: "he", july: "she", lawrence: "he", kevin: "he", stephen: "he" };
+const KIN = { judy: "she", andrea: "she", kaitlin: "she", braden: "he", july: "she", lawrence: "he", kevin: "he", stephen: "he",
+  darin: "he", gary: "he", dominic: "he", daniel: "he" };
 
 const PEOPLE = [
   {
-    id: "vincent-sr", name: "Vincent D'Alessio", born: "", died: "", photo: "photos/vincent-sr.jpg",
-    parents: [], partners: ["rosario-sr"], tentative: false, placeholder: false,
-    note: "Alfred's father. The family lived in Torricella Sicura, in the province of Teramo, Abruzzo, Italy. He and his wife Rosaria had four sons and two daughters: Alfred, Sistino, Edward, Augustine, Giovanno and Annie. Relatives still live there. Two album photos of him are both dated 1916, but he looks much older in one, so one date may be off."
+    id: "vincent-sr", name: "Vincenzo 'Vincent' D'Alessio", born: "5 Apr 1862", died: "", photo: "photos/vincent-sr.jpg",
+    parents: ["domenicantonio", "maria-fiore"], partners: ["rosario-sr"], tentative: true, placeholder: false,
+    note: "Alfred's father. Spelled D'Alesio in some records. Born in Torricella Sicura, in the province of Teramo, Abruzzo, Italy. Married Rosaria Cappelli in Teramo on 27 July 1893. They had two daughters and four sons: Annie, Edward, Giovina, Alfred, Augustine and Sestino. Relatives still live there."
   },
   {
-    id: "rosario-sr", name: "Rosaria Cappeli", born: "", died: "", photo: "photos/rosario-sr.jpg",
+    id: "rosario-sr", name: "Rosaria Cappelli", born: "5 Dec 1868", died: "", photo: "photos/rosario-sr.jpg",
     parents: [], partners: ["vincent-sr"], tentative: false, placeholder: false,
-    note: "Alfred's mother and Vincent's wife, in Torricella Sicura. Named Rosaria Cappeli in Alfred's 1987 obituary (the surname may also be spelled Cappelli); the album calls her Rosario. Photographed in Italy in 1916."
+    note: "Alfred's mother and Vincent's wife, in Torricella Sicura. Cappelli in Julie's records and Cappeli in Alfred's 1987 obituary; the album calls her Rosario."
   },
   {
-    id: "alfred", name: "Alfred D'Alessio", born: "1900", died: "28 Jan 1987", photo: "photos/alfred.jpg",
+    id: "adamo", name: "Adamo D'Alessio", born: "", died: "", photo: "",
+    parents: [], partners: ["domenica"], tentative: false, placeholder: false,
+    note: "Giuseppe's father, if the records match."
+  },
+  {
+    id: "domenica", name: "Domenica Ciccarone", born: "", died: "", photo: "",
+    parents: [], partners: ["adamo"], tentative: false, placeholder: false,
+    note: "Adamo's wife."
+  },
+  {
+    id: "giuseppe", name: "Giuseppe D'Alessio", born: "1786", died: "1863", photo: "",
+    parents: ["adamo", "domenica"], partners: ["angela-rosa"], tentative: true, placeholder: false,
+    note: "Domenicantonio's father, if the records match. Married Angela Rosa D'Alessandro on 28 December 1809 in Palmoli, in the province of Chieti. Torricella Sicura is in the province of Teramo, so this link needs a document."
+  },
+  {
+    id: "angela-rosa", name: "Angela Rosa D'Alessandro", born: "1787", died: "1864", photo: "",
+    parents: [], partners: ["giuseppe"], tentative: false, placeholder: false,
+    note: "Giuseppe's wife. From Palmoli, in the province of Chieti."
+  },
+  {
+    id: "domenicantonio", name: "Domenicantonio D'Alessio", born: "1830", died: "", photo: "",
+    parents: ["giuseppe", "angela-rosa"], partners: ["maria-fiore"], tentative: true, placeholder: false,
+    note: "Vincent's father, if the records match. Born in Abruzzo."
+  },
+  {
+    id: "maria-fiore", name: "Maria Fiore", born: "", died: "", photo: "",
+    parents: [], partners: ["domenicantonio"], tentative: false, placeholder: false,
+    note: "Domenicantonio's wife."
+  },
+  {
+    id: "annie", name: "Annina 'Annie' D'Alessio", born: "25 Jul 1894", died: "1978", photo: "photos/annie.jpg",
+    parents: ["vincent-sr", "rosario-sr"], partners: ["vincenzo-bomba"], tentative: false, placeholder: false,
+    note: "Alfred's sister. Married Vincenzo Bomba in Montreal in 1918, and raised her family there. Mother of Joseph, Hélène, Evelyne and Ida. Photographed with Alfred and Giovina in 1914, and with her father Vincent and brother Edward in 1916."
+  },
+  {
+    id: "vincenzo-bomba", name: "Vincenzo Nicola Bomba", born: "1888", died: "16 May 1957", photo: "",
+    parents: [], partners: ["annie"], tentative: false, placeholder: false,
+    note: "Annie's husband. Born in Lanciano, Abruzzo. Worked as a boilermaker in Montreal."
+  },
+  {
+    id: "joseph-bomba", name: "Joseph Bomba", born: "31 Jul 1919", died: "26 Mar 1983", photo: "",
+    parents: ["annie", "vincenzo-bomba"], partners: ["eleonore"], tentative: false, placeholder: false,
+    note: "Annie and Vincenzo's son. Married Eleonore Bourdon in Montreal on 9 October 1943. Died in Saint-Eustache, Quebec."
+  },
+  {
+    id: "eleonore", name: "Eleonore Bourdon", born: "1919", died: "", photo: "",
+    parents: [], partners: ["joseph-bomba"], tentative: false, placeholder: false,
+    note: "Joseph's wife. Died in Montreal; the date is still to find."
+  },
+  {
+    id: "joseph-bomba-1", name: "Bomba", born: "", died: "", photo: "",
+    parents: ["joseph-bomba", "eleonore"], partners: [], tentative: false, placeholder: true,
+    note: "Joseph and Eleonore's daughter. First name to come."
+  },
+  {
+    id: "helene", name: "Hélène Bomba", born: "11 Apr 1922", died: "2007", photo: "",
+    parents: ["annie", "vincenzo-bomba"], partners: ["archille"], tentative: false, placeholder: false,
+    note: "Annie and Vincenzo's daughter."
+  },
+  {
+    id: "archille", name: "Archille St-Pierre", born: "22 Nov 1921", died: "1982", photo: "",
+    parents: [], partners: ["helene"], tentative: false, placeholder: false,
+    note: "Hélène's husband."
+  },
+  {
+    id: "helene-1", name: "St-Pierre", born: "", died: "", photo: "",
+    parents: ["helene", "archille"], partners: [], tentative: false, placeholder: true,
+    note: "Hélène and Archille's son. First name to come."
+  },
+  {
+    id: "helene-2", name: "St-Pierre", born: "", died: "", photo: "",
+    parents: ["helene", "archille"], partners: [], tentative: false, placeholder: true,
+    note: "Hélène and Archille's daughter. First name to come."
+  },
+  {
+    id: "helene-3", name: "St-Pierre", born: "", died: "", photo: "",
+    parents: ["helene", "archille"], partners: [], tentative: false, placeholder: true,
+    note: "Hélène and Archille's daughter. First name to come."
+  },
+  {
+    id: "evelyne", name: "Evelyne Bomba", born: "17 Apr 1923", died: "1 Oct 2000", photo: "",
+    parents: ["annie", "vincenzo-bomba"], partners: ["johnny"], tentative: false, placeholder: false,
+    note: "Annie and Vincenzo's daughter. Married Johnny Andriano on 3 June 1944."
+  },
+  {
+    id: "johnny", name: "Giovanni 'Johnny' Andriano", born: "30 Oct 1920", died: "23 Jul 1988", photo: "",
+    parents: [], partners: ["evelyne"], tentative: false, placeholder: false,
+    note: "Evelyne's husband."
+  },
+  {
+    id: "andre-andriano", name: "André Andriano", born: "24 Mar 1957", died: "5 May 2026", photo: "",
+    parents: ["evelyne", "johnny"], partners: [], tentative: false, placeholder: false,
+    note: "Evelyne and Johnny's son."
+  },
+  {
+    id: "evelyne-2", name: "Andriano", born: "", died: "", photo: "",
+    parents: ["evelyne", "johnny"], partners: [], tentative: false, placeholder: true,
+    note: "Evelyne and Johnny's son. First name to come."
+  },
+  {
+    id: "ida", name: "Ida Bomba", born: "1934", died: "2014", photo: "",
+    parents: ["annie", "vincenzo-bomba"], partners: ["armand"], tentative: false, placeholder: false,
+    note: "Annie and Vincenzo's daughter."
+  },
+  {
+    id: "armand", name: "Armand Pantaloni", born: "1929", died: "2012", photo: "",
+    parents: [], partners: ["ida"], tentative: false, placeholder: false,
+    note: "Ida's husband."
+  },
+  {
+    id: "ida-1", name: "Pantaloni", born: "", died: "", photo: "",
+    parents: ["ida", "armand"], partners: [], tentative: false, placeholder: true,
+    note: "Ida and Armand's son. First name to come."
+  },
+  {
+    id: "ida-2", name: "Pantaloni", born: "", died: "", photo: "",
+    parents: ["ida", "armand"], partners: [], tentative: false, placeholder: true,
+    note: "Ida and Armand's son. First name to come."
+  },
+  {
+    id: "ida-3", name: "Pantaloni", born: "", died: "", photo: "",
+    parents: ["ida", "armand"], partners: [], tentative: false, placeholder: true,
+    note: "Ida and Armand's son. First name to come."
+  },
+  {
+    id: "ida-4", name: "Pantaloni", born: "", died: "", photo: "",
+    parents: ["ida", "armand"], partners: [], tentative: false, placeholder: true,
+    note: "Ida and Armand's daughter. First name to come."
+  },
+  {
+    id: "edward", name: "Ettore 'Edward' D'Alessio", born: "13 Jun 1896", died: "15 Oct 1988", photo: "photos/edward.jpg",
+    parents: ["vincent-sr", "rosario-sr"], partners: ["lucia"], tentative: false, placeholder: false,
+    note: "Alfred's brother, and Eddie to the family. Married Lucia Desimone in Montreal on 4 April 1918, then settled in Cornwall. Father of Vincent, Lillian, Margaret, John and Ronald. Photographed with his father Vincent and sister Annie in 1916, and stood with Alfred at his wedding to Simone. Most likely the \"Ed\" listed at 337 McLean St in Cornwall's 1954 phone book. Buried at St. Columban's Cemetery."
+  },
+  {
+    id: "lucia", name: "Lucia Desimone", born: "2 Feb 1901", died: "14 Mar 1989", photo: "",
+    parents: [], partners: ["edward"], tentative: false, placeholder: false,
+    note: "Edward's wife, also called Lucy. Buried at St. Columban's Cemetery, Cornwall."
+  },
+  {
+    id: "vincent-e", name: "Vincent D'Alessio", born: "c. 1919", died: "11 Feb 2006", photo: "",
+    parents: ["edward", "lucia"], partners: ["carmen"], tentative: false, placeholder: false,
+    note: "Edward and Lucia's son. Married Carmen Dupras in Cornwall on 9 May 1942."
+  },
+  {
+    id: "carmen", name: "Carmen Rhéna Dupras", born: "1921", died: "1996", photo: "",
+    parents: [], partners: ["vincent-e"], tentative: false, placeholder: false,
+    note: "Vincent's wife. Born in Cornwall."
+  },
+  {
+    id: "richard", name: "Richard D'Alessio", born: "", died: "", photo: "",
+    parents: ["vincent-e", "carmen"], partners: [], tentative: false, placeholder: false,
+    note: "Vincent and Carmen's son."
+  },
+  {
+    id: "richard-child-1", name: "1st child", born: "", died: "", photo: "",
+    parents: ["richard"], partners: [], tentative: false, placeholder: true,
+    note: "Richard's son."
+  },
+  {
+    id: "michael", name: "Michael Edward D'Alessio", born: "", died: "", photo: "",
+    parents: ["vincent-e", "carmen"], partners: ["pauline"], tentative: false, placeholder: false,
+    note: "Vincent and Carmen's son."
+  },
+  {
+    id: "pauline", name: "Pauline", born: "", died: "", photo: "",
+    parents: [], partners: ["michael"], tentative: false, placeholder: false,
+    note: "Michael's partner, and Chantal's mother."
+  },
+  {
+    id: "chantal", name: "Chantal Marie D'Alessio", born: "", died: "", photo: "",
+    parents: ["michael", "pauline"], partners: ["john-s"], tentative: false, placeholder: false,
+    note: "Michael and Pauline's daughter."
+  },
+  {
+    id: "john-s", name: "John Clayton Schafer", born: "", died: "", photo: "",
+    parents: [], partners: ["chantal"], tentative: false, placeholder: false,
+    note: "Chantal's husband."
+  },
+  {
+    id: "steven-m", name: "Steven D'Alessio", born: "", died: "", photo: "",
+    parents: ["michael"], partners: ["kortney"], tentative: false, placeholder: false,
+    note: "Michael's son."
+  },
+  {
+    id: "kortney", name: "Kortney Malyon", born: "", died: "", photo: "",
+    parents: [], partners: ["steven-m"], tentative: false, placeholder: false,
+    note: "Steven's partner."
+  },
+  {
+    id: "braxton", name: "Braxton D'Alessio", born: "", died: "", photo: "",
+    parents: ["steven-m", "kortney"], partners: ["samantha"], tentative: false, placeholder: false,
+    note: "Steven and Kortney's son."
+  },
+  {
+    id: "samantha", name: "Samantha Prevost", born: "", died: "", photo: "",
+    parents: [], partners: ["braxton"], tentative: false, placeholder: false,
+    note: "Braxton's partner."
+  },
+  {
+    id: "braxton-child-1", name: "1st child", born: "", died: "", photo: "",
+    parents: ["braxton", "samantha"], partners: [], tentative: false, placeholder: true,
+    note: "Braxton and Samantha's son."
+  },
+  {
+    id: "steven-m-child-2", name: "2nd child", born: "", died: "", photo: "",
+    parents: ["steven-m", "kortney"], partners: [], tentative: false, placeholder: true,
+    note: "Steven and Kortney's daughter."
+  },
+  {
+    id: "angela-v", name: "Angela D'Alessio", born: "", died: "", photo: "",
+    parents: ["vincent-e", "carmen"], partners: [], tentative: false, placeholder: false,
+    note: "Vincent and Carmen's daughter."
+  },
+  {
+    id: "linda", name: "Linda D'Alessio", born: "", died: "", photo: "",
+    parents: ["vincent-e", "carmen"], partners: [], tentative: false, placeholder: false,
+    note: "Vincent and Carmen's daughter."
+  },
+  {
+    id: "lillian", name: "Lillian D'Alessio", born: "22 Jan 1921", died: "29 Jun 1932", photo: "",
+    parents: ["edward", "lucia"], partners: [], tentative: false, placeholder: false,
+    note: "Edward and Lucia's daughter. Died at 11. Roseria was her Italian name in Julie's records."
+  },
+  {
+    id: "margaret-b", name: "Margaret Angela D'Alessio", born: "28 Sep 1922", died: "10 Dec 2009", photo: "",
+    parents: ["edward", "lucia"], partners: ["ross"], tentative: false, placeholder: false,
+    note: "Edward and Lucia's daughter. Born in Montreal, and buried in Perth, Ontario."
+  },
+  {
+    id: "ross", name: "Ross Baxter", born: "1921", died: "2009", photo: "",
+    parents: [], partners: ["margaret-b"], tentative: false, placeholder: false,
+    note: "Margaret's husband."
+  },
+  {
+    id: "terry", name: "Terry Baxter", born: "", died: "", photo: "",
+    parents: ["margaret-b", "ross"], partners: [], tentative: false, placeholder: false,
+    note: "Margaret and Ross's son."
+  },
+  {
+    id: "terry-child-1", name: "1st child", born: "", died: "", photo: "",
+    parents: ["terry"], partners: [], tentative: false, placeholder: true,
+    note: "Terry's son."
+  },
+  {
+    id: "terry-child-2", name: "2nd child", born: "", died: "", photo: "",
+    parents: ["terry"], partners: [], tentative: false, placeholder: true,
+    note: "Terry's son."
+  },
+  {
+    id: "donna", name: "Donna Baxter", born: "", died: "", photo: "",
+    parents: ["margaret-b", "ross"], partners: ["fred-b"], tentative: false, placeholder: false,
+    note: "Margaret and Ross's daughter."
+  },
+  {
+    id: "fred-b", name: "Fred", born: "", died: "", photo: "",
+    parents: [], partners: ["donna"], tentative: false, placeholder: false,
+    note: "Donna's partner. Surname to come."
+  },
+  {
+    id: "donna-child-1", name: "1st child", born: "", died: "", photo: "",
+    parents: ["donna", "fred-b"], partners: [], tentative: false, placeholder: true,
+    note: "Donna and Fred's son."
+  },
+  {
+    id: "john-e", name: "John Ettore D'Alessio", born: "7 Oct 1929", died: "24 Mar 2021", photo: "",
+    parents: ["edward", "lucia"], partners: ["barbara"], tentative: false, placeholder: false,
+    note: "Edward and Lucia's son."
+  },
+  {
+    id: "barbara", name: "Barbara Lemieux", born: "22 Oct 1932", died: "7 Oct 1983", photo: "",
+    parents: [], partners: ["john-e"], tentative: false, placeholder: false,
+    note: "John's wife."
+  },
+  {
+    id: "jeff", name: "Jefferey D'Alessio", born: "", died: "", photo: "",
+    parents: ["john-e", "barbara"], partners: ["lisa-p"], tentative: false, placeholder: false,
+    note: "John and Barbara's son. Goes by Jeff."
+  },
+  {
+    id: "lisa-p", name: "Lisa Pearman", born: "", died: "", photo: "",
+    parents: [], partners: ["jeff"], tentative: false, placeholder: false,
+    note: "Jeff's wife."
+  },
+  {
+    id: "amanda", name: "Amanda Knapp", born: "", died: "", photo: "",
+    parents: ["jeff", "lisa-p"], partners: ["james-k"], tentative: false, placeholder: false,
+    note: "Jeff and Lisa's daughter."
+  },
+  {
+    id: "james-k", name: "James Knapp", born: "", died: "", photo: "",
+    parents: [], partners: ["amanda"], tentative: false, placeholder: false,
+    note: "Amanda's husband."
+  },
+  {
+    id: "tyler-p", name: "Tyler Pearman", born: "", died: "", photo: "",
+    parents: ["jeff", "lisa-p"], partners: ["brittany"], tentative: false, placeholder: false,
+    note: "Jeff and Lisa's son."
+  },
+  {
+    id: "brittany", name: "Brittany Pearman", born: "", died: "", photo: "",
+    parents: [], partners: ["tyler-p"], tentative: false, placeholder: false,
+    note: "Tyler's wife."
+  },
+  {
+    id: "natalie", name: "Natalie Davis", born: "", died: "", photo: "",
+    parents: ["jeff", "lisa-p"], partners: ["joshua"], tentative: false, placeholder: false,
+    note: "Jeff and Lisa's daughter."
+  },
+  {
+    id: "joshua", name: "Joshua Davis", born: "", died: "", photo: "",
+    parents: [], partners: ["natalie"], tentative: false, placeholder: false,
+    note: "Natalie's husband."
+  },
+  {
+    id: "jeff-child-4", name: "4th child", born: "", died: "", photo: "",
+    parents: ["jeff", "lisa-p"], partners: [], tentative: false, placeholder: true,
+    note: "Jeff and Lisa's son."
+  },
+  {
+    id: "shannon", name: "Shannon D'Alessio", born: "", died: "", photo: "",
+    parents: ["john-e", "barbara"], partners: [], tentative: false, placeholder: false,
+    note: "John and Barbara's daughter."
+  },
+  {
+    id: "shannon-child-1", name: "1st child", born: "", died: "", photo: "",
+    parents: ["shannon"], partners: [], tentative: false, placeholder: true,
+    note: "Shannon's daughter."
+  },
+  {
+    id: "shannon-child-2", name: "2nd child", born: "", died: "", photo: "",
+    parents: ["shannon"], partners: [], tentative: false, placeholder: true,
+    note: "Shannon's son."
+  },
+  {
+    id: "ronald", name: "Ronald Augustine D'Alessio", born: "6 Mar 1936", died: "23 Aug 2025", photo: "",
+    parents: ["edward", "lucia"], partners: ["doreen"], tentative: false, placeholder: false,
+    note: "Edward and Lucia's son. Known as Ron."
+  },
+  {
+    id: "doreen", name: "Doreen Wilson", born: "1939", died: "21 May 2019", photo: "",
+    parents: [], partners: ["ronald"], tentative: false, placeholder: false,
+    note: "Ronald's wife."
+  },
+  {
+    id: "craig", name: "Craig D'Alessio", born: "", died: "", photo: "",
+    parents: ["ronald", "doreen"], partners: [], tentative: false, placeholder: false,
+    note: "Ronald and Doreen's son."
+  },
+  {
+    id: "rodney", name: "Rodney D'Alessio", born: "", died: "", photo: "",
+    parents: ["ronald", "doreen"], partners: ["shona"], tentative: false, placeholder: false,
+    note: "Ronald and Doreen's son."
+  },
+  {
+    id: "shona", name: "Shona Grant", born: "", died: "", photo: "",
+    parents: [], partners: ["rodney"], tentative: false, placeholder: false,
+    note: "Rodney's partner."
+  },
+  {
+    id: "shelley", name: "Shelley D'Alessio", born: "", died: "", photo: "",
+    parents: ["ronald", "doreen"], partners: ["paul"], tentative: false, placeholder: false,
+    note: "Ronald and Doreen's daughter."
+  },
+  {
+    id: "paul", name: "Paul Rochon", born: "", died: "", photo: "",
+    parents: [], partners: ["shelley"], tentative: false, placeholder: false,
+    note: "Shelley's husband."
+  },
+  {
+    id: "giovanno", name: "Giovina D'Alessio", born: "1898", died: "", photo: "photos/giovanna.jpg",
+    parents: ["vincent-sr", "rosario-sr"], partners: ["benio"], tentative: false, placeholder: false,
+    note: "Alfred's sister. Married Benio Esposito in Torricella Sicura on 23 July 1921, and stayed in Italy. Died young, in her late 20s or early 30s, and is buried in Torricella Sicura. She had a son, Ermanno, and a daughter whose name we don't know yet. Spelled Giovanno on a 1914 photo label and Giavanni in Alfred's 1987 obituary."
+  },
+  {
+    id: "benio", name: "Benio Esposito", born: "1897", died: "", photo: "",
+    parents: [], partners: ["giovanno"], tentative: false, placeholder: false,
+    note: "Giovina's husband. Born in Torricella Sicura."
+  },
+  {
+    id: "ermanno", name: "Ermanno Esposito", born: "1926", died: "6 Apr 1929", photo: "",
+    parents: ["giovanno", "benio"], partners: [], tentative: false, placeholder: false,
+    note: "Giovina and Benio's son. Died as a little boy."
+  },
+  {
+    id: "alfred", name: "Alfredo 'Alfred' D'Alessio", born: "1 Apr 1900", died: "28 Jan 1987", photo: "photos/alfred.jpg",
     parents: ["vincent-sr", "rosario-sr"], partners: ["simone"], tentative: false, placeholder: false,
-    note: "Alfredo D'Alessio in Italy, and Alfred Sr. in Cornwall. Son of Vincent D'Alessio and Rosaria Cappeli of Torricella Sicura. Photographed in uniform in 1918: the album says \"Police\", and family writing on a copy says \"Vatican City Guard\". His Italian passport was issued in Teramo in October 1923. Married Simone Hébert. Retired in 1974 after 50 years with Cornwall Prince Clothing, and was given a watch. Father of Vincent, Fred, Gerry, Robert, and Andy. Lived at 331 Sixth Street East, Cornwall, and died at the Hotel Dieu Hospital there at 86, with 17 grandchildren and one great-grandchild. Funeral at St. Columban's Church; buried in St. Columban's Cemetery."
+    note: "Alfredo Vincenzo D'Alessio in Italy, and Alfred Sr. in Cornwall. Son of Vincent D'Alessio and Rosaria Cappelli of Torricella Sicura. Photographed in uniform in 1918: the album says \"Police\", and family writing on a copy says \"Vatican City Guard\". His Italian passport was issued in Teramo in October 1923. He sailed from Naples and landed in New York on 1 November 1923. Married Simone Hébert in Hull, Quebec, on 3 October 1928. Retired in 1974 after 50 years with Cornwall Prince Clothing, and was given a watch. Father of Vincent, Gerry, Robert, Andy and Fred, and of baby Joseph. Lived at 331 Sixth Street East, Cornwall, and died at the Hotel Dieu Hospital there at 86, with 17 grandchildren and one great-grandchild. Funeral at St. Columban's Church; buried in St. Columban's Cemetery."
   },
   {
-    id: "simone", name: "Simone Hébert", born: "1907", died: "29 Oct 1990", photo: "photos/simone.jpg",
+    id: "simone", name: "Simone Hébert", born: "24 Sep 1907", died: "29 Oct 1990", photo: "photos/simone.jpg",
     parents: [], partners: ["alfred"], tentative: false, placeholder: false,
-    note: "Daughter of Alpheda Simpson (spelled Alfida in her obituaries) and Joseph Domina Hébert. Her mother died in Hull, Quebec, in 1912, when Simone was about five; her father died in 1930 at 56. Married Alfred D'Alessio. Mother of Vincent, Fred, Gerry, Robert, and Andy. Died at the Hotel Dieu Hospital, Cornwall, at 83, while living at St. Joseph's Villa; survived by 17 grandchildren and 7 great-grandchildren. Buried at St. Columban's Cemetery, Cornwall."
+    note: "Born in Hull, Quebec. Daughter of Alpheda Simpson and Joseph Domina Hébert. Her mother is Alfida in Simone's obituaries and Alfeda Hébert in Julie's records. Her mother died in Hull, Quebec, in 1912, when Simone was about five; her father died in 1930 at 56. Married Alfred D'Alessio on 3 October 1928. Mother of Vincent, Gerry, Robert, Andy and Fred, and of baby Joseph. Died at the Hotel Dieu Hospital, Cornwall, at 83, while living at St. Joseph's Villa; survived by 17 grandchildren and 7 great-grandchildren. Buried at St. Columban's Cemetery, Cornwall."
   },
   {
-    id: "vince", name: "Vincent D'Alessio", born: "1928", died: "12 Feb 2001", photo: "photos/vince.jpg",
+    id: "vince", name: "Vincent D'Alessio", born: "27 Oct 1928", died: "12 Feb 2001", photo: "photos/vince.jpg",
     parents: ["alfred", "simone"], partners: ["sylvia"], tentative: false, placeholder: false,
     note: "Known as Vince, and \"Curly\" in a baby photo with his brother Gerald. A retired civil servant, known for his love of music: he was a church organist on Sundays and played clarinet and alto saxophone in the D'Alessio family orchestra. Married to Sylvia for 38 years. Died at the Ottawa General Hospital at 72. Buried at St. Columban's Cemetery, Cornwall."
   },
   {
-    id: "sylvia", name: "Sylvia May Dickenson", born: "1936", died: "2021", photo: "photos/sylvia.jpg",
+    id: "sylvia", name: "Sylvia May Dickenson", born: "2 Oct 1936", died: "9 Nov 2021", photo: "photos/sylvia.jpg",
     parents: [], partners: ["vince"], tentative: false, placeholder: false,
     note: "Vincent's wife."
   },
@@ -470,24 +856,24 @@ const PEOPLE = [
     note: "Kevin's wife."
   },
   {
-    id: "stephen", name: "Stephen D'Alessio", born: "", died: "", photo: "",
+    id: "stephen", name: "Steven D'Alessio", born: "", died: "", photo: "",
     parents: ["vince", "sylvia"], partners: ["renata"], tentative: false, placeholder: false,
-    note: ""
+    note: "Spelled Stephen in his parents' obituaries."
   },
   {
     id: "renata", name: "Renata Nijssen", born: "", died: "", photo: "",
     parents: [], partners: ["stephen"], tentative: false, placeholder: false,
-    note: "Stephen's wife."
+    note: "Steven's wife."
   },
   {
-    id: "fred", name: "Alfred 'Fred' D'Alessio", born: "c. 1948", died: "12 May 2008", photo: "",
+    id: "fred", name: "Alfred 'Fred' D'Alessio", born: "1948", died: "12 May 2008", photo: "",
     parents: ["alfred", "simone"], partners: ["margaret"], tentative: false, placeholder: false,
-    note: "Gerry's brother. Called Freddy as a boy; he's in the background of Gerry and Lorraine's 1954 wedding photo."
+    note: "Gerry's brother. Alfred Henry in full. Called Freddy as a boy; he's in the background of Gerry and Lorraine's 1954 wedding photo."
   },
   {
-    id: "margaret", name: "Margaret McClure", born: "", died: "", photo: "",
+    id: "margaret", name: "Margaret Rae McClure", born: "6 Jan 1948", died: "30 Mar 2001", photo: "",
     parents: [], partners: ["fred"], tentative: false, placeholder: false,
-    note: "Fred's wife."
+    note: "Fred's wife. Born in Brockville, Ontario."
   },
   {
     id: "july", name: "Julie D'Alessio", born: "", died: "", photo: "",
@@ -515,14 +901,34 @@ const PEOPLE = [
     note: "Lives in Kingston."
   },
   {
-    id: "caroline", name: "Caroline", born: "", died: "", photo: "",
+    id: "caroline", name: "Caroline Prefontaine", born: "", died: "", photo: "",
     parents: [], partners: ["darin"], tentative: false, placeholder: false,
     note: "Darin's wife."
   },
   {
+    id: "anthony", name: "Anthony D'Alessio", born: "", died: "", photo: "",
+    parents: ["darin", "caroline"], partners: [], tentative: false, placeholder: false,
+    note: "Darin and Caroline's son."
+  },
+  {
+    id: "darin-child-2", name: "2nd child", born: "", died: "", photo: "",
+    parents: ["darin", "caroline"], partners: [], tentative: false, placeholder: true,
+    note: "Darin and Caroline's son."
+  },
+  {
     id: "angela", name: "Angela D'Alessio", born: "", died: "", photo: "",
-    parents: ["fred", "margaret"], partners: [], tentative: false, placeholder: false,
-    note: ""
+    parents: ["fred", "margaret"], partners: ["bryan"], tentative: false, placeholder: false,
+    note: "Fred and Margaret's daughter."
+  },
+  {
+    id: "bryan", name: "Bryan Haley", born: "", died: "", photo: "",
+    parents: [], partners: ["angela"], tentative: false, placeholder: false,
+    note: "Angela's partner."
+  },
+  {
+    id: "angela-child-1", name: "1st child", born: "", died: "", photo: "",
+    parents: ["angela", "bryan"], partners: [], tentative: false, placeholder: true,
+    note: "Angela and Bryan's son."
   },
   {
     id: "gerry", name: "Gerald D'Alessio", born: "", died: "", photo: "photos/gerry.jpg",
@@ -535,9 +941,9 @@ const PEOPLE = [
     note: "Known to the whole family as Nanny. Poppy wrote of her: \"A super lady with a wonderful personality and a great welcoming host no matter who I dragged home.\" Her brothers were Guy, Gilles and René Ruest, and an album photo shows her with her mother in front of the Ruest restaurant. She and Gerry married on 27 February 1954; her photo here is from later years. By May 2021 she had 8 grandchildren and 3 great-grandchildren."
   },
   {
-    id: "judy", name: "Judy D'Alessio", born: "", died: "before May 2021", photo: "photos/judy.jpg",
+    id: "judy", name: "Judy D'Alessio", born: "14 Mar 1956", died: "30 Aug 2014", photo: "photos/judy.jpg",
     parents: ["gerry", "lorraine"], partners: ["kendall"], tentative: false, placeholder: false,
-    note: "Married Roy Kendall."
+    note: "Married Roy Kendall. Died in Guelph, Ontario."
   },
   {
     id: "kendall", name: "Roy Kendall", born: "", died: "", photo: "",
@@ -545,9 +951,9 @@ const PEOPLE = [
     note: "Judy's husband."
   },
   {
-    id: "brent", name: "Brent", born: "", died: "", photo: "",
+    id: "brent", name: "Brent Kendall", born: "", died: "", photo: "",
     parents: ["judy"], partners: [], tentative: false, placeholder: false,
-    note: "Judy's son from her first marriage. His father and surname are to be confirmed."
+    note: "Judy's son from her first marriage. His father is to be confirmed."
   },
   {
     id: "brent-child-1", name: "1st child", born: "", died: "", photo: "",
@@ -650,19 +1056,49 @@ const PEOPLE = [
     note: "Gerry's brother. Known as Bob. Lived in Smiths Falls in 2001."
   },
   {
-    id: "lise", name: "Lise", born: "", died: "", photo: "",
+    id: "lise", name: "Lise Lebrun", born: "", died: "", photo: "",
     parents: [], partners: ["robert"], tentative: false, placeholder: false,
     note: "Robert's wife."
   },
   {
-    id: "andy", name: "André 'Andy' D'Alessio", born: "", died: "", photo: "",
-    parents: ["alfred", "simone"], partners: ["paulette"], tentative: false, placeholder: false,
-    note: "Gerry's brother. Five grandchildren, through Dominic and Daniel."
+    id: "karen", name: "Karen D'Alessio", born: "", died: "", photo: "",
+    parents: ["robert", "lise"], partners: [], tentative: false, placeholder: false,
+    note: "Robert and Lise's daughter."
   },
   {
-    id: "paulette", name: "Paulette Rhea Clouthier", born: "1949", died: "11 Oct 2023", photo: "",
+    id: "annemarie", name: "Annemarie D'Alessio", born: "", died: "", photo: "",
+    parents: ["robert", "lise"], partners: [], tentative: false, placeholder: false,
+    note: "Robert and Lise's daughter."
+  },
+  {
+    id: "annemarie-child-1", name: "1st child", born: "", died: "", photo: "",
+    parents: ["annemarie"], partners: [], tentative: false, placeholder: true,
+    note: "Annemarie's daughter."
+  },
+  {
+    id: "annemarie-child-2", name: "2nd child", born: "", died: "", photo: "",
+    parents: ["annemarie"], partners: [], tentative: false, placeholder: true,
+    note: "Annemarie's son."
+  },
+  {
+    id: "robbie", name: "Robert 'Robbie' D'Alessio", born: "", died: "", photo: "",
+    parents: ["robert", "lise"], partners: [], tentative: false, placeholder: false,
+    note: "Robert and Lise's son."
+  },
+  {
+    id: "robbie-child-1", name: "1st child", born: "", died: "", photo: "",
+    parents: ["robbie"], partners: [], tentative: false, placeholder: true,
+    note: "Robbie's son."
+  },
+  {
+    id: "andy", name: "André 'Andy' D'Alessio", born: "23 Jun 1942", died: "10 Apr 2015", photo: "",
+    parents: ["alfred", "simone"], partners: ["paulette"], tentative: false, placeholder: false,
+    note: "Gerry's brother. Joseph George André in full. Five grandchildren, through Dominic and Daniel."
+  },
+  {
+    id: "paulette", name: "Paulette Rhéa Cloutier", born: "8 Aug 1949", died: "11 Oct 2023", photo: "",
     parents: [], partners: ["andy"], tentative: false, placeholder: false,
-    note: "Andy's wife."
+    note: "Andy's wife. Her obituary spells her name Clouthier."
   },
   {
     id: "dominic", name: "Dominic D'Alessio", born: "", died: "", photo: "",
@@ -685,44 +1121,224 @@ const PEOPLE = [
     note: "Daniel's wife."
   },
   {
-    id: "sistine", name: "Sistino D'Alessio", born: "", died: "", photo: "photos/sistine.jpg",
-    parents: ["vincent-sr", "rosario-sr"], partners: ["rosario-sistine"], tentative: false, placeholder: false,
-    note: "Alfred's brother. Sistino in Alfred's 1987 obituary, Sistine on the label of a 1916 family photo. Still living in Italy in 1987."
+    id: "joseph", name: "Joseph D'Alessio", born: "16 Jul 1944", died: "16 Jul 1944", photo: "",
+    parents: ["alfred", "simone"], partners: [], tentative: false, placeholder: false,
+    note: "Alfred and Simone's son. Born and died the same day, in Cornwall."
   },
   {
-    id: "rosario-sistine", name: "Rosario", born: "", died: "", photo: "photos/rosario-sistine.jpg",
-    parents: [], partners: ["sistine"], tentative: false, placeholder: false,
-    note: "Sistino's wife. Named Rosario on the 1916 photo label, like her mother-in-law."
-  },
-  {
-    id: "augustine", name: "Augustine D'Alessio", born: "", died: "", photo: "photos/augustine.jpg",
+    id: "augustine", name: "Augustino 'Augustine' D'Alessio", born: "11 Sep 1904", died: "Oct 1982", photo: "photos/augustine.jpg",
     parents: ["vincent-sr", "rosario-sr"], partners: ["rose"], tentative: false, placeholder: false,
-    note: "Alfred's brother, spelled Agustine in the album. Confirmed by Alfred's 1987 obituary, which says Augustine died before him. Stood with Alfred and Edward at Alfred's wedding. Married Rose Giannetti; father of Norman. Lived at 604 York St, Cornwall, in 1954."
+    note: "Alfred's brother, spelled Agustine in the album. Landed in Halifax on 24 August 1927, from Bordeaux. Stood with Alfred and Edward at Alfred's wedding, and married Rose Gianetti in Cornwall on 31 August 1931. Father of Norman, Angela, Marlene and Donald. Lived at 604 York St, Cornwall, in 1954."
   },
   {
-    id: "rose", name: "Rose Giannetti", born: "", died: "", photo: "",
+    id: "rose", name: "Rose Gianetti", born: "13 Jun 1908", died: "Dec 1997", photo: "",
     parents: [], partners: ["augustine"], tentative: false, placeholder: false,
-    note: "Augustine's wife."
+    note: "Augustine's wife. Born in Cornwall. Also spelled Giannetti."
   },
   {
-    id: "norman", name: "Norman D'Alessio", born: "", died: "", photo: "photos/norman.jpg",
+    id: "norman", name: "Norman D'Alessio", born: "1932", died: "29 Nov 1937", photo: "photos/norman.jpg",
     parents: ["augustine", "rose"], partners: [], tentative: false, placeholder: false,
     note: "Son of Augustine and Rose. Photographed as a little boy with his cousins Gerald and Vincent in the 1930s, and died shortly after the photo was taken."
   },
   {
-    id: "edward", name: "Edward D'Alessio", born: "", died: "", photo: "photos/edward.jpg",
-    parents: ["vincent-sr", "rosario-sr"], partners: [], tentative: false, placeholder: false,
-    note: "Alfred's brother. Photographed with his father Vincent and sister Annie in 1916, and stood with Alfred at his wedding to Simone. Still living in Cornwall in 1987. Possibly the \"Ed\" listed at 337 McLean St in Cornwall's 1954 phone book."
+    id: "angela-f", name: "Angela Marie D'Alessio", born: "9 Jan 1937", died: "10 Sep 2021", photo: "",
+    parents: ["augustine", "rose"], partners: ["james-f"], tentative: false, placeholder: false,
+    note: "Augustine and Rose's daughter. Born in Cornwall. Later married Peter Kehoe."
   },
   {
-    id: "giovanno", name: "Giovanno D'Alessio", born: "", died: "", photo: "photos/giovanna.jpg",
-    parents: ["vincent-sr", "rosario-sr"], partners: [], tentative: false, placeholder: false,
-    note: "Alfred's sister. Spelled Giovanno on a 1914 photo label and Giavanni in Alfred's 1987 obituary; the usual Italian form would be Giovanna. Died before 1987."
+    id: "james-f", name: "James Fitzpatrick", born: "13 Mar 1935", died: "17 Aug 2005", photo: "",
+    parents: [], partners: ["angela-f"], tentative: false, placeholder: false,
+    note: "Angela's husband. Born in Montreal."
   },
   {
-    id: "annie", name: "Annie D'Alessio", born: "", died: "", photo: "photos/annie.jpg",
-    parents: ["vincent-sr", "rosario-sr"], partners: [], tentative: false, placeholder: false,
-    note: "Alfred's sister. Photographed with Alfred and Giovanno in 1914, and with her father Vincent and brother Edward in 1916. Died before 1987."
+    id: "erin", name: "Erin Fitzpatrick", born: "", died: "", photo: "",
+    parents: ["angela-f", "james-f"], partners: [], tentative: false, placeholder: false,
+    note: "Angela and James's daughter."
+  },
+  {
+    id: "sharyn", name: "Sharyn Fitzpatrick", born: "", died: "", photo: "",
+    parents: ["angela-f", "james-f"], partners: [], tentative: false, placeholder: false,
+    note: "Angela and James's daughter."
+  },
+  {
+    id: "marlene", name: "Marlene Ann D'Alessio", born: "", died: "", photo: "",
+    parents: ["augustine", "rose"], partners: ["robert-p"], tentative: false, placeholder: false,
+    note: "Augustine and Rose's daughter."
+  },
+  {
+    id: "robert-p", name: "Robert Perrault", born: "", died: "", photo: "",
+    parents: [], partners: ["marlene"], tentative: false, placeholder: false,
+    note: "Marlene's husband."
+  },
+  {
+    id: "lianne", name: "Lianne Perrault", born: "", died: "", photo: "",
+    parents: ["marlene", "robert-p"], partners: [], tentative: false, placeholder: false,
+    note: "Marlene and Robert's daughter."
+  },
+  {
+    id: "lianne-child-1", name: "1st child", born: "", died: "", photo: "",
+    parents: ["lianne"], partners: [], tentative: false, placeholder: true,
+    note: "Lianne's daughter."
+  },
+  {
+    id: "karen-p", name: "Karen Perrault", born: "", died: "", photo: "",
+    parents: ["marlene", "robert-p"], partners: ["norman-d"], tentative: false, placeholder: false,
+    note: "Marlene and Robert's daughter."
+  },
+  {
+    id: "norman-d", name: "Norman Deslandes", born: "", died: "", photo: "",
+    parents: [], partners: ["karen-p"], tentative: false, placeholder: false,
+    note: "Karen's partner."
+  },
+  {
+    id: "karen-p-child-1", name: "1st child", born: "", died: "", photo: "",
+    parents: ["karen-p"], partners: [], tentative: false, placeholder: true,
+    note: "Karen's son."
+  },
+  {
+    id: "karen-p-child-2", name: "2nd child", born: "", died: "", photo: "",
+    parents: ["karen-p"], partners: [], tentative: false, placeholder: true,
+    note: "Karen's son."
+  },
+  {
+    id: "donald", name: "Donald D'Alessio", born: "7 Sep 1948", died: "28 Apr 2016", photo: "",
+    parents: ["augustine", "rose"], partners: ["monique-c"], tentative: false, placeholder: false,
+    note: "Augustine and Rose's son. Born in Cornwall."
+  },
+  {
+    id: "monique-c", name: "Monique Campeau", born: "", died: "", photo: "",
+    parents: [], partners: ["donald"], tentative: false, placeholder: false,
+    note: "Donald's wife."
+  },
+  {
+    id: "steven-d", name: "Steven D'Alessio", born: "", died: "", photo: "",
+    parents: ["donald", "monique-c"], partners: ["angele"], tentative: false, placeholder: false,
+    note: "Donald and Monique's son."
+  },
+  {
+    id: "angele", name: "Angele", born: "", died: "", photo: "",
+    parents: [], partners: ["steven-d"], tentative: false, placeholder: false,
+    note: "Steven's partner."
+  },
+  {
+    id: "steven-d-child-1", name: "1st child", born: "", died: "", photo: "",
+    parents: ["steven-d", "angele"], partners: [], tentative: false, placeholder: true,
+    note: "Steven and Angele's daughter."
+  },
+  {
+    id: "steven-d-child-2", name: "2nd child", born: "", died: "", photo: "",
+    parents: ["steven-d", "angele"], partners: [], tentative: false, placeholder: true,
+    note: "Steven and Angele's son."
+  },
+  {
+    id: "lisa-d", name: "Lisa D'Alessio", born: "", died: "", photo: "",
+    parents: ["donald", "monique-c"], partners: ["tim"], tentative: false, placeholder: false,
+    note: "Donald and Monique's daughter."
+  },
+  {
+    id: "tim", name: "Tim Hawn", born: "", died: "", photo: "",
+    parents: [], partners: ["lisa-d"], tentative: false, placeholder: false,
+    note: "Lisa's partner."
+  },
+  {
+    id: "lisa-d-child-1", name: "1st child", born: "", died: "", photo: "",
+    parents: ["lisa-d"], partners: [], tentative: false, placeholder: true,
+    note: "Lisa's son."
+  },
+  {
+    id: "lisa-d-child-2", name: "2nd child", born: "", died: "", photo: "",
+    parents: ["lisa-d"], partners: [], tentative: false, placeholder: true,
+    note: "Lisa's son."
+  },
+  {
+    id: "sistine", name: "Sestino D'Alessio", born: "1905", died: "1996", photo: "photos/sistine.jpg",
+    parents: ["vincent-sr", "rosario-sr"], partners: ["rosario-sistine"], tentative: false, placeholder: false,
+    note: "Alfred's brother. Sistine in the album, and Sistino in Alfred's 1987 obituary. Married Antonietta Cocchi in Teramo on 1 September 1931. The family says he was a police officer in Germany when his sister Giovina died, and came home to Abruzzo when he heard. Still living in Italy in 1987."
+  },
+  {
+    id: "rosario-sistine", name: "Antonietta Cocchi", born: "1913", died: "2009", photo: "photos/rosario-sistine.jpg",
+    parents: [], partners: ["sistine"], tentative: false, placeholder: false,
+    note: "Sestino's wife. Most likely the young woman in the album's photo with Vincent and Rosaria. The label there calls her Rosario, like her mother-in-law."
+  },
+  {
+    id: "rosina", name: "Rosina Enza D'Alessio", born: "", died: "", photo: "",
+    parents: ["sistine", "rosario-sistine"], partners: ["antonio"], tentative: false, placeholder: false,
+    note: "Sestino and Antonietta's daughter."
+  },
+  {
+    id: "antonio", name: "Antonio Di Giovanni", born: "1937", died: "2013", photo: "",
+    parents: [], partners: ["rosina"], tentative: false, placeholder: false,
+    note: "Rosina's husband."
+  },
+  {
+    id: "diana", name: "Diana Di Giovanni", born: "", died: "", photo: "",
+    parents: ["rosina", "antonio"], partners: ["alfredo-m"], tentative: false, placeholder: false,
+    note: "Rosina and Antonio's daughter."
+  },
+  {
+    id: "alfredo-m", name: "Alfredo Marcozzi", born: "", died: "", photo: "",
+    parents: [], partners: ["diana"], tentative: false, placeholder: false,
+    note: "Diana's partner."
+  },
+  {
+    id: "jessica", name: "Jessica Marcozzi", born: "", died: "", photo: "",
+    parents: ["diana", "alfredo-m"], partners: [], tentative: false, placeholder: false,
+    note: "Diana and Alfredo's daughter."
+  },
+  {
+    id: "umberto", name: "Umberto Marcozzi", born: "", died: "", photo: "",
+    parents: ["diana", "alfredo-m"], partners: [], tentative: false, placeholder: false,
+    note: "Diana and Alfredo's son."
+  },
+  {
+    id: "sandra", name: "Sandra Di Giovanni", born: "", died: "", photo: "",
+    parents: ["rosina", "antonio"], partners: ["giampiero"], tentative: false, placeholder: false,
+    note: "Rosina and Antonio's daughter."
+  },
+  {
+    id: "giampiero", name: "Giampiero Facassa", born: "", died: "", photo: "",
+    parents: [], partners: ["sandra"], tentative: false, placeholder: false,
+    note: "Sandra's partner."
+  },
+  {
+    id: "sandra-child-1", name: "1st child", born: "", died: "", photo: "",
+    parents: ["sandra", "giampiero"], partners: [], tentative: false, placeholder: true,
+    note: "Sandra and Giampiero's daughter."
+  },
+  {
+    id: "sandra-child-2", name: "2nd child", born: "", died: "", photo: "",
+    parents: ["sandra", "giampiero"], partners: [], tentative: false, placeholder: true,
+    note: "Sandra and Giampiero's daughter."
+  },
+  {
+    id: "sandra-child-3", name: "3rd child", born: "", died: "", photo: "",
+    parents: ["sandra", "giampiero"], partners: [], tentative: false, placeholder: true,
+    note: "Sandra and Giampiero's daughter."
+  },
+  {
+    id: "sestino-g", name: "Sestino Di Giovanni", born: "", died: "", photo: "",
+    parents: ["rosina", "antonio"], partners: ["lucia-p"], tentative: false, placeholder: false,
+    note: "Rosina and Antonio's son."
+  },
+  {
+    id: "lucia-p", name: "Lucia Di Patrizio", born: "", died: "", photo: "",
+    parents: [], partners: ["sestino-g"], tentative: false, placeholder: false,
+    note: "Sestino's partner."
+  },
+  {
+    id: "sestino-g-child-1", name: "1st child", born: "", died: "", photo: "",
+    parents: ["sestino-g", "lucia-p"], partners: [], tentative: false, placeholder: true,
+    note: "Sestino and Lucia's daughter."
+  },
+  {
+    id: "sestino-g-child-2", name: "2nd child", born: "", died: "", photo: "",
+    parents: ["sestino-g", "lucia-p"], partners: [], tentative: false, placeholder: true,
+    note: "Sestino and Lucia's daughter."
+  },
+  {
+    id: "sestino-g-child-3", name: "3rd child", born: "", died: "", photo: "",
+    parents: ["sestino-g", "lucia-p"], partners: [], tentative: false, placeholder: true,
+    note: "Sestino and Lucia's daughter."
   }
 ];
 /* ---------------------------------------------------------------------
@@ -750,15 +1366,15 @@ const ALBUM = [
     people: ["simone"] },
   { src: "photos/album/siblings-1914.jpg", w: 779, h: 1100,
     title: "Alfred with his sisters, 1914",
-    caption: "Giovanno (left), Alfred (centre) and Annie (right).",
+    caption: "Giovina (left), Alfred (centre) and Annie (right).",
     people: ["alfred", "giovanno", "annie"] },
   { src: "photos/album/italy-1916.jpg", w: 721, h: 1065,
-    title: "Italy, 1916",
-    caption: "Vincent (seated) and Rosaria (right), with their son Sistino (centre) and his wife Rosario (left).",
+    title: "Vincent and Rosaria in Italy",
+    caption: "Vincent (seated) and Rosaria (right), with their son Sestino (centre) and his wife (left). The album says 1916, but Sestino was only about 11 then, so it's more likely from the 1930s.",
     people: ["vincent-sr", "rosario-sr", "sistine", "rosario-sistine"] },
   { src: "photos/album/vincent-edward-annie-1916.jpg", w: 771, h: 1074,
     title: "Vincent with Edward and Annie, 1916",
-    caption: "“Father with son & daughter.” Vincent looks much younger here than in the other 1916 photo, so one date may be off.",
+    caption: "“Father with son & daughter.”",
     people: ["vincent-sr", "edward", "annie"] },
   { src: "photos/album/alfred-police-1918.jpg", w: 764, h: 984,
     title: "Alfred in uniform, 1918",
@@ -770,7 +1386,7 @@ const ALBUM = [
     people: ["alfred"] },
   { src: "photos/album/wedding.jpg", w: 898, h: 1100,
     title: "Alfred and Simone's wedding",
-    caption: "Most likely between 1924 and 1928.",
+    caption: "3 October 1928, in Hull, Quebec.",
     people: ["alfred", "simone"] },
   { src: "photos/album/wedding-party.jpg", w: 720, h: 1040,
     title: "The wedding party",
@@ -957,7 +1573,7 @@ const ALBUM = [
 
 /* ---------- constants ---------- */
 const TW = 62, TH = 30, ROW_H = 250;
-const CLOSE = 0.17;   // a whole-tree view smaller than this can't be read, so small screens open close up
+const CLOSE = 0.125;   // a whole-tree view smaller than this can't be read, so small screens open close up
 const MIN_K = 0.03, MAX_K = 3;
 /* which families are folded away (resets on reload) */
 const folded = new Set();
@@ -1023,6 +1639,7 @@ function yearOf(s) {
 }
 function shortDates(p) {
   const b = yearOf(p.born), d = yearOf(p.died);
+  if (b && b === d) return b;
   if (b && d) return b + '–' + d;
   if (b) return 'b. ' + b;
   if (d) return 'd. ' + d;
@@ -1031,7 +1648,9 @@ function shortDates(p) {
 /* name block: given name big, surname small underneath, then dates and pencil note */
 function nameParts(p) {
   const full = String(p.name || p.id).trim(), w = full.split(/\s+/);
-  return w.length < 2 || p.placeholder ? [full, ''] : [w.slice(0, -1).join(' '), w[w.length - 1]];
+  if (w.length < 2 || p.placeholder) return [full, ''];
+  const n = w.length > 2 && /^(di|de|del|della|la|le|van|von)$/i.test(w[w.length - 2]) ? 2 : 1;   // Di Giovanni is one surname
+  return [w.slice(0, -n).join(' '), w.slice(-n).join(' ')];
 }
 function labelRows(p) {
   const [given, sur] = nameParts(p), rows = [{ cls: 'nm', txt: given, y: 6 }];
@@ -1046,6 +1665,7 @@ const ROW_FONT = { nm: [19, 'hand', 0.9], sn: [9.5, 'mono', 1.4], dt: [10, 'mono
 const estW = r => r.txt.length * (r.cls === 'nm' ? 10.2 : r.cls === 'sn' ? 7.2 : r.cls === 'dt' ? 6.6 : 6.2);
 function fullDates(p) {
   const b = String(p.born || '').trim(), d = String(p.died || '').trim();
+  if (b && b === d) return b;
   if (b && d) return b + ' – ' + d;
   if (b) return 'Born ' + b;
   if (d) return 'Died ' + d;
@@ -1305,7 +1925,7 @@ function computeLayout() {
     const absPlace = (h, x) => {
       if (placed.has(h)) return;
       placed.add(h);
-      fork.set(h, { x, y: -gen.get(h) * ROW_H - (stackIdx.get(h) || 0) * STACK_H });
+      fork.set(h, { x, y: 0 });   // y is set below, once every row knows how wide it is
       kids.get(h).forEach(k => { if (relX.has(k)) absPlace(k, x + relX.get(k)); });
     };
     const acc = new Map();
@@ -1323,6 +1943,11 @@ function computeLayout() {
     });
     members.forEach((m, h) => { if (!placed.has(h)) { prev += 500; absPlace(h, prev); placedRoots.push(h); } });
   }
+  /* a wide family gets a taller step up, so its branches climb instead of lying flat */
+  const spread = new Map(), levelY = [0];
+  fork.forEach((K, k) => { const u = upHead.get(k); if (u && fork.has(u)) spread.set(gen.get(k), Math.max(spread.get(gen.get(k)) || 0, Math.abs(K.x - fork.get(u).x))); });
+  for (let g = 1; g <= Math.max(0, ...gen.values()); g++) levelY[g] = levelY[g - 1] - clamp((spread.get(g) || 0) * 0.2, ROW_H, 800);
+  fork.forEach((K, k) => { K.y = levelY[gen.get(k)] - (stackIdx.get(k) || 0) * STACK_H; });
 
   // twig tips: where each person blooms
   const tip = new Map();
@@ -1342,7 +1967,7 @@ function computeLayout() {
 
   // assign every person to a family branch (the archive folder colours)
   branchMap.clear();
-  [['alfred', 'trunk'], ['simone', 'trunk'], ['vincent-sr', 'italy'], ['rosario-sr', 'italy'],
+  [['adamo', 'italy'], ['giuseppe', 'italy'], ['domenicantonio', 'italy'], ['alfred', 'trunk'], ['simone', 'trunk'], ['vincent-sr', 'italy'], ['rosario-sr', 'italy'],
    ['vince', 'vincent'], ['fred', 'fred'], ['gerry', 'gerry'], ['robert', 'robert'], ['andy', 'andy']
   ].forEach(([id, b]) => { if (byId.has(id)) branchMap.set(id, b); });
   for (let it = 0; it <= people.length; it++) {
@@ -1407,6 +2032,8 @@ function computeLayout() {
       spine.set('u:' + k, pts);
       if (st && !stackTop.has(k)) return;
       if (byId.get(k).tentative) {
+        // the whole tree stands on this one: a faint trunk, so the pencil line isn't left holding it up
+        if (desc(k) > 20) ink.push({ d: taper(pts, stemW(k) * 1.5, stemW(k) * 1.1, 'stem' + k), fill: branchColour(k), op: 0.26 });
         pencil.push({ d: line(pts), stroke: C.branch ? branchColour(k) : C.pencil, w: 1.7 * C.pencilW, dash: '6 5', fill: 'none' });
         decorate(pts, 2, 2, r, 0, 1);
       } else {
@@ -1448,7 +2075,7 @@ function computeLayout() {
     prims: { ink, pencil, leaves, flowers },
     bounds: { x: x0, y: y0, w: x1 - x0, h: y1 - y0 },
     childrenOf: id => allPeople.filter(q => par.get(q.id).includes(id)),
-    all: allPeople, members, membersAll, kids, kidsAll, upHead, headOf, descAll, visible
+    levelY, all: allPeople, members, membersAll, kids, kidsAll, upHead, headOf, descAll, visible
   };
 }
 
@@ -2243,9 +2870,10 @@ const hiddenCount = h => L.descAll(h) - L.membersAll.get(h).length;
 
 function renderOverlays() {
   famsG.textContent = ''; badgesG.textContent = ''; famLabels = []; farAt = 0;
+  const base = firstFork();   // everyone before this couple is the line they come from
   L.members.forEach((m, h) => {
     if (!L.kidsAll.get(h).length) return;
-    const F = L.fork.get(h), n = hiddenCount(h), isF = folded.has(h), name = famName(h);
+    const F = L.fork.get(h), n = hiddenCount(h), isF = folded.has(h), name = famName(h), old = L.gen.get(h) < base;
     // fold badge, sitting on the stem just under the fork
     const txt = isF ? '+' + n : '−';
     const w = isF ? 18 + String(n).length * 7.5 : 20;
@@ -2267,8 +2895,8 @@ function renderOverlays() {
     const fnT = el('text', { class: 'fn', x: 0, y: 0 }, g);
     fnT.textContent = name;
     if (C.branch) fnT.style.fill = branchColour(h);
-    el('text', { class: 'fc', x: 0, y: 14 }, g).textContent = L.descAll(h) + (isF ? ' people · folded' : ' people');
-    famLabels.push({ g, id: h, x: F.x, y: F.y, size: L.descAll(h), w: tw, gen: L.gen.get(h) });
+    el('text', { class: 'fc', x: 0, y: 14 }, g).textContent = old ? shortDates(L.byId.get(h)) : L.descAll(h) + (isF ? ' people · folded' : ' people');
+    famLabels.push({ g, id: h, x: F.x, y: F.y, size: old ? 0 : L.descAll(h), w: tw, gen: L.gen.get(h) });
   });
   famLabels.sort((a, b) => b.size - a.size || a.gen - b.gen);
   buildMini();
@@ -2328,7 +2956,7 @@ function layoutGens() {
   let html = '', lastY = Infinity;
   const top = 30;
   [...gens.keys()].sort((a, b) => a - b).forEach(g => {
-    const y = cam.y + (-g * ROW_H - 30) * cam.k;
+    const y = cam.y + (L.levelY[g] - 30) * cam.k;
     if (y < top || y > r.height - 150 || lastY - y < 26) return;
     lastY = y;
     html += '<div class="gen" style="top:' + y.toFixed(1) + 'px"><b>GEN ' + (ROMAN[g] || g + 1) + '</b><span>' + gens.get(g) + '</span></div>';
@@ -2427,9 +3055,15 @@ const AUTO_FOLD_AT = 120;
 /* quick action: collapse every branch back to the first generation's families,
    or, when that's already the view, open everything again */
 const foldAllBtn = document.getElementById('zfold');
+function firstFork() {   // the generation where the family first splits into branches
+  let h = [...L.membersAll.keys()].find(u => !L.upHead.has(u));
+  while (h && L.kidsAll.get(h).length === 1) h = L.kidsAll.get(h)[0];
+  return h ? L.gen.get(h) : 0;
+}
 function syncFoldAll() {
-  const open = [...L.membersAll.keys()].filter(h => L.gen.get(h) >= 1 && L.kidsAll.get(h).length && !folded.has(h) && L.visible.has(h));
-  const anything = [...L.membersAll.keys()].some(h => L.gen.get(h) >= 1 && L.kidsAll.get(h).length);
+  const from = firstFork() + 1;
+  const open = [...L.membersAll.keys()].filter(h => L.gen.get(h) >= from && L.kidsAll.get(h).length && !folded.has(h) && L.visible.has(h));
+  const anything = [...L.membersAll.keys()].some(h => L.gen.get(h) >= from && L.kidsAll.get(h).length);
   foldAllBtn.hidden = !anything;
   const st = open.length ? 'collapse' : 'expand', label = st === 'collapse' ? 'Collapse all branches' : 'Expand all branches';
   foldAllBtn.dataset.state = st;
@@ -2438,7 +3072,8 @@ function syncFoldAll() {
 }
 foldAllBtn.addEventListener('click', () => {
   if (foldAllBtn.dataset.state === 'collapse') {
-    L.membersAll.forEach((m, h) => { if (L.gen.get(h) >= 1 && L.kidsAll.get(h).length) folded.add(h); });
+    const from = firstFork() + 1;
+    L.membersAll.forEach((m, h) => { if (L.gen.get(h) >= from && L.kidsAll.get(h).length) folded.add(h); });
   } else folded.clear();
   renderTree();
   if (sel && !L.tip.has(sel)) closeCard();
@@ -2446,7 +3081,8 @@ foldAllBtn.addEventListener('click', () => {
 });
 function autoFold() {
   if (L.all.length <= AUTO_FOLD_AT) return false;
-  L.membersAll.forEach((m, h) => { if (L.gen.get(h) >= 2 && L.kidsAll.get(h).length) folded.add(h); });
+  const from = firstFork() + 2;
+  L.membersAll.forEach((m, h) => { if (L.gen.get(h) >= from && L.kidsAll.get(h).length) folded.add(h); });
   renderTree();
   return true;
 }
