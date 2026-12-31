@@ -3537,6 +3537,43 @@ function opening() {
 if (me) paintMe();
 renderTree();
 autoFold();
+/* People media log: people-media.json is where each person's portrait and
+   album images are logged (see PEOPLE-MEDIA-LOG.md). The tree renders first
+   from the photo fields embedded above, then overlays the log by person id
+   and re-renders. If the log cannot load (offline, file://, missing), the
+   embedded fields simply stay as the fallback. */
+(function loadPeopleMedia() {
+  if (!window.fetch || !/^https?:$/.test(location.protocol)) return;
+  const ctl = window.AbortController ? new AbortController() : null;
+  const timer = ctl ? setTimeout(() => ctl.abort(), 4000) : null;
+  fetch('people-media.json', ctl ? { signal: ctl.signal, cache: 'no-cache' } : { cache: 'no-cache' })
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(data => {
+      if (timer) clearTimeout(timer);
+      const entries = data && Array.isArray(data.people) ? data.people : [];
+      if (!entries.length) return;
+      const byId = new Map(PEOPLE.map(p => [p.id, p]));
+      let changed = false;
+      for (const e of entries) {
+        const p = e && byId.get(e.id);
+        if (!p) continue;
+        if (typeof e.portrait === 'string' && e.portrait !== (p.photo || '')) { p.photo = e.portrait; changed = true; }
+        for (const src of (Array.isArray(e.albumImages) ? e.albumImages : [])) {
+          if (typeof src !== 'string' || !src) continue;
+          const existing = albumList.find(a => a.src === src);
+          if (existing) {
+            if (!(existing.people || []).includes(p.id)) { (existing.people = existing.people || []).push(p.id); changed = true; }
+          } else {
+            const title = src.split('/').pop().replace(/\.[a-z0-9]+$/i, '').replace(/[-_]+/g, ' ');
+            const entry = { src, title, caption: '', people: [p.id] };
+            albumList.push(entry); ALBUM.push(entry); changed = true;
+          }
+        }
+      }
+      if (changed) { renderTree(); if (sel && card.classList.contains('open')) openCard(sel); }
+    })
+    .catch(() => { if (timer) clearTimeout(timer); });
+})();
 if (me) ensureVisible(me);
 opening();
 growIn();

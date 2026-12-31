@@ -1,0 +1,1808 @@
+{
+  "_meta": {
+    "title": "D'Alessio Family Tree — people media log",
+    "generated": "2026-12-31",
+    "source": "Generated from PEOPLE and ALBUM data embedded in index.html (dalecri/family-tree, HEAD ed867f3).",
+    "instructions": "This file is the log the family tree sources portrait and album images from. To add or replace a person's image: 1) put the image file in photos/ (portrait) or photos/album/ (album), named after the person id, e.g. photos/jessica.jpg; 2) set that person's portrait path and/or add the path to albumImages here; 3) fill imageSource (who gave it / where it came from), consentStatus (granted / not-asked / unknown / declined) and notes, with the date. The tree loads this file and overlays portrait paths by id; the photo fields embedded in index.html are only a fallback if this file cannot load. Keep ids exactly as they are — they are the join key. Living people and minors: only add an image with recorded consent. See PEOPLE-MEDIA-LOG.md.",
+    "counts": {
+      "people": 184,
+      "withPortrait": 28,
+      "withoutPortrait": 156,
+      "albumTaggedPeople": 29,
+      "albumImages": 53
+    }
+  },
+  "people": [
+    {
+      "id": "vincent-sr",
+      "name": "Vincenzo 'Vincent' D'Alessio",
+      "portrait": "photos/vincent-sr.jpg",
+      "albumImages": [
+        "photos/album/italy-1916.jpg",
+        "photos/album/vincent-edward-annie-1916.jpg"
+      ],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "rosario-sr",
+      "name": "Rosaria Cappelli",
+      "portrait": "photos/rosario-sr.jpg",
+      "albumImages": [
+        "photos/album/italy-1916.jpg"
+      ],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "adamo",
+      "name": "Adamo D'Alessio",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "domenica",
+      "name": "Domenica Ciccarone",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "giuseppe",
+      "name": "Giuseppe D'Alessio",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "angela-rosa",
+      "name": "Angela Rosa D'Alessandro",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "domenicantonio",
+      "name": "Domenicantonio D'Alessio",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "maria-fiore",
+      "name": "Maria Fiore",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "annie",
+      "name": "Annina 'Annie' D'Alessio",
+      "portrait": "photos/annie.jpg",
+      "albumImages": [
+        "photos/album/siblings-1914.jpg",
+        "photos/album/vincent-edward-annie-1916.jpg"
+      ],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "vincenzo-bomba",
+      "name": "Vincenzo Nicola Bomba",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "joseph-bomba",
+      "name": "Joseph Bomba",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "eleonore",
+      "name": "Eleonore Bourdon",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "joseph-bomba-1",
+      "name": "Bomba",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "helene",
+      "name": "Hélène Bomba",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "archille",
+      "name": "Archille St-Pierre",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "helene-1",
+      "name": "St-Pierre",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "helene-2",
+      "name": "St-Pierre",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "helene-3",
+      "name": "St-Pierre",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "evelyne",
+      "name": "Evelyne Bomba",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "johnny",
+      "name": "Giovanni 'Johnny' Andriano",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "andre-andriano",
+      "name": "André Andriano",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "evelyne-2",
+      "name": "Andriano",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "ida",
+      "name": "Ida Bomba",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "armand",
+      "name": "Armand Pantaloni",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "ida-1",
+      "name": "Pantaloni",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "ida-2",
+      "name": "Pantaloni",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "ida-3",
+      "name": "Pantaloni",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "ida-4",
+      "name": "Pantaloni",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "edward",
+      "name": "Ettore 'Edward' D'Alessio",
+      "portrait": "photos/edward.jpg",
+      "albumImages": [
+        "photos/album/vincent-edward-annie-1916.jpg",
+        "photos/album/wedding-party.jpg"
+      ],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "lucia",
+      "name": "Lucia Desimone",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "vincent-e",
+      "name": "Vincent D'Alessio",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "carmen",
+      "name": "Carmen Rhéna Dupras",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "richard",
+      "name": "Richard D'Alessio",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "richard-child-1",
+      "name": "1st child",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "michael",
+      "name": "Michael Edward D'Alessio",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "pauline",
+      "name": "Pauline",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "chantal",
+      "name": "Chantal Marie D'Alessio",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "john-s",
+      "name": "John Clayton Schafer",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "steven-m",
+      "name": "Steven D'Alessio",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "kortney",
+      "name": "Kortney Malyon",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "braxton",
+      "name": "Braxton D'Alessio",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "samantha",
+      "name": "Samantha Prevost",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "braxton-child-1",
+      "name": "1st child",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "steven-m-child-2",
+      "name": "2nd child",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "angela-v",
+      "name": "Angela D'Alessio",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "linda",
+      "name": "Linda D'Alessio",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "lillian",
+      "name": "Lillian D'Alessio",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "margaret-b",
+      "name": "Margaret Angela D'Alessio",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "ross",
+      "name": "Ross Baxter",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "terry",
+      "name": "Terry Baxter",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "terry-child-1",
+      "name": "1st child",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "terry-child-2",
+      "name": "2nd child",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "donna",
+      "name": "Donna Baxter",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "fred-b",
+      "name": "Fred",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "donna-child-1",
+      "name": "1st child",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "john-e",
+      "name": "John Ettore D'Alessio",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "barbara",
+      "name": "Barbara Lemieux",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "jeff",
+      "name": "Jefferey D'Alessio",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "lisa-p",
+      "name": "Lisa Pearman",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "amanda",
+      "name": "Amanda Knapp",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "james-k",
+      "name": "James Knapp",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "tyler-p",
+      "name": "Tyler Pearman",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "brittany",
+      "name": "Brittany Pearman",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "natalie",
+      "name": "Natalie Davis",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "joshua",
+      "name": "Joshua Davis",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "jeff-child-4",
+      "name": "4th child",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "shannon",
+      "name": "Shannon D'Alessio",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "shannon-child-1",
+      "name": "1st child",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "shannon-child-2",
+      "name": "2nd child",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "ronald",
+      "name": "Ronald Augustine D'Alessio",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "doreen",
+      "name": "Doreen Wilson",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "craig",
+      "name": "Craig D'Alessio",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "rodney",
+      "name": "Rodney D'Alessio",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "shona",
+      "name": "Shona Grant",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "shelley",
+      "name": "Shelley D'Alessio",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "paul",
+      "name": "Paul Rochon",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "giovanno",
+      "name": "Giovina D'Alessio",
+      "portrait": "photos/giovanna.jpg",
+      "albumImages": [
+        "photos/album/siblings-1914.jpg"
+      ],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "benio",
+      "name": "Benio Esposito",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "ermanno",
+      "name": "Ermanno Esposito",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "alfred",
+      "name": "Alfredo 'Alfred' D'Alessio",
+      "portrait": "photos/alfred.jpg",
+      "albumImages": [
+        "photos/album/siblings-1914.jpg",
+        "photos/album/alfred-police-1918.jpg",
+        "photos/album/passport-1923.jpg",
+        "photos/album/wedding.jpg",
+        "photos/album/wedding-party.jpg",
+        "photos/album/family-1933.jpg",
+        "photos/album/family-1930s.jpg",
+        "photos/album/alfred-retirement-1974.jpg",
+        "photos/album/alfred-retirement-1974-back.jpg",
+        "photos/album/alfred-obituary-1987.jpg"
+      ],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "simone",
+      "name": "Simone Hébert",
+      "portrait": "photos/simone.jpg",
+      "albumImages": [
+        "photos/album/alpheda-sister-1903.jpg",
+        "photos/album/alpheda.jpg",
+        "photos/album/simone-1912.jpg",
+        "photos/album/wedding.jpg",
+        "photos/album/wedding-party.jpg",
+        "photos/album/family-1933.jpg",
+        "photos/album/family-1930s.jpg",
+        "photos/album/alfred-retirement-1974.jpg",
+        "photos/album/alfred-retirement-1974-back.jpg",
+        "photos/album/simone-obituary-1990.jpg"
+      ],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "vince",
+      "name": "Vincent D'Alessio",
+      "portrait": "photos/vince.jpg",
+      "albumImages": [
+        "photos/album/moe-and-curly.jpg",
+        "photos/album/gerald-and-vincent.jpg",
+        "photos/album/family-1933.jpg",
+        "photos/album/family-1930s.jpg",
+        "photos/album/band-1947.jpg",
+        "photos/album/band-1947-back.jpg",
+        "photos/album/vince-dalessio-orchestra.jpg",
+        "photos/album/vince-last-photo.jpg",
+        "photos/album/vincent-obituary-2001.jpg"
+      ],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "sylvia",
+      "name": "Sylvia May Dickenson",
+      "portrait": "photos/sylvia.jpg",
+      "albumImages": [
+        "photos/album/vince-last-photo.jpg"
+      ],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "lawrence",
+      "name": "Lawrence D'Alessio",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "monique",
+      "name": "Monique",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "kevin",
+      "name": "Kevin D'Alessio",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "michelle",
+      "name": "Michelle Flaro",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "stephen",
+      "name": "Steven D'Alessio",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "renata",
+      "name": "Renata Nijssen",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "fred",
+      "name": "Alfred 'Fred' D'Alessio",
+      "portrait": "",
+      "albumImages": [
+        "photos/album/gerry-lorraine-wedding-1954.jpg"
+      ],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "margaret",
+      "name": "Margaret Rae McClure",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "july",
+      "name": "Julie D'Alessio",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "troy",
+      "name": "Troy Hickman",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "julie-child-1",
+      "name": "1st child",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "julie-child-2",
+      "name": "2nd child",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "darin",
+      "name": "Darin D'Alessio",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "caroline",
+      "name": "Caroline Prefontaine",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "anthony",
+      "name": "Anthony D'Alessio",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "darin-child-2",
+      "name": "2nd child",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "angela",
+      "name": "Angela D'Alessio",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "bryan",
+      "name": "Bryan Haley",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "angela-child-1",
+      "name": "1st child",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "gerry",
+      "name": "Gerald D'Alessio",
+      "portrait": "photos/gerry.jpg",
+      "albumImages": [
+        "photos/album/moe-and-curly.jpg",
+        "photos/album/gerald-and-vincent.jpg",
+        "photos/album/family-1933.jpg",
+        "photos/album/family-1930s.jpg",
+        "photos/album/band-1947.jpg",
+        "photos/album/band-1947-back.jpg",
+        "photos/album/gerry-lorraine-wedding-1954.jpg",
+        "photos/album/alfred-retirement-1974-back.jpg",
+        "photos/album/nanny-poppy-friends.jpg",
+        "photos/album/nanny-note.jpg",
+        "photos/album/poppy-cris-alex.jpg",
+        "photos/album/young-poppy.jpg",
+        "photos/album/country-home-1991.jpg",
+        "photos/album/mark-and-poppy.jpg"
+      ],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "lorraine",
+      "name": "Lorraine Lucienne Ruest",
+      "portrait": "photos/lorraine.jpg",
+      "albumImages": [
+        "photos/album/lorraine-1933.jpg",
+        "photos/album/lorraine-with-mother.jpg",
+        "photos/album/ruest-brothers.jpg",
+        "photos/album/gerry-lorraine-wedding-1954.jpg",
+        "photos/album/alfred-retirement-1974-back.jpg",
+        "photos/album/nanny-poppy-friends.jpg",
+        "photos/album/nanny.jpg",
+        "photos/album/nanny-note.jpg",
+        "photos/album/nanny-with-taylor.jpg",
+        "photos/album/lorraine-tomatoes.jpg",
+        "photos/album/nanny-garden-1986.jpg",
+        "photos/album/nanny-and-braden.jpg",
+        "photos/album/nanny-with-granddaughters.jpg",
+        "photos/album/nanny-kaitlin-sing.jpg",
+        "photos/album/nanny-cris-alex.jpg",
+        "photos/album/country-home-1991.jpg",
+        "photos/album/nanny-and-baby-cristobal.jpg",
+        "photos/album/nanny-and-cristobal.jpg",
+        "photos/album/judy-and-nanny.jpg"
+      ],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "judy",
+      "name": "Judy D'Alessio",
+      "portrait": "photos/judy.jpg",
+      "albumImages": [
+        "photos/album/mark-and-judy.jpg",
+        "photos/album/gary-mel-wedding.jpg",
+        "photos/album/mark-and-judy-grown-up.jpg",
+        "photos/album/judy-and-nanny.jpg"
+      ],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "kendall",
+      "name": "Roy Kendall",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "brent",
+      "name": "Brent Kendall",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "brent-child-1",
+      "name": "1st child",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "andrea",
+      "name": "Andrea Kendall",
+      "portrait": "photos/andrea.jpg",
+      "albumImages": [
+        "photos/album/nanny-with-granddaughters.jpg"
+      ],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "andrea-child-1",
+      "name": "1st child",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "andrea-child-2",
+      "name": "2nd child",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "kaitlin",
+      "name": "Kaitlin Kendall",
+      "portrait": "photos/kaitlin.jpg",
+      "albumImages": [
+        "photos/album/nanny-with-granddaughters.jpg",
+        "photos/album/nanny-kaitlin-sing.jpg"
+      ],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "travis",
+      "name": "Travis Eccleston",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "kaitlin-child-1",
+      "name": "1st child",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "kaitlin-child-2",
+      "name": "2nd child",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "christina",
+      "name": "Christina Kendall",
+      "portrait": "photos/christina.jpg",
+      "albumImages": [
+        "photos/album/nanny-with-granddaughters.jpg"
+      ],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "dale",
+      "name": "Dale D'Alessio",
+      "portrait": "photos/dale.jpg",
+      "albumImages": [
+        "photos/album/dale-communion.jpg",
+        "photos/album/country-home-1991.jpg"
+      ],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "gary",
+      "name": "Gary D'Alessio",
+      "portrait": "photos/gary.jpg",
+      "albumImages": [
+        "photos/album/gary-mel-wedding.jpg"
+      ],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "mel",
+      "name": "Melanie D'Alessio",
+      "portrait": "photos/mel.jpg",
+      "albumImages": [
+        "photos/album/gary-mel-wedding.jpg"
+      ],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "braden",
+      "name": "Braden D'Alessio",
+      "portrait": "photos/braden.jpg",
+      "albumImages": [
+        "photos/album/nanny-and-braden.jpg"
+      ],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "taylor",
+      "name": "Taylor D'Alessio",
+      "portrait": "photos/taylor.jpg",
+      "albumImages": [
+        "photos/album/nanny-with-taylor.jpg"
+      ],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "mark",
+      "name": "Mark D'Alessio",
+      "portrait": "photos/mark.jpg",
+      "albumImages": [
+        "photos/album/mark-six-months.jpg",
+        "photos/album/mark-and-judy.jpg",
+        "photos/album/mark-first-communion.jpg",
+        "photos/album/mark-1979.jpg",
+        "photos/album/cris-mark-disney-world.jpg",
+        "photos/album/mark-and-judy-grown-up.jpg",
+        "photos/album/mark-and-poppy.jpg"
+      ],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "elena",
+      "name": "Elena Ramirez",
+      "portrait": "photos/elena.jpg",
+      "albumImages": [
+        "photos/album/cris-and-elena.jpg"
+      ],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "cris",
+      "name": "Cristobal D'Alessio",
+      "portrait": "photos/cris.jpg",
+      "albumImages": [
+        "photos/album/nanny-cris-alex.jpg",
+        "photos/album/poppy-cris-alex.jpg",
+        "photos/album/cris-mark-disney-world.jpg",
+        "photos/album/cris-and-elena.jpg",
+        "photos/album/nanny-and-baby-cristobal.jpg",
+        "photos/album/nanny-and-cristobal.jpg"
+      ],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "alex",
+      "name": "Alexander D'Alessio",
+      "portrait": "photos/alex.jpg",
+      "albumImages": [
+        "photos/album/nanny-cris-alex.jpg",
+        "photos/album/poppy-cris-alex.jpg"
+      ],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "tyler",
+      "name": "Tyler Doose",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "robert",
+      "name": "Robert D'Alessio",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "lise",
+      "name": "Lise Lebrun",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "karen",
+      "name": "Karen D'Alessio",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "annemarie",
+      "name": "Annemarie D'Alessio",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "annemarie-child-1",
+      "name": "1st child",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "annemarie-child-2",
+      "name": "2nd child",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "robbie",
+      "name": "Robert 'Robbie' D'Alessio",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "robbie-child-1",
+      "name": "1st child",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "andy",
+      "name": "André 'Andy' D'Alessio",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "paulette",
+      "name": "Paulette Rhéa Cloutier",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "dominic",
+      "name": "Dominic D'Alessio",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "lesley",
+      "name": "Lesley",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "daniel",
+      "name": "Daniel D'Alessio",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "angela-daniel",
+      "name": "Angela",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "joseph",
+      "name": "Joseph D'Alessio",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "augustine",
+      "name": "Augustino 'Augustine' D'Alessio",
+      "portrait": "photos/augustine.jpg",
+      "albumImages": [
+        "photos/album/wedding-party.jpg"
+      ],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "rose",
+      "name": "Rose Gianetti",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "norman",
+      "name": "Norman D'Alessio",
+      "portrait": "photos/norman.jpg",
+      "albumImages": [
+        "photos/album/family-1930s.jpg"
+      ],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "angela-f",
+      "name": "Angela Marie D'Alessio",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "james-f",
+      "name": "James Fitzpatrick",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "erin",
+      "name": "Erin Fitzpatrick",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "sharyn",
+      "name": "Sharyn Fitzpatrick",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "marlene",
+      "name": "Marlene Ann D'Alessio",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "robert-p",
+      "name": "Robert Perrault",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "lianne",
+      "name": "Lianne Perrault",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "lianne-child-1",
+      "name": "1st child",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "karen-p",
+      "name": "Karen Perrault",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "norman-d",
+      "name": "Norman Deslandes",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "karen-p-child-1",
+      "name": "1st child",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "karen-p-child-2",
+      "name": "2nd child",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "donald",
+      "name": "Donald D'Alessio",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "monique-c",
+      "name": "Monique Campeau",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "steven-d",
+      "name": "Steven D'Alessio",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "angele",
+      "name": "Angele",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "steven-d-child-1",
+      "name": "1st child",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "steven-d-child-2",
+      "name": "2nd child",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "lisa-d",
+      "name": "Lisa D'Alessio",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "tim",
+      "name": "Tim Hawn",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "lisa-d-child-1",
+      "name": "1st child",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "lisa-d-child-2",
+      "name": "2nd child",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "sistine",
+      "name": "Sestino D'Alessio",
+      "portrait": "photos/sistine.jpg",
+      "albumImages": [
+        "photos/album/italy-1916.jpg"
+      ],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "rosario-sistine",
+      "name": "Antonietta Cocchi",
+      "portrait": "photos/rosario-sistine.jpg",
+      "albumImages": [
+        "photos/album/italy-1916.jpg"
+      ],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "rosina",
+      "name": "Rosina Enza D'Alessio",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "antonio",
+      "name": "Antonio Di Giovanni",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "diana",
+      "name": "Diana Di Giovanni",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "alfredo-m",
+      "name": "Alfredo Marcozzi",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "jessica",
+      "name": "Jessica Marcozzi",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "umberto",
+      "name": "Umberto Marcozzi",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "sandra",
+      "name": "Sandra Di Giovanni",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "giampiero",
+      "name": "Giampiero Facassa",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "sandra-child-1",
+      "name": "1st child",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "sandra-child-2",
+      "name": "2nd child",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "sandra-child-3",
+      "name": "3rd child",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "sestino-g",
+      "name": "Sestino Di Giovanni",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "lucia-p",
+      "name": "Lucia Di Patrizio",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "sestino-g-child-1",
+      "name": "1st child",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "sestino-g-child-2",
+      "name": "2nd child",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    },
+    {
+      "id": "sestino-g-child-3",
+      "name": "3rd child",
+      "portrait": "",
+      "albumImages": [],
+      "imageSource": "",
+      "consentStatus": "unknown",
+      "notes": ""
+    }
+  ]
+}
